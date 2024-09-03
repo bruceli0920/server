@@ -20,7 +20,7 @@
     <div class="table-info">
       <ex-table
         v-loading="loading"
-        :dispalyRowNumber="true"
+        :dispaly-row-number="true"
         :page-config="pageConfig"
         :column-config="columnConfig"
         :table-fileds="tableFileds"
@@ -58,14 +58,13 @@
               size="mini"
               type="text"
               @click="handleCheckorAudit(row, 'CHECK')"
-              >查看</el-button
-            >
+            >查看</el-button>
             <el-button
               v-if="row.status == 1"
               size="mini"
               type="text"
               @click="handleCheckorAudit(row, 'AUDIT')"
-              >审批
+            >审批
             </el-button>
           </div>
         </template>
@@ -75,108 +74,108 @@
 </template>
 
 <script>
-import Creatrole from "./components/CreatRole";
-import { tableFileds, statusObj } from "./data.js";
-import { Message } from "element-ui";
-import dayjs from "dayjs";
-import { getActivitiesList } from "@/api/activityAudit.js";
-import { mapGetters } from "vuex";
+// import Creatrole from './components/CreatRole'
+import { tableFileds, statusObj } from './data.js'
+import { Message } from 'element-ui'
+import dayjs from 'dayjs'
+import { getActivitiesList } from '@/api/activityAudit.js'
+import { mapGetters } from 'vuex'
 
 export default {
-  name: "",
-  components: { Creatrole },
+  name: '',
+  // components: { Creatrole },
   data() {
     return {
       loading: false,
       tableFileds: tableFileds,
       statusObj,
       columnConfig: {
-        minWidth: "180",
+        minWidth: '180'
       },
       total: null,
       tableData: [],
       pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50],
+        pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
         pageSize: 10,
-        currentPage: 1,
+        currentPage: 1
       },
-      curRow: {},
-    };
+      curRow: {}
+    }
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   computed: {
-    ...mapGetters(["userOrgName", "userName", "nowRoleId", "userOrgId"]),
+    ...mapGetters(['userOrgName', 'userName', 'nowRoleId', 'userOrgId'])
   },
   methods: {
     initData() {
-      this.getTableList();
+      this.getTableList()
     },
     formatTime(time) {
-      const _time = time ? dayjs(time).format("YYYY-MM-DD hh:mm") : "";
-      return _time;
+      const _time = time ? dayjs(time).format('YYYY-MM-DD hh:mm') : ''
+      return _time
     },
     setTaskTime(row) {
       // const { row } = rowInfo;
       const startTime = row.startTime
-        ? dayjs(row.startTime).format("YYYY-MM-DD hh:mm")
-        : "";
+        ? dayjs(row.startTime).format('YYYY-MM-DD hh:mm')
+        : ''
       const endTime = row.endTime
-        ? dayjs(row.endTime).format("YYYY-MM-DD hh:mm")
-        : "";
-      return `${startTime} 至 ${endTime}`;
+        ? dayjs(row.endTime).format('YYYY-MM-DD hh:mm')
+        : ''
+      return `${startTime} 至 ${endTime}`
     },
     getTableList() {
-      this.loading = true;
-      const { currentPage, pageSize } = this.pageInfo;
-      this.loading = false;
+      this.loading = true
+      const { currentPage, pageSize } = this.pageInfo
+      this.loading = false
       this.tableData = [
-        { id: 1, status: 1 },
-        { id: 2, status: 2 },
-        { id: 2, status: 3 },
-      ];
+        // { id: 1, status: 1 },
+        // { id: 2, status: 2 },
+        // { id: 2, status: 3 }
+      ]
       // return;
 
       getActivitiesList({
         roleId: this.nowRoleId,
-        trainingUnitCode: "" + this.userOrgId || "" + 1001,
+        trainingUnitCode: '' + this.userOrgId || '' + 1001,
         pageNum: currentPage,
         pageSize,
-        flag: "2",
+        flag: '2'
       })
         .then((res) => {
-          const { msg, code, data } = res || {};
-          this.loading = false;
+          const { msg, code, data } = res || {}
+          this.loading = false
           if (code === 200) {
-            this.total = data.total;
-            this.tableData = data.list;
+            this.total = data.total
+            this.tableData = data.list
           } else {
-            Message.warning(msg);
+            Message.warning(msg)
           }
         })
-        .catch((err) => {
-          this.loading = false;
-        });
+        .catch(() => {
+          this.loading = false
+        })
     },
     handlePageChange() {
-      this.getTableList();
+      this.getTableList()
     },
 
     handleCheckorAudit(row, type) {
-      this.curRow = row;
+      this.curRow = row
       this.$router.push({
-        path: "/nomenubackend/rwsp",
+        path: '/nomenubackend/rwsp',
         query: {
           type: type,
-          id: row?.id,
-        },
-      });
-    },
-  },
-};
+          id: row?.id
+        }
+      })
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .roles-management {
