@@ -23,7 +23,7 @@
               <span class="label">{{ item.label }}:</span>
               <span class="text">{{ ele.resoursVo[item.key] || "-" }}</span>
             </div>
-            <div v-if="ele.resoursVo.extendedInformation.length" class="others">
+            <div v-if="ele.resoursVo.extendedInformation" class="others">
               <div
                 v-for="(item, idx) in JSON.parse(
                   ele['resoursVo']['extendedInformation']
@@ -151,9 +151,9 @@ export default {
   // }
 
   ::v-deep .el-tabs {
-    .el-tab-pane {
-      height: calc(180px - 52px);
-      overflow-y: scroll;
+    .el-tabs__content {
+      height: calc(192px - 52px);
+      overflow-y: auto;
     }
   }
 }
