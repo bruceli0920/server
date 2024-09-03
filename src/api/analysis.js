@@ -1,0 +1,40 @@
+import request from "@/utils/request";
+
+
+
+export function findAllEndPublicTraining(params) {
+  return request({
+    url: `/scoringtable/findAllEndPublicTraining`,
+    method: "get",
+    params,
+  });
+}
+
+// export function auditActivity(data) {
+//   return request({
+//     url: "/training/updateTrainingStatus",
+//     method: "post",
+//     data,
+//   });
+// }
+
+export function findAllTrainerPointList(trainingId) {
+  return request({
+    url: `/scoringtable/findAllTrainerPoint?trainingId=${trainingId}`,
+    method: "get",
+  });
+}
+
+export function exportTrainingScore(params) {
+  return request({
+    // url:"/scoringtable/exportTrainingScore",
+    url: `/scoringtable/exportTrainingScore`,
+    method: "get",
+    params,
+    responseType: 'blob',
+  });
+}
+
+
+
+

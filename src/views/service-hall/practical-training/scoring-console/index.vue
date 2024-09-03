@@ -1,0 +1,486 @@
+<template>
+  <div class="scoring-console" v-loading="loading">
+    <div class="header">
+      <div class="title-label">
+        <span>活动名称: {{ activityInfo.trainingName || "" }}</span>
+      </div>
+      <div class="title-button" @click="handleBack">
+        <i class="el-icon-arrow-left" />返回
+      </div>
+    </div>
+    <BasicInfo
+      :activityInfo="activityInfo"
+      @fetchInfos="fetchActivityInfoById"
+      :optionList="tableData"
+    ></BasicInfo>
+    <div class="btn-groups">
+      <el-button type="primary" @click="batchExportTest">导出试卷</el-button>
+      <el-button type="primary" @click="handleExportAnswer"
+        >导出参考答案</el-button
+      >
+      <el-button type="primary" @click="handleExportScore">导出评分</el-button>
+    </div>
+    <div class="table-info">
+      <el-table
+        ref="multipleTable"
+        :data="tableDataList"
+        max-height="480"
+        border
+        :span-method="ObjectSpanMethod"
+        @selection-change="handleTableChange"
+      >
+        <el-table-column
+          type="selection"
+          label="序号"
+          width="55"
+        ></el-table-column>
+        <el-table-column
+          type="index"
+          label="序号"
+          width="100"
+        ></el-table-column>
+        <el-table-column label="课题名称" min-width="360">
+          <template slot-scope="scope">{{
+            scope.row.topicName || "--"
+          }}</template>
+        </el-table-column>
+        <el-table-column label="实训人员" min-width="220">
+          <template slot-scope="scope">{{
+            scope.row.account || "--"
+          }}</template>
+        </el-table-column>
+        <!-- <el-table-column label="实训人员">
+          <template slot-scope="scope">{{
+            scope.row.userName || "--"
+          }}</template>
+        </el-table-column> -->
+        <el-table-column label="评分状态" width="220">
+          <template slot-scope="scope">
+            <span :class="`color-${scope.row.ratingStatus}`">{{
+              scope.row.statusName || "--"
+            }}</span>
+          </template>
+        </el-table-column>
+        <!-- 平台管理员 或者 实训管理员 显示平局分 -->
+        <el-table-column v-if="isAdmin" label="平均分数" width="180">
+          <template slot-scope="scope">{{
+            scope.row.studentScore || scope.row.studentScore === 0
+              ? scope.row.studentScore
+              : "--"
+          }}</template>
+        </el-table-column>
+        <el-table-column
+          v-for="scoreItem in judgeScoresColumn"
+          :key="scoreItem.prop"
+          :label="scoreItem.label"
+          :width="180"
+        >
+          <template slot-scope="scope">{{
+            scope.row[scoreItem.prop]
+          }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="320" fixed="right">
+          <template slot-scope="scope">
+            <!-- 0-未开始评分 1-待评分 2-已评分 -->
+            <el-button
+              :disabled="!scope.row.ratingStatus"
+              size="mini"
+              type="text"
+              @click="handleRowDetail(scope.row)"
+              >评分详情</el-button
+            >
+            <el-button
+              :disabled="!scope.row.ratingStatus"
+              size="mini"
+              type="text"
+              @click="handleExportTest(scope.row)"
+              >导出试卷</el-button
+            >
+            <el-button
+              :disabled="!(scope.row.ratingStatus == 2)"
+              size="mini"
+              type="text"
+              @click="handleExportScore(scope.row, true)"
+              >导出评分</el-button
+            >
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+  </div>
+</template>
+
+<script>
+import BasicInfo from "./components/BasicInfo/index.vue";
+import { Message } from "element-ui";
+import { mapGetters } from "vuex";
+import api from "@/api/score/index.js";
+import { puclicDownloadExcel } from "@/api/public";
+import { formatTimee } from "@/utils/index";
+export default {
+  name: "",
+  components: { BasicInfo },
+  data() {
+    return {
+      formatTimee,
+      loading: false,
+      tableData: [], //任务下拉列表
+      activityInfo: {},
+      pagination: {
+        currentPage: 1, //当前页
+        pageSize: 500, //每页记录数
+      },
+      tableDataList: [],
+      rowArray: [],
+      pos: null,
+      selectionRows: [],
+    };
+  },
+  mounted() {
+    this.initData();
+  },
+  computed: {
+    id() {
+      return this.$route.query.trainingId;
+    },
+    topicIds() {
+      return this.$route.query.topicIds;
+    },
+    ...mapGetters([
+      "userOrgName",
+      "userName",
+      "nowRoleId",
+      "userOrgId",
+      "userId",
+    ]),
+    isAdmin() {
+      // 13-平台管理员 14-实训管理员
+      return this.nowRoleId == 13 || this.nowRoleId == 14;
+    },
+    judgeScoresColumn() {
+      return (this.tableDataList?.[0]?.judgeScores || []).map((v, sIndex) => {
+        const label = `评委(${v.judgeName || "--"})`;
+        const prop = `studentScore${sIndex + 1}`;
+        return { label, prop, with: 220 };
+      });
+    },
+  },
+  methods: {
+    handleBack() {
+      this.$router.push("/sxfwdt/wdsx/sxpftlist");
+    },
+    async initData() {
+      // const _tableData = await this.getTableList();
+      // if (!this.id) {
+      //   await this.fetchActivityInfoById(_tableData?.[0]?.value);
+      // } else {
+
+      // }
+
+      await this.fetchActivityInfoById(this.id);
+    },
+    async getTableList() {
+      this.loading = true;
+      this.loading = false;
+      const params = {
+        roleId: this.nowRoleId,
+        userId: this.userId,
+        pageNum: this.pagination.currentPage,
+        pageSize: this.pagination.pageSize,
+      };
+
+      const res = await api.queryScoringtables(params);
+      this.loading = false;
+      const { msg, code, data } = res || {};
+      if (code === 200) {
+        this.total = data.total;
+        const _tableData = data?.list?.map((v) => {
+          return { label: v.trainingName, value: v.id };
+        });
+        this.tableData = _tableData || [];
+        return _tableData;
+      } else {
+        Message.warning(msg);
+      }
+
+      return;
+    },
+    fetchActivityInfoById(id) {
+      this.loading = true;
+      // this.loading = false;
+      if (this.id) {
+        const trainingInfo = {
+          topicIds: this.topicIds,
+          trainingId: this.id,
+          roleId: this.nowRoleId,
+          userId: this.userId,
+          isPublicRating: 0,
+        };
+        api
+          .scoringTableDetail(trainingInfo, true)
+          .then((res) => {
+            const { msg, code, data } = res || {};
+            this.loading = false;
+            if (code === 200) {
+              this.activityInfo = data;
+              this.tableDataList = [];
+              data.topicPracticeVos?.forEach((ele) => {
+                ele.traineesExamVoList?.forEach((e) => {
+                  e.judgeScores = e.judgeScores
+                    ? e.judgeScores
+                    : [
+                        // {
+                        //   score: 80,
+                        //   judgeName: '张三'
+                        // },
+                        // {
+                        //   score: 85,
+                        //   judgeName: '李四'
+                        // },
+                        // {
+                        //   score: 90,
+                        //   judgeName: '王五'
+                        // },
+                      ];
+                  if (ele.topicId === e.topicId) {
+                    const scoreMap = {};
+                    e.judgeScores.forEach((s, sIndex) => {
+                      const prop = `studentScore${sIndex + 1}`;
+                      scoreMap[prop] = s.score || s.score == 0 ? s.score : "--";
+                    });
+                    this.tableDataList.push({
+                      topicId: ele.topicId,
+                      topicName: ele.topicName,
+                      trainingTopicPracticeId: e.trainingTopicPracticeId,
+                      statusName: e.ratingStatusName,
+                      studentScore: e.studentScore,
+                      userId: e.userId,
+                      userName: e.userName,
+                      ratingStatus: e.ratingStatus,
+                      account: e.account,
+                      judgeScores: e.judgeScores,
+                      ...scoreMap,
+                    });
+                  }
+                });
+              });
+              this.getRowArray(this.tableDataList);
+            } else {
+              Message.warning(msg);
+            }
+          })
+          .catch((err) => {
+            this.loading = false;
+          });
+      }
+    },
+    handleRowDetail(row) {
+      this.$router.push({
+        path: "/nomenubackend/pfym",
+        query: {
+          id: row.trainingTopicPracticeId || "",
+        },
+      });
+    },
+    getRowArray(data) {
+      this.rowArray = [];
+      for (let i = 0; i < data.length; i++) {
+        if (i == 0) {
+          this.rowArray.push(1);
+          this.pos = 0;
+        } else {
+          if (data[i].topicId === data[i - 1].topicId && data[i].topicId) {
+            this.rowArray[this.pos] += 1;
+            this.rowArray.push(0);
+          } else {
+            this.rowArray.push(1);
+            this.pos = i;
+          }
+        }
+      }
+    },
+    ObjectSpanMethod({ row, column, rowIndex, columnIndex }) {
+      if (columnIndex == 2) {
+        const _row = this.rowArray[rowIndex];
+        const _col = _row ? 1 : 0;
+        return {
+          rowspan: _row,
+          colspan: _col,
+        };
+      }
+    },
+    // 导出学生答案
+    handleExportTest(row) {
+      const params = [
+        {
+          trainingId: Number(this.id),
+          topicId: row.topicId,
+          userId: row.userId,
+        },
+      ];
+      this.loading = true;
+      api
+        .exportStudentAnswers(params)
+        .then((res) => {
+          const { data, fileName } = res;
+          if (data.type === "application/json")
+            return this.$message.error("文件导出异常，请联系管理员");
+          puclicDownloadExcel(data, fileName);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    // 批量导出学生答案
+    batchExportTest() {
+      if (!this.selectionRows.length)
+        return this.$message.warning("请选择实训人员");
+      const needRows = this.selectionRows.filter((v) => v.ratingStatus);
+      if (!needRows.length)
+        return this.$message.warning(
+          "请选择评分状态为待评分和已评分的实训人员"
+        );
+      const params = [];
+      needRows.forEach((v) => {
+        params.push({
+          trainingId: Number(this.id),
+          topicId: v.topicId,
+          userId: v.userId,
+        });
+      });
+      this.loading = true;
+      api
+        .exportStudentAnswers(params)
+        .then((res) => {
+          const { data, fileName } = res;
+          if (data.type === "application/json")
+            return this.$message.error("文件导出异常，请联系管理员");
+          puclicDownloadExcel(data, fileName);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    // 批量导出答案
+    handleExportAnswer() {
+      if (!this.selectionRows.length)
+        return this.$message.warning("请选择实训人员");
+      const topicIdList = [];
+      this.selectionRows.forEach((v) => {
+        if (v.topicId && topicIdList.indexOf(v.topicId) === -1) {
+          topicIdList.push(v.topicId);
+        }
+      });
+      const params = {
+        trainingId: this.id,
+        topicIds: topicIdList.join(","),
+      };
+      this.loading = true;
+      api
+        .exportAnswers(params)
+        .then((res) => {
+          const { data, fileName } = res;
+          if (data.type === "application/json")
+            return this.$message.error("文件导出异常，请联系管理员");
+          puclicDownloadExcel(data, fileName);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    // 导出评分
+    handleExportScore(row, singleFlag) {
+      console.log(row);
+      let userScoreByJudgeList = [];
+      if (!singleFlag) {
+        if (!this.selectionRows.length)
+          return this.$message.warning("请选择实训人员");
+        const needRows = this.selectionRows.filter((v) => v.ratingStatus == 2);
+        if (!needRows.length)
+          return this.$message.warning("请选择评分状态为已评分的实训人员");
+
+        needRows.forEach((v) => {
+          userScoreByJudgeList.push({
+            // trainingId: Number(this.id),
+            topicId: v.topicId,
+            userId: v.userId,
+          });
+        });
+      } else {
+        userScoreByJudgeList = [{ topicId: row.topicId, userId: row.userId }];
+      }
+
+      this.loading = true;
+
+      const params = {
+        trainingId: Number(this.id),
+        userId: this.userId,
+        roleId: this.nowRoleId,
+        userScoreByJudgeList,
+      };
+
+      api
+        .exportTrainingScoreByJudges(params)
+        .then((res) => {
+          const { data, fileName } = res;
+          if (data.type === "application/json")
+            return this.$message.error("文件导出异常，请联系管理员");
+          puclicDownloadExcel(data, fileName);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    handleTableChange(selection) {
+      this.selectionRows = selection;
+    },
+  },
+};
+</script>
+<style lang="scss" scoped>
+.title-button {
+  text-align: right;
+  color: #09b28e;
+  font-size: 18px;
+  cursor: pointer;
+}
+.scoring-console {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  background: #fff;
+  overflow-y: auto;
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .title-label {
+      flex: 1;
+    }
+  }
+  .btn-groups {
+    margin-top: 8px;
+  }
+  ::v-deep .el-descriptions__body {
+    // padding: 36px 22px 8px;
+    padding-top: 8px;
+    .el-descriptions-item__label {
+      font-weight: 600;
+    }
+  }
+  .table-info {
+    flex: 1;
+  }
+  ::v-deep .el-table td.el-table__cell,
+  .el-table th.el-table__cell.is-leaf {
+    border-bottom: 1px solid #ebeef5;
+  }
+  .color-1 {
+    color: #f56c6c;
+  }
+  .color-2 {
+    color: #67a23c;
+  }
+}
+</style>

@@ -1,0 +1,15 @@
+export const BASICINFO = [
+  { key: "task_id", label: "任务ID" },
+  { key: "task_type", label: "活动名称" },
+  { key: "task_name", label: "活动时间" },
+  { key: "task_family", label: "报名时间" },
+  { key: "schedule_position", label: "组织单位" },
+  { key: "task_start_time", label: "组织人" },
+  { key: "task_due_time", label: "创建时间" },
+  { key: "task_elapsed_time", label: "审批单位" },
+  { key: "task_schedule_latency", label: "审批人" },
+  { key: "schedule_affinity_preference", label: "审批时间" },
+  // { key: "task_schedule_latency", label: "有无风采" },
+  { key: "task_schedule_latency", label: "是否置顶" },
+  { key: "task_elapsed_time", label: "任务介绍" },
+];

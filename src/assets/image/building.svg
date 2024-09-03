@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="280px" height="252px" viewBox="0 0 280 252" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 2</title>
+    <defs>
+        <filter id="filter-1">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.800000 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <filter id="filter-2">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.800000 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <filter id="filter-3">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.800000 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <filter id="filter-4">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.800000 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <filter id="filter-5">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.800000 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <filter id="filter-6">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.800000 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <linearGradient x1="100%" y1="25.6318967%" x2="-5.43915361%" y2="171.366216%" id="linearGradient-7">
+            <stop stop-color="#B7BDE9" offset="0%"></stop>
+            <stop stop-color="#8891D9" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="119.106308%" y1="-9.05430901%" x2="0%" y2="90.1902497%" id="linearGradient-8">
+            <stop stop-color="#9FB9FF" offset="0%"></stop>
+            <stop stop-color="#597EF7" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="119.665862%" y1="50%" x2="-4.36114071%" y2="50%" id="linearGradient-9">
+            <stop stop-color="#56C6FB" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#597EF7" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="100%" y1="36.9340095%" x2="-60.7703678%" y2="90.3227677%" id="linearGradient-10">
+            <stop stop-color="#9AB7FF" offset="0%"></stop>
+            <stop stop-color="#597EF7" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="99.1863573%" y1="55.2895283%" x2="-1.46642282%" y2="55.7847081%" id="linearGradient-11">
+            <stop stop-color="#6C74CE" offset="0%"></stop>
+            <stop stop-color="#4C55B6" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="100%" y1="49.6478091%" x2="-8.8817842e-14%" y2="50.3521909%" id="linearGradient-12">
+            <stop stop-color="#3F66E6" offset="0%"></stop>
+            <stop stop-color="#597EF7" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="共用组件" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.861123728">
+        <g id="北京银行数据研发---页面建设中" transform="translate(-820.000000, -181.000000)">
+            <g id="编组-2" transform="translate(821.000000, 183.000000)">
+                <rect id="Rectangle" fill="#A8BEEF" fill-rule="nonzero" transform="translate(131.500000, 77.000000) rotate(-180.000000) translate(-131.500000, -77.000000) " x="122" y="72" width="19" height="10"></rect>
+                <path d="M130.800474,114 C125.830763,113.975829 123.434652,110.076291 123.273298,109.697617 C123.128079,109.359227 122.466526,107.707563 123.942918,106.821304 C125.3467,105.95116 126.484247,107.320832 126.758549,107.691449 C127.032852,108.062067 126.750482,107.675335 126.750482,107.675335 C126.806956,107.772018 128.154264,109.955437 130.816609,109.963494 L130.840812,109.963494 C132.115511,109.963494 133.349871,109.423682 134.148574,108.376286 C134.890804,107.409458 135.140903,106.152582 134.842398,105.072958 C134.011423,102.059678 130.719797,101.882426 130.687526,101.882426 C129.606452,101.834085 128.759342,100.947826 128.759342,99.8682018 L128.759342,82 L130.929557,82 L132.793199,82 L132.793199,98.1923673 C132.793199,98.1923673 132.793199,98.2004241 132.801266,98.2004241 C133.220787,98.3212775 133.680647,98.4824154 134.156642,98.6918948 C136.488211,99.7473484 138.069483,101.584321 138.731035,104.00139 C139.368385,106.31372 138.860119,108.843586 137.343389,110.825582 C135.794388,112.872034 133.357939,114 130.840812,114 L130.800474,114 Z" id="路径" fill="#4049A0" fill-rule="nonzero"></path>
+                <g filter="url(#filter-1)" id="编组-53">
+                    <g transform="translate(195.000000, 113.000000)">
+                        <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(17.000000, 17.000000) rotate(-180.000000) translate(-17.000000, -17.000000) " x="3.0712806e-15" y="3.0712806e-15" width="34" height="34"></rect>
+                        <line x1="1.54545541" y1="1.54545541" x2="32.4545462" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                        <line x1="32.4545462" y1="1.54545541" x2="1.54545541" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    </g>
+                </g>
+                <g filter="url(#filter-2)" id="编组-53">
+                    <g transform="translate(195.000000, 78.000000)">
+                        <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(17.000000, 17.000000) rotate(-180.000000) translate(-17.000000, -17.000000) " x="3.0712806e-15" y="3.0712806e-15" width="34" height="34"></rect>
+                        <line x1="1.54545541" y1="1.54545541" x2="32.4545462" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                        <line x1="32.4545462" y1="1.54545541" x2="1.54545541" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    </g>
+                </g>
+                <g filter="url(#filter-3)" id="编组-53">
+                    <g transform="translate(149.000000, 37.000000)">
+                        <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(17.000000, 17.000000) rotate(-180.000000) translate(-17.000000, -17.000000) " x="3.0712806e-15" y="3.0712806e-15" width="34" height="34"></rect>
+                        <line x1="1.54545541" y1="1.54545541" x2="32.4545462" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                        <line x1="32.4545462" y1="1.54545541" x2="1.54545541" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    </g>
+                </g>
+                <g id="编组-53" transform="translate(115.000000, 37.000000)">
+                    <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(17.000000, 17.000000) rotate(-180.000000) translate(-17.000000, -17.000000) " x="3.07128052e-15" y="3.07128052e-15" width="33.9999991" height="33.9999991"></rect>
+                    <rect id="矩形" fill="#A8BEEF" fill-rule="nonzero" x="8.64488617e-07" y="8.64488611e-07" width="33.9999991" height="33.9999991"></rect>
+                    <line x1="1.54545537" y1="1.54545537" x2="32.4545454" y2="32.4545454" id="直线-10" stroke="#CCDAFE" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    <line x1="32.4545454" y1="1.54545537" x2="1.54545537" y2="32.4545454" id="直线-10" stroke="#CCDAFE" stroke-width="2.23463687" stroke-linecap="square"></line>
+                </g>
+                <g filter="url(#filter-4)" id="编组-53">
+                    <g transform="translate(80.000000, 37.000000)">
+                        <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(17.000000, 17.000000) rotate(-180.000000) translate(-17.000000, -17.000000) " x="3.0712806e-15" y="3.0712806e-15" width="34" height="34"></rect>
+                        <line x1="1.54545541" y1="1.54545541" x2="32.4545462" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                        <line x1="32.4545462" y1="1.54545541" x2="1.54545541" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    </g>
+                </g>
+                <g filter="url(#filter-5)" id="编组-53">
+                    <g transform="translate(240.000000, 37.000000)">
+                        <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(17.000000, 17.000000) rotate(-180.000000) translate(-17.000000, -17.000000) " x="3.0712806e-15" y="3.0712806e-15" width="34" height="34"></rect>
+                        <line x1="1.54545541" y1="1.54545541" x2="32.4545462" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                        <line x1="32.4545462" y1="1.54545541" x2="1.54545541" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    </g>
+                </g>
+                <g filter="url(#filter-6)" id="编组-53">
+                    <g transform="translate(63.000000, 37.000000)">
+                        <rect id="Rectangle" stroke="#CCE3FF" stroke-width="2.23463687" transform="translate(8.500000, 17.000000) rotate(-180.000000) translate(-8.500000, -17.000000) " x="4.6069208e-15" y="0" width="16.9999996" height="34"></rect>
+                        <line x1="1.54545491" y1="1.54545541" x2="17" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                        <line x1="17" y1="1.54545541" x2="1.54545491" y2="32.4545462" id="直线-10" stroke="#CCE3FF" stroke-width="2.23463687" stroke-linecap="square"></line>
+                    </g>
+                </g>
+                <rect id="Rectangle" fill="#A8BEEF" fill-rule="nonzero" transform="translate(211.500000, 78.000000) rotate(-180.000000) translate(-211.500000, -78.000000) " x="193" y="71" width="37" height="14"></rect>
+                <line x1="211" y1="37" x2="62" y2="0" id="Path" stroke="#CCDAFE" stroke-width="2.32402235" transform="translate(136.500000, 18.500000) scale(-1, 1) rotate(-180.000000) translate(-136.500000, -18.500000) "></line>
+                <line x1="210" y1="37" x2="186" y2="0" id="Path" stroke="#B6D4FF" stroke-width="2.32402235" stroke-linecap="round" transform="translate(198.000000, 18.500000) scale(-1, 1) rotate(-180.000000) translate(-198.000000, -18.500000) "></line>
+                <line x1="211" y1="37" x2="275" y2="0" id="Path" stroke="#CCDAFE" stroke-width="2.32402235" transform="translate(243.000000, 18.500000) scale(-1, 1) rotate(-180.000000) translate(-243.000000, -18.500000) "></line>
+                <line x1="211" y1="37" x2="235" y2="0" id="Path" stroke="#B6D4FF" stroke-width="2.32402235" stroke-linecap="round" transform="translate(223.000000, 18.500000) scale(-1, 1) rotate(-180.000000) translate(-223.000000, -18.500000) "></line>
+                <line x1="211.148842" y1="36" x2="210.851158" y2="1" id="Path" stroke="#B6D4FF" stroke-width="2.32402235" stroke-linecap="round" transform="translate(211.000000, 18.500000) scale(-1, 1) rotate(-180.000000) translate(-211.000000, -18.500000) "></line>
+                <polygon id="Rectangle" fill="url(#linearGradient-7)" fill-rule="nonzero" transform="translate(211.500000, 53.500000) rotate(-180.000000) translate(-211.500000, -53.500000) " points="185 35 238 35 238 72 201.614973 72 185 72"></polygon>
+                <rect id="Rectangle" fill="url(#linearGradient-8)" fill-rule="nonzero" transform="translate(206.500000, 54.000000) rotate(-180.000000) translate(-206.500000, -54.000000) " x="192" y="41" width="29" height="26"></rect>
+                <path d="M279,211 L279,224 L266.343283,224 L266.343283,211 L279,211 Z M260.014926,211 L260.014926,224 L173,224 L173,211 L260.014926,211 Z" id="形状结合" fill="url(#linearGradient-9)" fill-rule="nonzero" opacity="0.488740031"></path>
+                <rect id="矩形备份-3" stroke="#CCE3FF" stroke-width="1.7877095" x="-9.09494702e-12" y="187" width="44" height="13"></rect>
+                <g id="编组-54" transform="translate(26.000000, 128.000000)">
+                    <rect id="矩形" fill="url(#linearGradient-10)" fill-rule="nonzero" opacity="0.642464571" x="0" y="17.2051285" width="205" height="104.794871"></rect>
+                    <polygon id="矩形" fill="url(#linearGradient-11)" fill-rule="nonzero" opacity="0.600000024" points="49.5568745 28.3420162 170.572519 40.4391808 166.397324 79.9574006 45.3816794 67.860236"></polygon>
+                    <polygon id="矩形" fill="#FFFFFF" fill-rule="nonzero" points="46.2249688 23.6497084 167.442748 35.8472311 163.469688 73.7009904 42.2519084 61.5034677"></polygon>
+                    <line x1="25.038168" y1="107.329195" x2="189.351146" y2="107.329195" id="直线" stroke="#FFFFFF" stroke-width="1.87492492"></line>
+                    <line x1="25.038168" y1="90.1240673" x2="189.351146" y2="90.1240673" id="直线备份" stroke="#FFFFFF" stroke-width="1.87492492"></line>
+                    <rect id="矩形" fill="url(#linearGradient-12)" fill-rule="nonzero" opacity="0.642464571" transform="translate(102.500000, 8.602564) scale(-1, 1) rotate(-180.000000) translate(-102.500000, -8.602564) " x="0" y="9.32501935e-15" width="205" height="17.2051281"></rect>
+                </g>
+                <polyline id="路径-4" stroke="#516ACA" stroke-width="2.68156425" stroke-linejoin="bevel" points="100 160.724414 131.165241 107 166 170"></polyline>
+                <path d="M131,114 C131.369458,113.162912 131.859465,112.490785 131.963674,111.664469 C132.04682,111.005175 132.04682,110.515782 131.83412,109.70933 C133.596702,109.536483 133.820023,108.911655 134.586546,108 C135.593126,109.706937 136.008401,109.656428 137,111.22912 C136.423691,112.273738 134.33049,113.897188 131.83412,113.897188 L131,114 Z" id="路径" fill="#4049A0" fill-rule="nonzero"></path>
+                <text id="项目建设中" transform="translate(131.876378, 178.510666) rotate(6.000000) translate(-131.876378, -178.510666) " font-family="PingFangSC-Semibold, PingFang SC" font-size="16" font-weight="500" fill="#597EF7">
+                    <tspan x="89.3231864" y="184.510666">项目建设中</tspan>
+                </text>
+            </g>
+        </g>
+    </g>
+</svg>

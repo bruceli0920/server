@@ -1,0 +1,82 @@
+import axios from 'axios'
+import { MessageBox, Message } from 'element-ui'
+import store from '@/store'
+// console.log(process.env.VUE_APP_BASE_API, 'yyyyyyy')
+// create an axios instance
+const service = axios.create({
+  baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
+  withCredentials: true, // send cookies when cross-domain requests
+  timeout: 30000 // request timeout
+})
+// request interceptor
+// 添加请求拦截器
+service.interceptors.request.use(
+  (config) => {
+    const token = sessionStorage.getItem('token')
+    if (token) config.headers.token = token
+    // console.log(config, '请求拦截....')
+    return config
+  },
+  (error) => {
+    // 对请求错误做些什么
+    Message({
+      message: error.message,
+      type: 'error',
+      duration: 3000
+    })
+    return Promise.reject(error)
+  }
+)
+
+// 添加响应拦截器
+service.interceptors.response.use(
+  (response) => {
+    // 对响应数据做点什么
+    // if (response.data.code !== 200 && !response.data.size) {
+    //   if (!time) {
+    //     time = setTimeout(() => {
+    //       Message.error(response.data.msg || '出错了，服务器错误')
+    //       time = null
+    //     }, 500)
+    //   }
+    // }
+    if (response.data.message == 'logout') {
+      Message({
+        message: '会话过期请重新登录!',
+        type: 'error',
+        duration: 1000,
+        onClose: () => {
+          window.location.href = '/'
+        }
+      })
+      sessionStorage.clear()
+    }
+    // console.log(response, 'responseresponseresponseresponseresponseresponse')
+    if (response.config?.responseType === 'blob') {
+      return {
+        data: response.data,
+        fileName: decodeURIComponent(response.headers?.['content-disposition']?.split('filename=').reverse()[0]),
+        msg: '成功',
+        code: 200
+      }
+    }
+    // console.log(response, '响应拦截......')
+    return response.data
+  },
+  (error) => {
+    // 对响应错误做点什么
+    // if (!time) {
+    //   time = setTimeout(() => {
+    //     Message({
+    //       message: error.message,
+    //       type: 'error',
+    //       duration: 3000
+    //     })
+    //     // time = null
+    //   }, 3000)
+    // }
+    return Promise.reject(error)
+  }
+)
+
+export default service

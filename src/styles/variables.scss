@@ -1,0 +1,89 @@
+@import "./color.scss";
+// sidebar
+// $menuText:#bfcbd9;
+// $menuActiveText:#409EFF;
+// $subMenuActiveText:#f4f4f5; //https://github.com/ElemeFE/element/issues/12951
+
+// $menuBg:#304156;
+// $menuHover:#263445;
+
+// $subMenuBg:#1f2d3d;
+// $subMenuHover:#001528;
+$menuText:#333333;
+$menuActiveText:rgba(9,178,142,0.9);
+$subMenuActiveText:rgba(9,178,142,0.9);
+
+$menuBg: #FFFFFF;
+$menuHover: #FFFFFF;  // looks it does not used
+
+$subMenuBg:#FFFFFF;
+$subMenuHover:#E7FBF7;
+$subActiveMenuBg: #E7FBF7;
+$transColor1: rgba(9,178,142,0.9);  // 渐变起始颜色
+$transColor2: rgba(9,178,142,0.9);  // 渐变结束颜色
+$red1: 69;
+$green1: 104;
+$blue1: 220;
+$red2: 176;
+$green2: 106;
+$blue2: 179;
+
+$sideBarWidth: 210px;
+$sideBarHeight: 70px;
+
+$mainContainerBackground: #F1F8FF;
+
+// 表格头部高度
+$tableHeight:76px;
+
+// fontsize
+$messageSize: 12px; // 提示文字
+$contentSize: 14px; // 正文文字
+$majorSize: 16px; //  重点关注
+$highlineSize: 18px; // 强调
+$headlineSize: 24px;  // 次级标题
+$titleSize: 28px; // 标题性文字
+
+// 按钮尺寸
+$buttonWidth: 75px;
+$buttonHeight: 36px;  
+
+// 搜索框的尺寸
+$searchWidth: 300px;
+
+// input 高度
+$inputHeight: 36px;
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  menuText: $menuText;
+  menuActiveText: $menuActiveText;
+  subMenuActiveText: $subMenuActiveText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  subMenuBg: $subMenuBg;
+  subMenuHover: $subMenuHover;
+  subActiveMenuBg:$subActiveMenuBg;
+  transColor1: $transColor1;
+  transColor2: $transColor2;
+  red1: $red1;
+  green1: $green1;
+  blue1: $blue1;
+  red2: $red2;
+  green2: $green2;
+  blue2: $blue2;
+  sideBarWidth: $sideBarWidth;
+  sideBarHeight: $sideBarHeight;
+  messageSize: $messageSize;
+  contentSize: $contentSize;
+  majorSize: $majorSize;
+  highlineSize: $highlineSize;
+  headlineSize: $headlineSize;
+  titleSize: $titleSize;
+  buttonWidth: $buttonWidth;
+  buttonHeight: $buttonHeight;
+  tableHeight: $tableHeight;
+  searchWidth: $searchWidth;
+  inputHeight: $inputHeight;
+}

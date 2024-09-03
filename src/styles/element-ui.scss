@@ -1,0 +1,134 @@
+// cover some element-ui styles
+$--color-primary: #09B28E;
+
+// 解决打包发布后icon乱码问题
+@import "~element-ui/packages/theme-chalk/src/select.scss";
+@import "~element-ui/packages/theme-chalk/src/button.scss";
+@import "~element-ui/packages/theme-chalk/src/button-group.scss";
+@import "~element-ui/packages/theme-chalk/src/table.scss";
+@import "~element-ui/packages/theme-chalk/src/table-column.scss";
+@import "~element-ui/packages/theme-chalk/src/date-picker.scss";
+@import "~element-ui/packages/theme-chalk/src/time-select.scss";
+@import "~element-ui/packages/theme-chalk/src/time-picker.scss";
+@import "~element-ui/packages/theme-chalk/src/popover.scss";
+@import "~element-ui/packages/theme-chalk/src/tooltip.scss";
+@import "~element-ui/packages/theme-chalk/src/message-box.scss";
+@import "~element-ui/packages/theme-chalk/src/breadcrumb.scss";
+@import "~element-ui/packages/theme-chalk/src/breadcrumb-item.scss";
+@import "~element-ui/packages/theme-chalk/src/form.scss";
+@import "~element-ui/packages/theme-chalk/src/form-item.scss";
+@import "~element-ui/packages/theme-chalk/src/tabs.scss";
+@import "~element-ui/packages/theme-chalk/src/tab-pane.scss";
+@import "~element-ui/packages/theme-chalk/src/tag.scss";
+@import "~element-ui/packages/theme-chalk/src/tree.scss";
+@import "~element-ui/packages/theme-chalk/src/alert.scss";
+@import "~element-ui/packages/theme-chalk/src/notification.scss";
+
+@import "~element-ui/packages/theme-chalk/src/slider.scss";
+@import "~element-ui/packages/theme-chalk/src/loading.scss";
+@import "~element-ui/packages/theme-chalk/src/row.scss";
+@import "~element-ui/packages/theme-chalk/src/col.scss";
+@import "~element-ui/packages/theme-chalk/src/upload.scss";
+@import "~element-ui/packages/theme-chalk/src/progress.scss";
+@import "~element-ui/packages/theme-chalk/src/spinner.scss";
+@import "~element-ui/packages/theme-chalk/src/message.scss";
+@import "~element-ui/packages/theme-chalk/src/badge.scss";
+@import "~element-ui/packages/theme-chalk/src/card.scss";
+@import "~element-ui/packages/theme-chalk/src/rate.scss";
+@import "~element-ui/packages/theme-chalk/src/steps.scss";
+@import "~element-ui/packages/theme-chalk/src/step.scss";
+@import "~element-ui/packages/theme-chalk/src/carousel.scss";
+@import "~element-ui/packages/theme-chalk/src/scrollbar.scss";
+@import "~element-ui/packages/theme-chalk/src/carousel-item.scss";
+@import "~element-ui/packages/theme-chalk/src/collapse.scss";
+@import "~element-ui/packages/theme-chalk/src/collapse-item.scss";
+@import "~element-ui/packages/theme-chalk/src/cascader.scss";
+@import "~element-ui/packages/theme-chalk/src/color-picker.scss";
+@import "~element-ui/packages/theme-chalk/src/transfer.scss";
+@import "~element-ui/packages/theme-chalk/src/container.scss";
+
+@import "~element-ui/packages/theme-chalk/src/header.scss";
+@import "~element-ui/packages/theme-chalk/src/aside.scss";
+@import "~element-ui/packages/theme-chalk/src/main.scss";
+@import "~element-ui/packages/theme-chalk/src/footer.scss";
+@import "~element-ui/packages/theme-chalk/src/timeline.scss";
+@import "~element-ui/packages/theme-chalk/src/timeline-item.scss";
+@import "~element-ui/packages/theme-chalk/src/link.scss";
+@import "~element-ui/packages/theme-chalk/src/divider.scss";
+@import "~element-ui/packages/theme-chalk/src/image.scss";
+@import "~element-ui/packages/theme-chalk/src/calendar.scss";
+@import "~element-ui/packages/theme-chalk/src/backtop.scss";
+@import "~element-ui/packages/theme-chalk/src/infinite-scroll.scss";
+@import "~element-ui/packages/theme-chalk/src/page-header.scss";
+@import "~element-ui/packages/theme-chalk/src/cascader-panel.scss";
+@import "~element-ui/packages/theme-chalk/src/avatar.scss";
+@import "~element-ui/packages/theme-chalk/src/drawer.scss";
+@import "~element-ui/packages/theme-chalk/src/popconfirm.scss";
+@import "~element-ui/packages/theme-chalk/src/skeleton.scss";
+@import "~element-ui/packages/theme-chalk/src/skeleton-item.scss";
+@import "~element-ui/packages/theme-chalk/src/empty.scss";
+@import "~element-ui/packages/theme-chalk/src/descriptions.scss";
+@import "~element-ui/packages/theme-chalk/src/descriptions-item.scss";
+@import "~element-ui/packages/theme-chalk/src/result.scss";
+
+
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  font-weight: 400 !important;
+}
+
+.el-upload {
+  input[type="file"] {
+    display: none !important;
+  }
+}
+
+.el-upload__input {
+  display: none;
+}
+
+
+// to fixed https://github.com/ElemeFE/element/issues/2461
+.el-dialog {
+  transform: none;
+  left: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+// refine element ui upload
+.upload-container {
+  .el-upload {
+    width: 100%;
+
+    .el-upload-dragger {
+      width: 100%;
+      height: 200px;
+    }
+  }
+}
+
+// dropdown
+// .el-dropdown-menu {
+//   top: 58px !important;
+//   a {
+//     display: block
+//   }
+// }
+
+// to fix el-date-picker css style
+.el-range-separator {
+  box-sizing: content-box;
+}
+
+.el-button {
+  height: $buttonHeight;
+  padding: 0 20px;
+}
+.el-table .el-button {
+  // padding: 0 !important;
+}
+.el-pager li.active {
+  color: #09B28E;
+  cursor: default;
+}

@@ -1,0 +1,41 @@
+@import "./variables.scss";
+
+// 以下可变色
+$menuActiveText: var(--menuActiveText, $menuActiveText);
+$subMenuActiveText: var(--subMenuActiveText, $subMenuActiveText);
+$transColor1: var(--transColor1, $transColor1);  // 渐变起始颜色
+$transColor2: var(--transColor2, $transColor2);  // 渐变结束颜色
+$red1: var(--red1, $red1);
+$green1: var(--green1, $green1);
+$blue1: var(--blue1, $blue1);
+$red2: var(--red2, $red2);
+$green2: var(--green2, $green2);
+$blue2: var(--blue2, $blue2);
+
+// 以下默认色
+$menuText:var(--menuText, $menuText);
+$menuBg: var(--menuBg, $menuBg);
+$menuHover: var(--menuHover, $menuHover);
+$subMenuBg: var(--subMenuBg, $subMenuBg);
+$subMenuHover: var(--subMenuHover, $subMenuHover);
+$subActiveMenuBg: var(--subActiveMenuBg, $subActiveMenuBg);
+
+:export {
+  menuActiveText: $menuActiveText;
+  subMenuActiveText: $subMenuActiveText;
+
+  menuText: $menuText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  subMenuBg: $subMenuBg;
+  subMenuHover: $subMenuHover;
+  subActiveMenuBg:$subActiveMenuBg;
+  transColor1: $transColor1;  // 渐变起始颜色
+  transColor2: $transColor2;  // 渐变结束颜色
+  red1: $red1;
+  green1: $green1;
+  blue1: $blue1;
+  red2: $red2;
+  green2: $green2;
+  blue2: $blue2;
+}

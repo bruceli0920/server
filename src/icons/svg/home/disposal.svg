@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="28px" viewBox="0 0 48 28" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>处置</title>
+    <g id="00-设计规范" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="02-图标规范备份" transform="translate(-268.000000, -313.000000)">
+            <g id="处置" transform="translate(268.000000, 313.000000)">
+                <g id="values" transform="translate(0.000000, 0.365385)">
+                    <rect id="Rectangle-13" fill="#666666" x="0" y="6.28571429" width="6" height="20.7142857" rx="3"></rect>
+                    <rect id="Rectangle-14" fill="#D0D0D0" x="10.34" y="0.0714285714" width="6" height="26.9285714" rx="3"></rect>
+                    <rect id="Rectangle-16" fill="#D0D0D0" x="20.68" y="9.6" width="6" height="17.4" rx="3"></rect>
+                    <rect id="Rectangle-15" fill="#D0D0D0" x="31.02" y="16.2285714" width="6" height="10.7714286" rx="3"></rect>
+                    <rect id="Rectangle-20" fill="#D0D0D0" x="41.36" y="0.0714285714" width="6" height="26.9285714" rx="3"></rect>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

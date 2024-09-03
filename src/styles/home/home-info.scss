@@ -1,0 +1,97 @@
+@import "~@/styles/themes.scss";
+
+@mixin comm-info($color) {
+  position: relative;
+  top: 13px;
+  width: 280px;
+  height: 100px;
+  background: linear-gradient(90deg, rgba($red1, $green1, $blue1, .1)0%, 
+                                     rgba($red2, $green2, $blue2, .1)100%);
+  border-radius: 4px;
+  overflow: hidden;
+  .left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 168px;
+    .title {
+      position: absolute;
+      top: 4px;
+      right: 0px;
+      height: 20px;
+      font-size: 16px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #666666;
+      line-height: 20px;
+    }
+    .total {
+      position: absolute;
+      top: 6px;
+      .number,
+      .unit {
+        margin-left: 8px;
+        height: 33px;
+        font-size: 24px;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #{$color};
+        line-height: 33px;
+      }
+      .unit {
+        margin-top: 2px;
+        margin-left: 4px;
+        font-size: 16px;
+      }
+    }
+    .icon-svg{
+      position: absolute;
+      top: 36px;
+      margin-top: 5px;
+      margin-left: 13px;
+      width: 48px;
+      height: 26px;
+    }
+    .sum {
+      position: absolute;
+      top: 73px;
+      .amount {
+        margin-left: 8px;
+        height: 25px;
+        font-size: 18px;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #{$color};
+        line-height: 25px;
+      }
+      .currency {
+        margin-left: 4px;
+        height: 25px;
+        font-size: 14px;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #{$color};
+        line-height: 25px;
+      }
+    }
+  }
+  .right {
+    position: absolute;
+    left: 170px;
+    top: 0;
+    margin-top: 0px;
+    width: 110px;
+    height: 100px;
+  }
+  .percentage {
+    position: absolute;
+    left: 212px;
+    top: 42px;
+    height: 20px;
+    color:#888;
+    font-size: 14px;
+  }
+  &:hover {
+    box-shadow: 0px 4px 12px 0px rgba(51, 51, 51, 0.5);
+  }
+}

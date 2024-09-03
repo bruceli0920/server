@@ -1,0 +1,253 @@
+.search-size {
+  width: $searchWidth;
+  height: $inputHeight;
+}
+
+.select-size {
+  height: $inputHeight;
+}
+
+.global-line {
+  color: $lineColor;
+}
+
+.el-input__inner {
+  height: 36px;
+  line-height: 36px;
+}
+
+.el-table__body tr,
+td {
+  height: 60px;
+}
+
+.el-table__header th {
+  height: 60px;
+}
+
+.el-table td,
+.el-table th.is-leaf {
+  border: none;
+}
+
+.has-gutter .is-leaf {
+  color: $tableHdeaderColor;
+  font-weight: 500 !important;
+  background: $tableHeader !important;
+}
+.el-table th.el-table__cell {
+  background-color: rgba(231, 240, 238, 0.3);
+}
+//滚动条的宽度
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+//滚动条的滑块
+::-webkit-scrollbar-thumb {
+  background-color: $scrollColor;
+  border-radius: 3px;
+}
+
+// 斑马纹背景颜色
+.el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: $zebraStripeColor;
+}
+
+.line-box {
+  display: flex;
+  font-size: 16px;
+  font-weight: 500;
+  color: $importanceColor;
+  margin: 20px 0 20px 0;
+}
+
+.line-box:nth-of-type(1) {
+  margin: 0 0 20px 0;
+}
+
+.line-box:nth-of-type(2) {
+  margin: 0 0 20px 0;
+}
+
+.line {
+  width: 4px;
+  height: 16px;
+  background: $brandColor;
+  border-radius: 2px;
+  margin-right: 10px;
+}
+
+.header-title {
+  font-weight: 500;
+  font-size: 18px;
+  color: $importanceColor;
+
+  span {
+    font-size: 14px;
+    font-weight: 400;
+    color: $commonColor;
+  }
+}
+
+.el-table {
+  max-height: 690px !important;
+  overflow-y: scroll;
+}
+
+.el-dialog {
+  min-width: 154px;
+  margin-top: 40vh;
+}
+
+.el-table__body tr,
+td {
+  white-space: nowrap;
+}
+
+.el-dialog {
+  // margin-top: 30vh !important;
+  min-width: 450px;
+}
+
+.el-drawer__header {
+  text-align: center;
+}
+
+// 火狐兼容 overflow 属性
+.el-table {
+  scrollbar-width: none !important;
+}
+
+// 时间选择 字体变成了 灰色 看不见
+.el-input.is-disabled .el-input__inner {
+  color: $importanceColor !important;
+}
+
+//  遮罩层
+.el-image-viewer__mask {
+  opacity: .8;
+}
+
+//  遮罩层 X 
+.el-icon-circle-close {
+  color: $defaultColor;
+}
+
+// dialog 标题
+.el-dialog__header {
+  text-align: center;
+}
+
+// 表格操作按钮字体大小
+.el-button--small span {
+  font-size: 14px;
+}
+
+// 树形控件背景颜色
+.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
+  background: $tableHeader;
+}
+
+// 抽屉超出 滚动条
+.el-drawer.ltr,
+.el-drawer.rtl,
+.el-drawer__container {
+  overflow-y: scroll;
+}
+
+// 图片预览框的操作
+.el-image-viewer__actions {
+  display: none;
+}
+
+// 
+.el-table-column--selection .cell {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+// 校验位置
+.el-form-item.is-required:not(.is-no-asterisk) .el-form-item__label-wrap>.el-form-item__label:before,
+.el-form-item.is-required:not(.is-no-asterisk)>.el-form-item__label:before {
+  display: inline-block;
+  transform: translateY(3px);
+}
+
+// 穿梭框样式(按钮)
+.el-transfer__buttons {
+  padding: 0 20px;
+}
+
+// 复选框左对齐
+.el-table-column--selection .cell {
+  padding-left: 10px;
+}
+
+// 右上角按钮颜色
+.el-button--primary,
+.el-button--primary.is-plain {
+  // color: #ffffff;
+  // background: linear-gradient(360deg, #006e61 0%, #38cfaf 100%);
+  // border-radius: 4px;
+  // border-color: #b3d8ff;
+}
+
+// 表头下边框
+.el-table td.el-table__cell,
+.el-table th.el-table__cell.is-leaf {
+  border-bottom: none;
+}
+
+// 斑马纹背景色
+.el-table--enable-row-hover .el-table__body tr:hover>td.el-table__cell {
+  background-color: rgba(231, 240, 238, 0.3);
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: rgba(231, 240, 238, 0.3);
+}
+
+// 复选框颜色
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color: #09B28E;
+  border-color: #09B28E;
+  color: #09B28E;
+}
+
+//选中表格背景色
+.el-table__body {
+  .selected {
+    background: #E7FBF7;
+    color: #09B28E;
+
+    td {
+      background-color: #E7FBF7 !important;
+    }
+  }
+}
+
+// 操作栏样式
+.tableClass {
+  display: flex;
+  justify-content: space-around;
+  color: rgba(9, 178, 142, 0.9);
+}
+
+//弹窗标题左对齐
+.el-dialog__header {
+  text-align: left;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.el-radio-button__orig-radio:checked+.el-radio-button__inner {
+  color: #FFF;
+  background: linear-gradient(360deg, #006E61 0%, #38CFAF 100%);
+  ;
+  border-color: #38CFAF;
+}
+.el-radio-button__inner:hover {
+  color: #38CFAF;
+}

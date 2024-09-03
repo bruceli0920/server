@@ -1,0 +1,60 @@
+$brandColor: #09B28E; // 主色 蓝色
+$successColor: #67c23a; // 成功 Success 绿色
+$successBg: #E1F3D8; //成功背景
+$warningColor: #e6a23c; // 警告 Warning 黄色
+$warningBg:#FAECD8; // 警告背景
+$dangerColor: #f56c6c; // 危险 Danger 红色
+$dangerBg:#FDE2E2; // 错误背景
+$infoColor: #909399; // 信息 Info 灰色
+$tableHeaderBg: #F5F3F7; // 表头背景颜色和 页面主背景色
+$zebraStripeColor: rgba(231,240,238,0.3); // 斑马纹背景颜色
+$tableHdeaderColor: #58666e; // 表头字体颜色
+$weakHintColor: #999999; // 弱提示字体颜色
+$commonColor: #666666; // 常用字体颜色
+$importanceColor: #333333; // 重要字体颜色
+$successToastColor: #F0F9Eb; // 成功吐司背景色
+$dangerToastColor: #fef0f0; // 错误吐司背景色
+$warningToastColor: #fdf6ec; // 警告吐司背景色
+$scrollColor: #d8d8d8; // 滚动条的颜色
+$defaultColor: #ffffff; // 默认的白色
+$lineColor: #DDDDDD; // 分割线的颜色
+$headerBgStart: #4568dc;
+$headerBgEnd: #b06ab3; // 渐变的颜色
+$baseBg:#f3f5f7; //普通div的灰色背景
+$countDownBtn:#c4c4c4; //dialog中确认按钮倒计时时的灰色
+$tableBorderColor:#E1E1E1; // 表格边框
+$shadowColor:#D4D4D4; //阴影
+$tableHeader: rgba(231,240,238,0.3); // 有颜色的表头
+$borderBottom: #e4e4e4; // 下边框
+$rulerColor: #f56c6c;
+:export {
+    brandColor: $brandColor;
+    successColor: $successColor;
+    warningColor: $warningColor;
+    dangerColor: $dangerColor;
+    infoColor: $infoColor;
+    tableHeaderBg: $tableHeaderBg;
+    tableHdeaderColor: $tableHdeaderColor;
+    weakHintColor: $weakHintColor;
+    commonColor: $commonColor;
+    importanceColor: $importanceColor;
+    successToastColor: $successToastColor;
+    dangerToastColor: $dangerToastColor;
+    warningToastColor: $warningToastColor;
+    scrollColor: $scrollColor;
+    defaultColor: $defaultColor;
+    lineColor: $lineColor;
+    zebraStripeColor: $zebraStripeColor;
+    headerBgStart: $headerBgStart;
+    headerBgEnd: $headerBgEnd;
+    baseBg: $baseBg;
+    countDownBtn: $countDownBtn;
+    tableBorderColor: $tableBorderColor;
+    shadowColor: $shadowColor;
+    tableHeader: $tableHeader;
+    successBg: $successBg;
+    dangerBg: $dangerBg;
+    warningBg: $warningBg;
+    borderBottom: $borderBottom;
+    rulerColor: $rulerColor;
+}

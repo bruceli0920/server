@@ -1,0 +1,71 @@
+@import "~@/styles/themes.scss";
+
+%step-bar {
+  height: 40px;
+  width: 480px;
+  background: linear-gradient(90deg, $transColor1 0%, $transColor2 100%);
+  clip-path: polygon(0 0, 10px 50%, 0 100%, 96% 100%, 98% 50%, 96% 0);
+  -webkit-clip-path: polygon(0 0, 2% 50%, 0 100%, 98% 100%, 100% 50%, 98% 0);
+  background-size: 100% 100%;
+  .bar-name {
+    margin-left: 22px;
+    font-size: 16px;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #FFFFFF;
+    line-height: 40px;
+  }
+}
+
+@mixin panel($no) {
+  margin-top: 10px;
+  height: 150px;
+  width: 480px;
+  border-radius: 4px;
+  background-image: url("../../icons/images/home/panel#{$no}.png");
+  background-size: 100% 100%;
+  &:hover {
+    box-shadow: 0px 4px 12px 0px rgba(51, 51, 51, 0.4);
+  }
+  .wrapper {
+    padding: 10px 10px;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(to right, rgba($red1, $green1, $blue1, .2)0%, 
+                                          rgba($red2, $green2, $blue2, .2)100%);
+    @extend %grid-layout;
+  }
+  @extend %button-common;
+}
+
+%grid-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 25%);
+  grid-template-rows: repeat(3, 33%);
+  grid-template-areas: "button-11 button-12 button-13 button-14"
+                       "button-21 button-22 button-23 button-24"
+                       "button-31 button-32 button-33 button-34";
+  place-content: center center;
+  place-items: center center;
+}
+
+%button-common {
+  .button-common {
+    width: 98px;
+    height: 36px;
+    background: #ECF5FF;
+    border-radius: 4px;
+    border: 1px solid $brandColor;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: $brandColor;
+    line-height: 36px;
+    text-align: center;
+    &:hover {
+      cursor: pointer;
+      color: #ECF5FF;
+      background: $brandColor;
+    }
+  }
+}
