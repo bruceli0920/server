@@ -38,13 +38,17 @@
         </template>
         <template #buttonSlot="{ row }">
           <div class="button-group">
-            <el-button size="mini" type="text" @click="goNext(row)"
-              >进入</el-button
-            >
+            <el-button
+              size="mini"
+              type="text"
+              @click="goNext(row)"
+            >进入</el-button>
 
-            <el-button size="mini" type="text" @click="openEndPOP(row)"
-              >结束</el-button
-            >
+            <el-button
+              size="mini"
+              type="text"
+              @click="openEndPOP(row)"
+            >结束</el-button>
           </div>
         </template>
       </ex-table>
@@ -56,32 +60,30 @@
       :before-close="handleClose"
       custom-class="creatPop"
     >
-      <div class="title">确认结束当前实训任务？</div>
-
+      <div class="title">{{ tipMsg }}</div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="visiable = false">取消</el-button>
         <el-button
           type="primary"
           :loading="submitLoading"
           @click="handleEndTask"
-          >确定</el-button
-        >
+        >确定</el-button>
       </span>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import { tableFileds } from "./data.js";
-import { Message } from "element-ui";
-import { mapGetters } from "vuex";
-import { setTaskTime, formatTimee } from "@/utils/index";
-import api from "@/api/console/index.js";
+import { tableFileds } from './data.js'
+import { Message } from 'element-ui'
+import { mapGetters } from 'vuex'
+import { setTaskTime, formatTimee } from '@/utils/index'
+import api from '@/api/console/index.js'
 
-import { getActivitiesList } from "@/api/activityAudit.js";
+import { getActivitiesList } from '@/api/activityAudit.js'
 
 export default {
-  name: "",
+  name: '',
   components: {},
   data() {
     return {
@@ -91,108 +93,111 @@ export default {
       tableFileds: tableFileds,
       tableData: [],
       columnConfig: {
-        minWidth: "180",
+        minWidth: '180'
       },
       pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50],
+        pageSizes: [10, 20, 30, 40, 50]
       },
       total: 100,
       pageInfo: {
         pageSize: 10,
-        currentPage: 1,
+        currentPage: 1
       },
 
       visiable: false,
       curRow: {},
       submitLoading: false,
-    };
+      tipMsg: ''
+    }
   },
   computed: {
     ...mapGetters([
-      "userOrgName",
-      "userName",
-      "nowRoleId",
-      "userOrgId",
-      "userId",
-    ]),
+      'userOrgName',
+      'userName',
+      'nowRoleId',
+      'userOrgId',
+      'userId'
+    ])
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   methods: {
     initData() {
-      this.getTableList();
+      this.getTableList()
     },
     getTableList() {
-      this.loading = true;
+      this.loading = true
       // this.loading = false;
       // return;
-      const { currentPage, pageSize } = this.pageInfo;
+      const { currentPage, pageSize } = this.pageInfo
 
       const params = {
         roleId: this.nowRoleId,
-        trainingUnitCode: "" + this.userOrgId,
+        trainingUnitCode: '' + this.userOrgId,
         pageNum: currentPage,
         pageSize,
-        status: "5",
+        status: '5',
         flag: 3,
-        name: "",
-      };
+        name: ''
+      }
       getActivitiesList(params)
         .then((res) => {
-          const { msg, code, data } = res || {};
-          this.loading = false;
+          const { msg, code, data } = res || {}
+          this.loading = false
           if (code === 200) {
-            this.tableData = data?.list || [];
-            this.total = data.total;
+            this.tableData = data?.list || []
+            this.total = data.total
           } else {
-            Message.warning(msg);
+            Message.warning(msg)
           }
         })
-        .catch((err) => {
-          this.loading = false;
-        });
+        .catch(() => {
+          this.loading = false
+        })
     },
     handlePageChange() {
-      this.getTableList();
+      this.getTableList()
     },
     goNext(row) {
       this.$router.push({
-        path: "/sxfwdt/wdsx/sxkzt",
+        path: '/sxfwdt/wdsx/sxkzt',
         query: {
-          id: row.id,
-        },
-      });
+          id: row.id
+        }
+      })
     },
     openEndPOP(row) {
-      this.curRow = row;
-      this.visiable = true;
+      this.curRow = row
+      // 判断是否结束
+      this.tipMsg = '当前还有课题未结束，是否确认结束？'
+      this.visiable = true
     },
     handleEndTask() {
-      this.submitLoading = true;
+      this.submitLoading = true
       api
         .restrictTraining(this.curRow.id)
         .then((res) => {
-          const { msg, code, data } = res || {};
-          this.submitLoading = false;
+          const { msg, code } = res || {}
+          this.submitLoading = false
           if (code === 200) {
-            Message.success(msg || "已结束活动");
-            this.getTableList();
+            Message.success(msg || '已结束活动')
+            this.getTableList()
           } else {
-            Message.warning(msg);
+            Message.warning(msg)
           }
         })
-        .catch((err) => {
-          this.submitLoading = false;
-        });
-      this.visiable = false;
+        .catch(() => {
+          this.submitLoading = false
+        })
+      this.visiable = false
     },
 
     handleClose() {
-      this.visiable = false;
-    },
-  },
-};
+      this.visiable = false
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .roles-management {
