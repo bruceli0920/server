@@ -90,7 +90,7 @@
               >评分详情</el-button
             >
             <el-button
-              :disabled="!scope.row.ratingStatus"
+              :disabled="!scope.row.ratingStatus || true"
               size="mini"
               type="text"
               @click="handleExportTest(scope.row)"
@@ -335,11 +335,12 @@ export default {
     batchExportTest() {
       if (!this.selectionRows.length)
         return this.$message.warning("请选择实训人员");
-      const needRows = this.selectionRows.filter((v) => v.ratingStatus);
-      if (!needRows.length)
-        return this.$message.warning(
-          "请选择评分状态为待评分和已评分的实训人员"
-        );
+      // 任何情况下都可以导出试卷
+      // const needRows = this.selectionRows.filter((v) => v.ratingStatus);
+      // if (!needRows.length)
+      //   return this.$message.warning(
+      //     "请选择评分状态为待评分和已评分的实训人员"
+      //   );
       const params = [];
       needRows.forEach((v) => {
         params.push({
