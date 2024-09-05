@@ -54,7 +54,7 @@
             scope.row.userName || "--"
           }}</template>
         </el-table-column> -->
-        <el-table-column label="评分状态" width="220">
+        <el-table-column v-if="isAdmin" label="评分状态" width="220">
           <template slot-scope="scope">
             <span :class="`color-${scope.row.ratingStatus}`">{{
               scope.row.statusName || "--"
@@ -90,7 +90,7 @@
               >评分详情</el-button
             >
             <el-button
-              :disabled="!scope.row.ratingStatus || true"
+              :disabled="!scope.row.ratingStatus && false"
               size="mini"
               type="text"
               @click="handleExportTest(scope.row)"
@@ -337,6 +337,7 @@ export default {
         return this.$message.warning("请选择实训人员");
       // 任何情况下都可以导出试卷
       // const needRows = this.selectionRows.filter((v) => v.ratingStatus);
+      const needRows = this.selectionRows.filter((v) => v);
       // if (!needRows.length)
       //   return this.$message.warning(
       //     "请选择评分状态为待评分和已评分的实训人员"

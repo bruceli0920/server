@@ -159,6 +159,7 @@
       v-if="visibleFullScreen"
       v-model="visibleFullScreen"
       :data="currentQuestion"
+      contentValue="studentAnswerStr"
     />
     <ReferenceAnswer
       v-if="visibleAnswer"
@@ -297,7 +298,10 @@ export default {
               this.tableData = data.topicSceneScoringVos;
               this.tableData.forEach((el, topicIndex) => {
                 el.questionsScoringVos.forEach((e, questInIndex) => {
+                  const currentJudesInfo = e?.judgeScoreVoList?.find(j => j.judgeId == this.userId)
                   this.$set(e, "isShow", false);
+                  this.$set(e, "studentScore", currentJudesInfo?.score);
+                  this.$set(e, "reason", currentJudesInfo?.reason);
                   if(topicIndex == 0 && questInIndex == 0) {
                     e.orderNum = questInIndex + 1
                     this.currentQuestion = e
