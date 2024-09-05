@@ -118,7 +118,6 @@ export default {
       display: flex;
 
       line-height: 24px;
-      padding-bottom: 10px;
 
       .left {
         width: 42%;
@@ -128,6 +127,7 @@ export default {
           width: 100%;
           display: flex;
           align-items: center;
+          padding-bottom: 10px;
         }
       }
     }
@@ -152,7 +152,7 @@ export default {
 
   ::v-deep .el-tabs {
     .el-tabs__content {
-      height: calc(192px - 52px);
+      height: calc(196px - 52px);
       overflow-y: auto;
     }
   }
