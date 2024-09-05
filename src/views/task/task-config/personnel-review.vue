@@ -26,9 +26,10 @@
           <div class="table-title">人员审核</div>
           <div>
             <el-button type="primary" @click="handleAdd">新增人员</el-button>
-            <el-button type="primary" @click="handleBatchAdd"
-              >批量导入</el-button
-            >
+            <el-button
+              type="primary"
+              @click="handleBatchAdd"
+            >批量导入</el-button>
             <el-button type="primary" @click="handleExport">导出人员</el-button>
             <el-button type="primary" @click="handleReview">审核</el-button>
             <el-button type="primary" @click="handleDelete">驳 回</el-button>
@@ -36,19 +37,20 @@
         </div>
         <ex-table
           ref="multipleTable"
-          :displayPaping="false"
+          :display-paping="false"
           row-type="multiple"
           :dispaly-row-number="true"
           :column-config="columnConfig"
           :table-fileds="tableFileds"
           :data="tableData"
-          @selection-change="handleSelectChange"
           height="400px"
+          @selection-change="handleSelectChange"
         >
           <template #btnSlot="scoped">
-            <el-button type="text" @click="handleUpdate(scoped)"
-              >修 改</el-button
-            >
+            <el-button
+              type="text"
+              @click="handleUpdate(scoped)"
+            >修 改</el-button>
           </template>
         </ex-table>
         <!-- <div class="table-footer">
@@ -82,7 +84,7 @@
               v-model="searchData.userName"
               :fetch-suggestions="querySearchUser"
               @select="handleAutocompleteSelect"
-            ></el-autocomplete>
+            />
           </el-form-item>
         </template>
       </ex-form>
@@ -91,9 +93,9 @@
         <div class="batch-add-content">
           <div class="batch-upload-label">批量上传：</div>
           <el-upload
+            ref="batchUpload"
             accept=""
             class="batch-upload"
-            ref="batchUpload"
             name="file"
             :show-file-list="true"
             :auto-upload="false"
@@ -114,9 +116,9 @@
       </div>
       <div v-else>确认驳回所选人员？</div>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="dialogInfo.dialogFormVisible = false"
-          >取 消</el-button
-        >
+        <el-button
+          @click="dialogInfo.dialogFormVisible = false"
+        >取 消</el-button>
         <el-button type="primary" @click="handleCommit">确 定</el-button>
       </div>
     </el-dialog>
@@ -124,81 +126,81 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import { formatTimee } from "@/utils/index";
-import BasicInfo from "./components/basic-info.vue";
-import api from "@/api/topic";
+import { mapGetters } from 'vuex'
+import { formatTimee } from '@/utils/index'
+import BasicInfo from './components/basic-info.vue'
+import api from '@/api/topic'
 import {
   addTrainessApi,
   updateTrainessApi,
-  queryCompanyCode,
-} from "@/api/home";
-import { puclicDownloadExcel } from "@/api/public";
+  queryCompanyCode
+} from '@/api/home'
+import { puclicDownloadExcel } from '@/api/public'
 import {
   activityPersonnelTemplate,
   batchAddActivityPersonnel,
   selectTraineesFormUser,
-  activityPersonnelExport,
-} from "@/api/task";
-import _ from "lodash";
+  activityPersonnelExport
+} from '@/api/task'
+import _ from 'lodash'
 
 const validatePhone = (rule, value, callback) => {
-  const phoneReg = /^1[3|4|5|6|7|8|9][0-9]{9}$/g;
+  const phoneReg = /^1[3|4|5|6|7|8|9][0-9]{9}$/g
   if (!!value && !phoneReg.test(value)) {
-    callback(new Error("请输入正确的手机号码"));
+    callback(new Error('请输入正确的手机号码'))
   } else {
-    callback();
+    callback()
   }
-};
+}
 
 export default {
-  name: "PersonnelConfig",
+  name: 'PersonnelConfig',
   components: {
-    BasicInfo,
+    BasicInfo
   },
   computed: {
-    ...mapGetters(["userName"]),
+    ...mapGetters(['userName']),
     displayAddFileBtn() {
-      return !this.filePactList.length;
-    },
+      return !this.filePactList.length
+    }
   },
   data() {
     return {
       formatTimee,
       basicData: {},
       basicDataFields: [
-        { prop: "trainingName", label: "活动名称" },
-        { prop: "taskTime", label: "活动时间", slotName: "taskTime" },
+        { prop: 'trainingName', label: '活动名称' },
+        { prop: 'taskTime', label: '活动时间', slotName: 'taskTime' },
         {
-          prop: "expirationTime",
-          label: "报名截止时间",
-          slotName: "expirationTime",
+          prop: 'expirationTime',
+          label: '报名截止时间',
+          slotName: 'expirationTime'
         },
-        { prop: "trainingUnitName", label: "组织单位" },
-        { prop: "createName", label: "组织人" },
-        { prop: "createTime", label: "创建时间", slotName: "createTime" },
-        { prop: "approveUnitName", label: "审批单位" },
-        { prop: "auditor", label: "审批人" },
-        { prop: "auditorTime", label: "审批时间", slotName: "auditorTime" },
-        { prop: "describes", label: "任务介绍" },
+        { prop: 'trainingUnitName', label: '组织单位' },
+        { prop: 'createName', label: '组织人' },
+        { prop: 'createTime', label: '创建时间', slotName: 'createTime' },
+        { prop: 'approveUnitName', label: '审批单位' },
+        { prop: 'auditor', label: '审批人' },
+        { prop: 'auditorTime', label: '审批时间', slotName: 'auditorTime' },
+        { prop: 'describes', label: '任务介绍' }
         // { prop: "mmmmm", label: "有无风采" },
       ],
       tableFileds: [
-        { prop: "id", label: "ID", columnConfig: {} },
-        { prop: "userUnit", label: "单位名称", columnConfig: {} },
-        { prop: "userName", label: "姓名", columnConfig: {} },
-        { prop: "account", label: "账号", columnConfig: {} },
-        { prop: "userPhone", label: "手机号码", columnConfig: {} },
-        { prop: "userStatusName", label: "审核状态", columnConfig: {} },
+        { prop: 'id', label: 'ID', columnConfig: {}},
+        { prop: 'userUnit', label: '单位名称', columnConfig: {}},
+        { prop: 'userName', label: '姓名', columnConfig: {}},
+        { prop: 'account', label: '账号', columnConfig: {}},
+        { prop: 'userPhone', label: '手机号码', columnConfig: {}},
+        { prop: 'userStatusName', label: '审核状态', columnConfig: {}},
         {
-          prop: "",
-          label: "操作",
-          columnConfig: { width: "100px" },
-          slotName: "btnSlot",
-        },
+          prop: '',
+          label: '操作',
+          columnConfig: { width: '100px' },
+          slotName: 'btnSlot'
+        }
       ],
       columnConfig: {
-        minWidth: "180",
+        minWidth: '180'
       },
       tableData: [
         // {id: 1, trainingUnitName: 'yyyyy', name: '张三', phone: '19999999999'},
@@ -222,271 +224,270 @@ export default {
 
       searchFields: [
         {
-          prop: "userUnitId",
-          label: "单位",
-          minWidth: "220",
-          type: "select",
+          prop: 'userUnitId',
+          label: '单位',
+          minWidth: '220',
+          type: 'select',
           options: [],
           config: { filterable: true },
-          eventConfig: { change: this.userUnitChange },
+          eventConfig: { change: this.userUnitChange }
         },
         {
-          prop: "userName",
-          label: "姓名",
-          minWidth: "180",
-          type: "input",
-          slotName: "userName",
-          config: {}, // fetchSuggestions: _.debounce(this.querySearchUser, 500)
+          prop: 'userName',
+          label: '姓名',
+          minWidth: '180',
+          type: 'input',
+          slotName: 'userName',
+          config: {} // fetchSuggestions: _.debounce(this.querySearchUser, 500)
         },
         {
-          prop: "account",
-          label: "账号",
-          minWidth: "180",
-          type: "input",
-          config: { maxlength: 25, readonly: false },
+          prop: 'account',
+          label: '账号',
+          minWidth: '180',
+          type: 'input',
+          config: { maxlength: 25, readonly: false }
         },
         {
-          prop: "userPhone",
-          label: "手机号",
-          minWidth: "180",
-          type: "input",
-          config: { maxlength: 11, readonly: false },
-        },
+          prop: 'userPhone',
+          label: '手机号',
+          minWidth: '180',
+          type: 'input',
+          config: { maxlength: 11, readonly: false }
+        }
       ],
       searchData: {
-        userUnitId: "",
-        userPhone: "",
-        account: "",
-        userName: "",
+        userUnitId: '',
+        userPhone: '',
+        account: '',
+        userName: ''
         // userId: '',
         // userUnit: '',
       },
       rules: {
         userUnitId: [
-          { required: true, message: "请选择单位", trigger: "change" },
+          { required: true, message: '请选择单位', trigger: 'change' }
         ],
         userName: [
           {
             required: true,
-            message: "请填写姓名",
-            trigger: ["change", "blur"],
-          },
+            message: '请填写姓名',
+            trigger: ['change', 'blur']
+          }
         ],
         account: [
-          { required: true, message: "请填写账号", trigger: "input" },
+          { required: true, message: '请填写账号', trigger: 'input' }
           // { validator: validatePhone, trigger: ["blur"] },
         ],
         userPhone: [
           // { required: true, message: "请填写手机号码", trigger: "input" },
-          { validator: validatePhone, trigger: ["blur"] },
-        ],
+          { validator: validatePhone, trigger: ['blur'] }
+        ]
       },
       dialogInfo: {
         dialogFormVisible: false,
-        title: "发布确认",
-        dialogType: "add",
-        dialogWidth: "50%",
+        title: '发布确认',
+        dialogType: 'add',
+        dialogWidth: '50%'
       },
       info: {
         auditor: null,
         traineesList: null,
-        trainingId: null,
+        trainingId: null
       },
-      uploadUrl: "",
+      uploadUrl: '',
       myHeaders: null,
       filePactList: [],
-      selectUnitUserList: [], // 当前选中单位下的可选人员列表
-    };
+      selectUnitUserList: [] // 当前选中单位下的可选人员列表
+    }
   },
   watch: {
     value: {
       handler(nVal) {
-        this.dialogVisible = nVal;
+        this.dialogVisible = nVal
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   mounted() {
-    this.getCompanyList();
-    this.initData();
+    this.getCompanyList()
+    this.initData()
   },
   methods: {
     initData() {
-      this.trainingId = this.$route.query?.trainingId || "";
-      this.info.trainingId = this.trainingId;
-      api.trainingconfigdetails(this.trainingId).then((res) => {
-        this.basicData = res.data;
-        this.tableData = res.data?.userList || [];
+      this.trainingId = this.$route.query?.trainingId || ''
+      this.info.trainingId = this.trainingId
+      api.trainingconfigdetails(this.trainingId, 2).then((res) => {
+        this.basicData = res.data
+        this.tableData = res.data?.userList || []
         // this.info.traineesList = this.tableData.map((v) => v.id).join(",");
-      });
+      })
     },
     getCompanyList() {
       queryCompanyCode().then((res) => {
         this.searchFields[0].options = (res.data || []).map((v) => {
-          return { ...v, value: v.unitCode, label: v.unitName };
-        });
-      });
+          return { ...v, value: v.unitCode, label: v.unitName }
+        })
+      })
     },
     // setTaskTime(basicData) {
     //   return `${formatTimee(basicData.startTime) || "--"} 至 ${basicData.endTime || "--"}`;
     // },
     handleSelectChange(selection) {
-      this.selectionData = selection;
+      this.selectionData = selection
     },
     // 新增人员
     handleAdd() {
-      this.dialogInfo.type = "add";
-      this.dialogInfo.title = "添加人员";
-      this.dialogInfo.dialogWidth = "35%";
+      this.dialogInfo.type = 'add'
+      this.dialogInfo.title = '添加人员'
+      this.dialogInfo.dialogWidth = '35%'
       this.searchData = {
-        userUnitId: "",
-        userPhone: "",
-        account: "",
-        userName: "",
-      };
+        userUnitId: '',
+        userPhone: '',
+        account: '',
+        userName: ''
+      }
       this.searchFields.forEach((v) => {
-        this.$set(v.config, "readonly", false);
-      });
-      this.dialogInfo.dialogFormVisible = true;
+        this.$set(v.config, 'readonly', false)
+      })
+      this.dialogInfo.dialogFormVisible = true
     },
     handleUpdate(scoped) {
-      this.dialogInfo.type = "update";
-      this.dialogInfo.title = "修改人员";
-      this.dialogInfo.dialogWidth = "35%";
-      this.dialogInfo.data = scoped.row;
+      this.dialogInfo.type = 'update'
+      this.dialogInfo.title = '修改人员'
+      this.dialogInfo.dialogWidth = '35%'
+      this.dialogInfo.data = scoped.row
       this.searchData = {
         userUnitId: scoped.row?.userUnitId,
         userPhone: scoped.row?.userPhone,
         account: scoped.row?.account,
-        userName: scoped.row?.userName,
-      };
+        userName: scoped.row?.userName
+      }
       this.searchFields.forEach((v) => {
-        if (v.prop === "userPhone" || v.prop === "account") {
-          this.$set(v.config, "readonly", true);
+        if (v.prop === 'userPhone' || v.prop === 'account') {
+          this.$set(v.config, 'readonly', true)
         } else {
-          this.$set(v.config, "readonly", false);
+          this.$set(v.config, 'readonly', false)
         }
-      });
-      this.dialogInfo.dialogFormVisible = true;
+      })
+      this.dialogInfo.dialogFormVisible = true
     },
     handleBatchAdd() {
-      this.dialogInfo.type = "batchAdd";
-      this.dialogInfo.title = "批量导入人员";
-      this.dialogInfo.dialogWidth = "35%";
-      this.filePactList = [];
-      this.dialogInfo.dialogFormVisible = true;
+      this.dialogInfo.type = 'batchAdd'
+      this.dialogInfo.title = '批量导入人员'
+      this.dialogInfo.dialogWidth = '35%'
+      this.filePactList = []
+      this.dialogInfo.dialogFormVisible = true
     },
     // 删除人员
     handleDelete() {
-      if (!this.selectionData.length)
-        return this.$message.warning("请选择需要驳回的人员");
-      this.dialogInfo.type = "delete";
-      (this.dialogInfo.title = "确认驳回"),
-        (this.dialogInfo.dialogWidth = "25%"),
-        (this.dialogInfo.dialogFormVisible = true);
+      if (!this.selectionData.length) { return this.$message.warning('请选择需要驳回的人员') }
+      this.dialogInfo.type = 'delete';
+      (this.dialogInfo.title = '确认驳回'),
+      (this.dialogInfo.dialogWidth = '25%'),
+      (this.dialogInfo.dialogFormVisible = true)
     },
     handleCommit() {
-      if (this.dialogInfo.type === "add") return this.addRow();
-      if (this.dialogInfo.type === "delete") return this.deleteRow();
-      if (this.dialogInfo.type === "update") return this.updateRow();
-      if (this.dialogInfo.type === "batchAdd") return this.batchAddRow();
+      if (this.dialogInfo.type === 'add') return this.addRow()
+      if (this.dialogInfo.type === 'delete') return this.deleteRow()
+      if (this.dialogInfo.type === 'update') return this.updateRow()
+      if (this.dialogInfo.type === 'batchAdd') return this.batchAddRow()
     },
     addRow() {
-      const refNode = this.$refs?.systemForm?.getRef();
+      const refNode = this.$refs?.systemForm?.getRef()
       refNode &&
         refNode.validate((val) => {
           if (val) {
-            this.dialogInfo.dialogFormVisible = false;
-            const trainingId = this.trainingId || "";
+            this.dialogInfo.dialogFormVisible = false
+            const trainingId = this.trainingId || ''
             const userUnitObj = this.searchFields[0].options.find(
               (v) => v.value === this.searchData.userUnitId
-            );
+            )
             const params = {
               ...this.searchData,
               trainingId,
-              userId: "",
-              userUnit: userUnitObj?.label || "",
-            };
+              userId: '',
+              userUnit: userUnitObj?.label || ''
+            }
             addTrainessApi(params).then((res) => {
               if (res.code === 200) {
-                this.$message.success(res.msg);
-                this.initData();
+                this.$message.success(res.msg)
+                this.initData()
               } else {
-                this.$message.error(res.msg);
+                this.$message.error(res.msg)
               }
-            });
+            })
           }
-        });
+        })
     },
     deleteRow() {
-      const userIds = [];
+      const userIds = []
       this.selectionData?.forEach((item) => {
-        userIds.push(item.id);
-      });
+        userIds.push(item.id)
+      })
       api.deleteTrainees(userIds).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
-          this.dialogInfo.dialogFormVisible = false;
+          this.$message.success(res.msg)
+          this.dialogInfo.dialogFormVisible = false
 
-          this.initData();
+          this.initData()
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     updateRow() {
-      const refNode = this.$refs?.systemForm?.getRef();
+      const refNode = this.$refs?.systemForm?.getRef()
       refNode &&
         refNode.validate((val) => {
           if (val) {
-            this.dialogInfo.dialogFormVisible = false;
-            const trainingId = this.trainingId || "";
+            this.dialogInfo.dialogFormVisible = false
+            const trainingId = this.trainingId || ''
             const userUnitObj = this.searchFields[0].options.find(
               (v) => v.value === this.searchData.userUnitId
-            );
+            )
             const params = {
               ...this.searchData,
               trainingId,
-              userId: this.dialogInfo.data?.userId || "",
-              userUnit: userUnitObj?.label || "",
-            };
+              userId: this.dialogInfo.data?.userId || '',
+              userUnit: userUnitObj?.label || ''
+            }
             updateTrainessApi(params).then((res) => {
               if (res.code === 200) {
-                this.$message.success(res.msg);
-                this.initData();
+                this.$message.success(res.msg)
+                this.initData()
               } else {
-                this.$message.error(res.msg);
+                this.$message.error(res.msg)
               }
-            });
+            })
           }
-        });
+        })
     },
     // 批量导入人员
     batchAddRow() {
-      const fileParams = new FormData();
-      fileParams.append("trainingId", this.trainingId || "");
+      const fileParams = new FormData()
+      fileParams.append('trainingId', this.trainingId || '')
       this.filePactList.forEach((item) => {
-        fileParams.append("file", item.raw);
-      });
+        fileParams.append('file', item.raw)
+      })
       batchAddActivityPersonnel(fileParams).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
-          this.dialogInfo.dialogFormVisible = false;
-          this.initData();
+          this.$message.success(res.msg)
+          this.dialogInfo.dialogFormVisible = false
+          this.initData()
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     // 审核
     handleReview() {
       if (!this.selectionData.length) {
-        return this.$message.warning("请选择人员");
+        return this.$message.warning('请选择人员')
       }
       if (!this.selectionData.every((v) => v.account)) {
         return this.$message.warning(
-          "选择人员有的账号未填写，请先把账号填写完整！"
-        );
+          '选择人员有的账号未填写，请先把账号填写完整！'
+        )
       }
 
       // else {
@@ -494,68 +495,66 @@ export default {
       //   console.log(userPhoneisAll);
       //   return;
       // }
-      this.info.auditor = this.userName;
-      this.info.traineesList = this.selectionData.map((v) => v.id).join(",");
+      this.info.auditor = this.userName
+      this.info.traineesList = this.selectionData.map((v) => v.id).join(',')
       api.approveTraineesList(this.info).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
-          this.initData();
+          this.$message.success(res.msg)
+          this.initData()
           //  this.$router.go(-1)
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     // 导出人员
     handleExport() {
-      activityPersonnelExport({ trainingId: this.trainingId || "" }).then(
+      activityPersonnelExport({ trainingId: this.trainingId || '' }).then(
         (res) => {
-          const { data, fileName } = res;
-          if (data.type === "application/json")
-            return this.$message.error("文件导出异常，请联系管理员");
-          puclicDownloadExcel(data, fileName);
+          const { data, fileName } = res
+          if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+          puclicDownloadExcel(data, fileName)
         }
-      );
+      )
     },
     // 下载模板
     handleDownload() {
       activityPersonnelTemplate({}).then((res) => {
-        const { data, fileName } = res;
-        if (data.type === "application/json")
-          return this.$message.error("文件导出异常，请联系管理员");
-        puclicDownloadExcel(data, fileName);
-      });
+        const { data, fileName } = res
+        if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+        puclicDownloadExcel(data, fileName)
+      })
     },
     handleFileChange(file, fileList) {
-      this.filePactList = fileList;
+      this.filePactList = fileList
     },
     handleFileRemove(file, fileList) {
-      this.filePactList = fileList;
+      this.filePactList = fileList
     },
     querySearchUser(queryString, cb) {
       const resultsData = this.selectUnitUserList.map((v) => {
-        return { ...v, value: v.userName };
-      });
+        return { ...v, value: v.userName }
+      })
       const results = resultsData.filter(
         (v) => v.value.indexOf(queryString) !== -1
-      );
-      cb(results);
+      )
+      cb(results)
     },
     handleAutocompleteSelect(data) {
-      this.searchData.userPhone = data.phone || "";
-      this.searchData.account = data.account || "";
+      this.searchData.userPhone = data.phone || ''
+      this.searchData.account = data.account || ''
     },
     userUnitChange(val) {
-      selectTraineesFormUser({ unitId: val, name: "" }).then((res) => {
+      selectTraineesFormUser({ unitId: val, name: '' }).then((res) => {
         if (res.code == 200) {
-          this.selectUnitUserList = res.data || [];
+          this.selectUnitUserList = res.data || []
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
-    },
-  },
-};
+      })
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

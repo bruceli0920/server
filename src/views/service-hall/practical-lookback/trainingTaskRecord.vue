@@ -1,5 +1,5 @@
 <template>
-  <div class="activities-management" v-loading="loading">
+  <div v-loading="loading" class="activities-management">
     <div class="header">
       <div class="title">实训活动记录</div>
       <div class="title-button" @click="handleBack">
@@ -65,7 +65,7 @@
             <!-- 人员-配置信息 -->
             <div class="setting-info">
               <ex-table
-                :displayPaping="false"
+                :display-paping="false"
                 :table-fileds="settingTableFileds"
                 :data="item.tbTraineesDtos"
                 border
@@ -86,9 +86,10 @@
                   <div v-else>暂无环境信息</div>
                 </template>
                 <template #btnSlot="{ row }">
-                  <el-button type="text" @click="handleReview(row)"
-                    >查看回顾</el-button
-                  >
+                  <el-button
+                    type="text"
+                    @click="handleReview(row)"
+                  >查看回顾</el-button>
                 </template>
               </ex-table>
             </div>
@@ -112,7 +113,7 @@
                   >
                     <template #judgesList="{ row }">
                       <div>{{ row.ratingPersonName || "--" }}</div>
-                     
+
                     </template>
                   </ex-table>
                 </template>
@@ -127,14 +128,14 @@
 </template>
 
 <script>
-import { Message } from "element-ui";
-import api from "@/api/topic";
-import { mapGetters } from "vuex";
-import { queryQuestionByScene } from "@/api/task";
-import dayjs from "dayjs";
+import { Message } from 'element-ui'
+import api from '@/api/topic'
+import { mapGetters } from 'vuex'
+import { queryQuestionByScene } from '@/api/task'
+import dayjs from 'dayjs'
 
 export default {
-  name: "",
+  name: '',
   data() {
     return {
       loading: false,
@@ -142,117 +143,117 @@ export default {
       trainingId: null,
       tableData: [],
       settingTableFileds: [
-        { prop: "userName", label: "实训人名称", columnConfig: {} },
-        { prop: "userUnit", label: "单位名称", columnConfig: {} },
-        { prop: "userPhone", label: "手机号码", columnConfig: {} },
+        { prop: 'userName', label: '实训人名称', columnConfig: {}},
+        { prop: 'userUnit', label: '单位名称', columnConfig: {}},
+        { prop: 'userPhone', label: '手机号码', columnConfig: {}},
         {
-          prop: "userStatusName",
-          label: "环境信息",
+          prop: 'userStatusName',
+          label: '环境信息',
           columnConfig: {},
-          slotName: "settingSlot",
+          slotName: 'settingSlot'
         },
-        { prop: "studentScore", label: "分数", columnConfig: {} },
+        { prop: 'studentScore', label: '分数', columnConfig: {}},
         {
-          prop: "",
-          label: "操作",
-          columnConfig: { width: "160px" },
-          slotName: "btnSlot",
-        },
+          prop: '',
+          label: '操作',
+          columnConfig: { width: '160px' },
+          slotName: 'btnSlot'
+        }
       ],
       topicTableFileds: [
-        { prop: "title", label: "", columnConfig: {}, align: "left" }, // label为当前场景名称，字段取值题目名称
+        { prop: 'title', label: '', columnConfig: {}, align: 'left' }, // label为当前场景名称，字段取值题目名称
         {
-          prop: "judgesList",
-          label: "评委",
-          columnConfig: { width: "220px" },
-          slotName: "judgesList",
-        },
-      ],
+          prop: 'judgesList',
+          label: '评委',
+          columnConfig: { width: '220px' },
+          slotName: 'judgesList'
+        }
+      ]
       //   currentCollapseKey: [],
-    };
+    }
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   computed: {
-    ...mapGetters(["userId"]),
+    ...mapGetters(['userId'])
   },
   methods: {
     initData() {
-      this.trainingId = this.$route.query?.trainingId || "";
-      api.trainingconfigdetails(this.trainingId).then((res) => {
-        this.activityInfo = res.data;
+      this.trainingId = this.$route.query?.trainingId || ''
+      api.trainingconfigdetails(this.trainingId, 2).then((res) => {
+        this.activityInfo = res.data
         this.tableData =
-          res.data?.topicVos.filter((v) => v.answerSwitch == 1) || []; //answerSwitch==2课题隐藏 1 展示（2-培训 1-考试）
+          res.data?.topicVos.filter((v) => v.answerSwitch == 1) || [] // answerSwitch==2课题隐藏 1 展示（2-培训 1-考试）
         // 获取题目信息
-        const selectCollapse = this.tableData.find((v) => v.id);
+        const selectCollapse = this.tableData.find((v) => v.id)
         if (selectCollapse && selectCollapse.sceneVos) {
           selectCollapse.sceneVos.forEach((s) => {
-            queryQuestionByScene({ sceneId: s.id || "" }).then((res) => {
-              this.$set(s, "questionList", res.data || []);
-            });
-          });
+            queryQuestionByScene({ sceneId: s.id || '' }).then((res) => {
+              this.$set(s, 'questionList', res.data || [])
+            })
+          })
         }
         // if (this.tableData.length) {
         //   this.currentCollapseKey = this.tableData.map((v) => v.id);
         // }
-      });
+      })
     },
     getTableFileds(sceneItem) {
       const fields = _.cloneDeep(this.topicTableFileds || []).map((v) => {
-        if (v.prop === "title") {
+        if (v.prop === 'title') {
           // v.label = sceneItem.name
-          v.label = "题目详情";
+          v.label = '题目详情'
         }
-        return v;
-      });
-      return fields;
+        return v
+      })
+      return fields
     },
     handleBack() {
       this.$router.push({
-        path: "/topic/sxrwjl",
-      });
+        path: '/topic/sxrwjl'
+      })
     },
     formatTime(time) {
-      const _time = time ? dayjs(time).format("YYYY-MM-DD HH:mm") : "-";
-      return _time;
+      const _time = time ? dayjs(time).format('YYYY-MM-DD HH:mm') : '-'
+      return _time
     },
     setTaskTime(rowInfo) {
-      const { row } = rowInfo;
+      const { row } = rowInfo
       const startTime = row.startTime
-        ? dayjs(row.startTime).format("YYYY-MM-DD HH:mm")
-        : "";
+        ? dayjs(row.startTime).format('YYYY-MM-DD HH:mm')
+        : ''
       const endTime = row.endTime
-        ? dayjs(row.endTime).format("YYYY-MM-DD HH:mm")
-        : "";
-      return `${startTime} 至 ${endTime}`;
+        ? dayjs(row.endTime).format('YYYY-MM-DD HH:mm')
+        : ''
+      return `${startTime} 至 ${endTime}`
     },
 
     setTaskTime(data) {
       if (data.createTime && data.endTime) {
         const startTime = data.createTime
-          ? dayjs(data.createTime).format("YYYY-MM-DD HH:mm")
-          : "";
+          ? dayjs(data.createTime).format('YYYY-MM-DD HH:mm')
+          : ''
         const endTime = data.endTime
-          ? dayjs(data.endTime).format("YYYY-MM-DD HH:mm")
-          : "";
-        return `${startTime} 至 ${endTime}`;
+          ? dayjs(data.endTime).format('YYYY-MM-DD HH:mm')
+          : ''
+        return `${startTime} 至 ${endTime}`
       }
-      return "--";
+      return '--'
     },
 
     handleReview(item) {
       this.$router.push({
-        path: "/sxrwjl/sxrwjlPersonDeatils",
+        path: '/sxrwjl/sxrwjlPersonDeatils',
         query: {
           userId: item.userId,
           topicId: item.topicId,
-          trainingId: item.trainingId,
-        },
-      });
-    },
-  },
-};
+          trainingId: item.trainingId
+        }
+      })
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .activities-management {

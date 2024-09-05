@@ -27,9 +27,9 @@
         </div>
         <div class="content-main">
           <el-collapse
+            v-model="currentCollapseKey"
             accordion
             @change="handleCollapseChange"
-            v-model="currentCollapseKey"
           >
             <el-collapse-item
               v-for="(item, index) in tableData"
@@ -55,14 +55,12 @@
                       type="primary"
                       size="mini"
                       @click.stop="handleBatchEnv(item, index)"
-                      >导入环境信息</el-button
-                    >
+                    >导入环境信息</el-button>
                     <el-button
                       type="primary"
                       size="mini"
                       @click.stop="handlePersonnel(item, index)"
-                      >新增人员</el-button
-                    >
+                    >新增人员</el-button>
                     <!-- <el-button type="primary" size="mini" @click.stop="handleEnv(item, index)">环境配置</el-button> -->
                   </div>
                 </div>
@@ -71,7 +69,7 @@
                 <!-- 人员-配置信息 -->
                 <div class="setting-info">
                   <ex-table
-                    :displayPaping="false"
+                    :display-paping="false"
                     :table-fileds="settingTableFileds"
                     :data="item.tbTraineesDtos"
                     border
@@ -94,14 +92,14 @@
                       <div v-else>暂无环境信息</div>
                     </template>
                     <template #btnSlot="{ row }">
-                      <el-button type="text" @click="handleRemovePersonnel(row)"
-                        >移除</el-button
-                      >
+                      <el-button
+                        type="text"
+                        @click="handleRemovePersonnel(row)"
+                      >移除</el-button>
                       <el-button
                         type="text"
                         @click="handleEnvRow(item, index, row)"
-                        >配置环境信息</el-button
-                      >
+                      >配置环境信息</el-button>
                     </template>
                   </ex-table>
                 </div>
@@ -117,28 +115,25 @@
                         type="primary"
                         size="mini"
                         @click.stop="handleAddHandBook(item, index)"
-                        >添加培训手册</el-button
-                      >
+                      >添加培训手册</el-button>
                     </div>
                   </div>
                   <ex-table
-                    :displayPaping="false"
+                    :display-paping="false"
                     :table-fileds="handBookTableFileds"
                     :data="item.topicAttachmentList"
                     border
                   >
-                    <template #createTime="{ row }"> {{formatTimee(row.createTime)}} </template>
+                    <template #createTime="{ row }"> {{ formatTimee(row.createTime) }} </template>
                     <template #btnSlot="{ row }">
                       <el-button
                         type="text"
                         @click="previewHandbook(item, index, row)"
-                        >预览</el-button
-                      >
+                      >预览</el-button>
                       <el-button
                         type="text"
                         @click="deleteHandBook(item, index, row)"
-                        >删除</el-button
-                      >
+                      >删除</el-button>
                     </template>
                   </ex-table>
                 </div>
@@ -152,7 +147,7 @@
                                               <div class="scene-btn"><el-button type="primary" size="mini" @click="handleQuestionConfig(item, sceneItem)">题目配置</el-button></div>
                                           </div> -->
                       <template v-for="(sceneItem, inx) in item.sceneVos">
-                        <div class="topic-info-title" :key="inx">
+                        <div :key="inx" class="topic-info-title">
                           <div>
                             {{ `场景信息${inx + 1}：${sceneItem.name}` }}
                           </div>
@@ -160,16 +155,15 @@
                             type="primary"
                             size="mini"
                             @click="handleQuestionConfig(item, sceneItem)"
-                            >题目配置</el-button
-                          >
+                          >题目配置</el-button>
                         </div>
                         <ex-table
                           :key="sceneItem.id"
-                          :displayPaping="false"
+                          :display-paping="false"
                           :table-fileds="getTableFileds(sceneItem)"
                           :data="sceneItem.questionList"
                           max-height="450px"
-                          :dispalyRowNumber="true"
+                          :dispaly-row-number="true"
                         >
                           <template #judgesList="{ row }">
                             <!-- <div>{{ row.ratingPersonName || "--" }}</div> -->
@@ -179,13 +173,11 @@
                             <el-button
                               type="text"
                               @click="handleQuestionUpdate(row)"
-                              >修改</el-button
-                            >
+                            >修改</el-button>
                             <el-button
                               type="text"
                               @click="handleQuestionDelete(row)"
-                              >删除</el-button
-                            >
+                            >删除</el-button>
                           </template>
                         </ex-table>
                       </template>
@@ -199,13 +191,12 @@
                         type="primary"
                         size="mini"
                         @click.stop="handlePaper(item)"
-                        >预览试卷</el-button
-                      >
+                      >预览试卷</el-button>
                       <el-button
                         type="primary"
                         size="mini"
                         @click.stop="handleNewSave(item)"
-                        >配置完成
+                      >配置完成
                       </el-button>
                     </div>
                   </div>
@@ -224,9 +215,9 @@
     <personnel-config-dialog
       v-if="visiblePersonnelConfig"
       v-model="visiblePersonnelConfig"
-      :basicData="basicData"
+      :basic-data="basicData"
       :data="currentTopic"
-      :currentSort="currentSort"
+      :current-sort="currentSort"
       @on-submit="handleSubmitPersonnel"
     />
     <!-- 环境配置 -->
@@ -234,8 +225,8 @@
       v-if="visibleEnvConfig"
       v-model="visibleEnvConfig"
       :data="currentTopic"
-      :currentSort="currentSort"
-      :basicData="basicData"
+      :current-sort="currentSort"
+      :basic-data="basicData"
     />
     <!-- 题目配置 -->
     <question-config
@@ -249,7 +240,7 @@
       v-if="envDialogVisible"
       v-model="envDialogVisible"
       :data="selectPersonnel"
-      :topicData="selectTopic"
+      :topic-data="selectTopic"
       @on-success="handleConfigSuccess"
     />
     <!-- 编辑题目窗口 -->
@@ -278,7 +269,7 @@
           </div>
         </div>
       </template>
-      <test-paper :basicData="basicData" :showTestPaper="showTestPaperList" />
+      <test-paper :basic-data="basicData" :show-test-paper="showTestPaperList" />
     </el-dialog>
     <!-- 批量导入环境信息 -->
     <file-import
@@ -286,7 +277,7 @@
       v-model="displayFileImport"
       title="批量导入环境信息"
       label="批量上传"
-      :hasTemplate="true"
+      :has-template="true"
       @on-close="handleConfigClose"
       @on-submit="handleConfigSubmit"
       @download-template="handleConfigTemplate"
@@ -300,7 +291,7 @@
       label=""
       tip="请上传pdf格式"
       accept=".pdf"
-      :hasTemplate="false"
+      :has-template="false"
       @on-close="handlehandbookClose"
       @on-submit="handlehandbookSubmit"
     />
@@ -308,16 +299,16 @@
 </template>
 
 <script>
-import { formatTimee } from "@/utils/index";
-import BasicInfo from "./components/basic-info.vue"; // 基本信息
-import PersonnelConfigDialog from "./components/personnel-config-dialog.vue"; // 人员配置
-import QuestionConfig from "./question-config.vue"; // 人员配置
-import EnvConfig from "./env-config.vue"; // 环境配置
-import EnvConfigDialog from "./components/env-config-dialog-new.vue";
-import QuestionConfigDialog from "./components/question-config-dialog.vue";
-import FileImport from "@/views/components/file-import-dialog/index.vue";
-import TestPaper from "./test-paper.vue"; // 试卷预览
-import api from "@/api/topic";
+import { formatTimee } from '@/utils/index'
+import BasicInfo from './components/basic-info.vue' // 基本信息
+import PersonnelConfigDialog from './components/personnel-config-dialog.vue' // 人员配置
+import QuestionConfig from './question-config.vue' // 人员配置
+import EnvConfig from './env-config.vue' // 环境配置
+import EnvConfigDialog from './components/env-config-dialog-new.vue'
+import QuestionConfigDialog from './components/question-config-dialog.vue'
+import FileImport from '@/views/components/file-import-dialog/index.vue'
+import TestPaper from './test-paper.vue' // 试卷预览
+import api from '@/api/topic'
 import {
   confirmTraining,
   removeActivityPersonnel,
@@ -329,14 +320,14 @@ import {
   importTraineesSupport,
   uploadTrainFiles,
   downloadTrainFiles,
-  deleteTrainFiles,
-} from "@/api/task";
-import { puclicDownloadExcel } from "@/api/public";
-import _ from "lodash";
-import { mapGetters } from "vuex";
+  deleteTrainFiles
+} from '@/api/task'
+import { puclicDownloadExcel } from '@/api/public'
+import _ from 'lodash'
+import { mapGetters } from 'vuex'
 
 export default {
-  name: "PersonnelConfig",
+  name: 'PersonnelConfig',
   components: {
     BasicInfo,
     PersonnelConfigDialog,
@@ -345,31 +336,31 @@ export default {
     TestPaper,
     EnvConfigDialog,
     QuestionConfigDialog,
-    FileImport,
+    FileImport
   },
   data() {
     return {
       formatTimee,
-      trainingId: "",
+      trainingId: '',
       basicData: {},
       basicDataFields: [
-        { prop: "trainingName", label: "活动名称" },
-        { prop: "taskTime", label: "活动时间", slotName: "taskTime" },
+        { prop: 'trainingName', label: '活动名称' },
+        { prop: 'taskTime', label: '活动时间', slotName: 'taskTime' },
 
         {
-          prop: "expirationTime",
-          label: "报名截止时间",
-          slotName: "expirationTime",
+          prop: 'expirationTime',
+          label: '报名截止时间',
+          slotName: 'expirationTime'
         },
 
-        { prop: "trainingUnitName", label: "组织单位" },
-        { prop: "createName", label: "组织人" },
+        { prop: 'trainingUnitName', label: '组织单位' },
+        { prop: 'createName', label: '组织人' },
 
-        { prop: "createTime", label: "创建时间", slotName: "createTime" },
-        { prop: "approveUnitName", label: "审批单位" },
-        { prop: "auditor", label: "审批人" },
-        { prop: "auditorTime", label: "审批时间", slotName: "auditorTime" },
-        { prop: "describes", label: "任务介绍" },
+        { prop: 'createTime', label: '创建时间', slotName: 'createTime' },
+        { prop: 'approveUnitName', label: '审批单位' },
+        { prop: 'auditor', label: '审批人' },
+        { prop: 'auditorTime', label: '审批时间', slotName: 'auditorTime' },
+        { prop: 'describes', label: '任务介绍' }
         // { prop: 'mmmmm', label: '有无风采' },
       ],
       visiblePersonnelConfig: false,
@@ -381,52 +372,52 @@ export default {
       currentScene: null, // 当前场景
       testPaperVisible: false,
       settingTableFileds: [
-        { prop: "userName", label: "实训人名称", columnConfig: {} },
-        { prop: "userUnit", label: "单位名称", columnConfig: {} },
-        { prop: "account", label: "账号", columnConfig: {} },
+        { prop: 'userName', label: '实训人名称', columnConfig: {}},
+        { prop: 'userUnit', label: '单位名称', columnConfig: {}},
+        { prop: 'account', label: '账号', columnConfig: {}},
         {
-          prop: "userStatusName",
-          label: "环境信息",
+          prop: 'userStatusName',
+          label: '环境信息',
           columnConfig: {},
-          slotName: "settingSlot",
+          slotName: 'settingSlot'
         },
         {
-          prop: "",
-          label: "操作",
-          columnConfig: { width: "160px" },
-          slotName: "btnSlot",
-        },
+          prop: '',
+          label: '操作',
+          columnConfig: { width: '160px' },
+          slotName: 'btnSlot'
+        }
       ],
       handBookTableFileds: [
-        { prop: "attachmentName", label: "名称", columnConfig: {} },
-        { prop: "createName", label: "创建人", columnConfig: {} },
+        { prop: 'attachmentName', label: '名称', columnConfig: {}},
+        { prop: 'createName', label: '创建人', columnConfig: {}},
         {
-          prop: "createTime",
-          slotName: "createTime",
-          label: "创建时间",
-          columnConfig: {},
+          prop: 'createTime',
+          slotName: 'createTime',
+          label: '创建时间',
+          columnConfig: {}
         },
         {
-          prop: "",
-          label: "操作",
-          columnConfig: { width: "160px" },
-          slotName: "btnSlot",
-        },
+          prop: '',
+          label: '操作',
+          columnConfig: { width: '160px' },
+          slotName: 'btnSlot'
+        }
       ],
       topicTableFileds: [
-        { prop: "title", label: "", columnConfig: {}, align: "left" }, // label为当前场景名称，字段取值题目名称
+        { prop: 'title', label: '', columnConfig: {}, align: 'left' }, // label为当前场景名称，字段取值题目名称
         {
-          prop: "judgesList",
-          label: "评委",
-          columnConfig: { width: "320px" },
-          slotName: "judgesList",
+          prop: 'judgesList',
+          label: '评委',
+          columnConfig: { width: '320px' },
+          slotName: 'judgesList'
         },
         {
-          prop: "",
-          label: "操作",
-          columnConfig: { width: "160px" },
-          slotName: "btnSlot",
-        },
+          prop: '',
+          label: '操作',
+          columnConfig: { width: '160px' },
+          slotName: 'btnSlot'
+        }
       ],
       envDialogVisible: false,
       selectPersonnel: null,
@@ -434,70 +425,70 @@ export default {
       questionItem: {},
       showTestPaperList: [],
       displayFileImport: false,
-      currentCollapseKey: "",
-      handbookUpload: false,
-    };
+      currentCollapseKey: '',
+      handbookUpload: false
+    }
   },
   watch: {
     value: {
       handler(nVal) {
-        this.dialogVisible = nVal;
+        this.dialogVisible = nVal
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   computed: {
-    ...mapGetters(["userName"]),
+    ...mapGetters(['userName'])
   },
   methods: {
     initData(openCollapseKey) {
-      this.trainingId = this.$route.query?.trainingId || "";
-      api.trainingconfigdetails(this.trainingId).then((res) => {
-        this.basicData = res.data;
-        this.tableData = res.data?.topicVos || [];
+      this.trainingId = this.$route.query?.trainingId || ''
+      api.trainingconfigdetails(this.trainingId, 2).then((res) => {
+        this.basicData = res.data
+        this.tableData = res.data?.topicVos || []
         if (this.tableData.length) {
-          this.currentCollapseKey = openCollapseKey || this.tableData[0].id;
-          this.handleCollapseChange(this.currentCollapseKey);
+          this.currentCollapseKey = openCollapseKey || this.tableData[0].id
+          this.handleCollapseChange(this.currentCollapseKey)
         }
-      });
+      })
     },
     // 打开或者关闭折叠面板
     handleCollapseChange(arg) {
       if (arg) {
         // 打开折叠面板
-        const selectCollapse = this.tableData.find((v) => v.id === arg);
+        const selectCollapse = this.tableData.find((v) => v.id === arg)
         if (selectCollapse && selectCollapse.sceneVos) {
           selectCollapse.sceneVos.forEach((s) => {
-            queryQuestionByScene({ sceneId: s.id || "" }).then((res) => {
-              this.$set(s, "questionList", res.data || []);
-            });
-          });
+            queryQuestionByScene({ sceneId: s.id || '' }).then((res) => {
+              this.$set(s, 'questionList', res.data || [])
+            })
+          })
         }
       }
     },
     // 处理人员配置按钮
     handlePersonnel(item, index) {
-      this.currentTopic = item;
-      this.currentSort = index + 1;
-      this.visiblePersonnelConfig = true;
+      this.currentTopic = item
+      this.currentSort = index + 1
+      this.visiblePersonnelConfig = true
     },
     // 处理环境配置按钮
     handleEnv(item, index) {
       if (item.tbTraineesDtos && item.tbTraineesDtos.length) {
-        this.currentTopic = item;
-        this.currentSort = index + 1;
-        this.visibleEnvConfig = true;
+        this.currentTopic = item
+        this.currentSort = index + 1
+        this.visibleEnvConfig = true
       } else {
-        this.$message.warning("请配置人员");
+        this.$message.warning('请配置人员')
       }
     },
     handleBatchEnv(item, index) {
       if (item?.tbTraineesDtos?.length) {
-        this.selectTopic = item;
-        this.displayFileImport = true;
+        this.selectTopic = item
+        this.displayFileImport = true
         return
       }
       this.$message.warning('请新增人员')
@@ -505,262 +496,259 @@ export default {
     handleEnvRow(item, index, row) {
       // this.currentTopic = item
       // this.currentSort = index + 1
-      this.selectPersonnel = row;
-      this.selectTopic = item;
-      this.envDialogVisible = true;
+      this.selectPersonnel = row
+      this.selectTopic = item
+      this.envDialogVisible = true
     },
     // 处理题目配置
     handleQuestionConfig(item, sceneItem) {
-      this.currentTopic = item;
-      this.currentScene = sceneItem;
-      this.visibleQuestionConfig = true;
+      this.currentTopic = item
+      this.currentScene = sceneItem
+      this.visibleQuestionConfig = true
     },
     // 处理试卷预览按钮
     handlePaper(item) {
       if (item) {
-        this.showTestPaperList = [item.id];
+        this.showTestPaperList = [item.id]
       }
-      this.testPaperVisible = true;
+      this.testPaperVisible = true
     },
     handleSubmitPersonnel(item) {
-      this.initData(item.id);
+      this.initData(item.id)
     },
     // 保存扭转状态
     handleSave() {
-      confirmTraining({ id: this.basicData?.id || "" }).then((res) => {
+      confirmTraining({ id: this.basicData?.id || '' }).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
+          this.$message.success(res.msg)
           this.$router.push({
-            path: "/topic/sxrwpz",
-          });
+            path: '/topic/sxrwpz'
+          })
         } else {
-          this.$message.warning(res.msg);
+          this.$message.warning(res.msg)
         }
-      });
+      })
     },
     // 扭转状态 新接口
     handleNewSave(item) {
       const params = {
         trainingId: this.trainingId,
         topicIds: [item.id],
-        operator: this.userName,
-      };
+        operator: this.userName
+      }
       topicconfigsubmit(params).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
+          this.$message.success(res.msg)
           this.$router.push({
-            path: "/topic/sxrwpz",
-          });
+            path: '/topic/sxrwpz'
+          })
         } else {
-          this.$message.warning(res.msg);
+          this.$message.warning(res.msg)
         }
-      });
+      })
     },
     handleStaging() {},
     getTableFileds(sceneItem) {
       const fields = _.cloneDeep(this.topicTableFileds || []).map((v) => {
-        if (v.prop === "title") {
+        if (v.prop === 'title') {
           // v.label = sceneItem.name
-          v.label = "题目详情";
+          v.label = '题目详情'
         }
-        return v;
-      });
-      return fields;
+        return v
+      })
+      return fields
     },
     handleQuestionUpdate(row) {
-      this.questionItem = row;
-      this.questionItem = row;
+      this.questionItem = row
+      this.questionItem = row
       this.questionItem.ratingPerson = (row?.questionJudgeDtoList || []).map(v => v.judgeId), // 题目评分人 id
-      this.questionConfigVisible = true;
+      this.questionConfigVisible = true
     },
     handleQuestionDelete(row) {
-      this.$open("删除确认", "确定删除当前题目？", () => {
-        deleteQuestions({ id: row.id || "" }).then((res) => {
+      this.$open('删除确认', '确定删除当前题目？', () => {
+        deleteQuestions({ id: row.id || '' }).then((res) => {
           if (res.code == 200) {
-            this.$message.success(res.msg);
-            queryQuestionByScene({ sceneId: row.sceneId || "" }).then((res) => {
+            this.$message.success(res.msg)
+            queryQuestionByScene({ sceneId: row.sceneId || '' }).then((res) => {
               this.tableData.forEach((t) => {
                 (t.sceneVos || []).forEach((s) => {
                   if (s.id === row.sceneId) {
-                    this.$set(s, "questionList", res.data || []);
+                    this.$set(s, 'questionList', res.data || [])
                   }
-                });
-              });
-            });
+                })
+              })
+            })
           } else {
-            this.$message.error(res.msg);
+            this.$message.error(res.msg)
           }
-        });
-      });
+        })
+      })
     },
     handleQuestionSubmit(rowData) {
       const params = {
         ...rowData,
-        sceneId: this.questionItem?.sceneId || "",
-      };
-      const questionsFun = updateQuestions;
+        sceneId: this.questionItem?.sceneId || ''
+      }
+      const questionsFun = updateQuestions
       questionsFun(params).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
+          this.$message.success(res.msg)
           queryQuestionByScene({
-            sceneId: this.questionItem?.sceneId || "",
+            sceneId: this.questionItem?.sceneId || ''
           }).then((res) => {
-            this.questionConfigVisible = false;
+            this.questionConfigVisible = false
             this.tableData.forEach((t) => {
               (t.sceneVos || []).forEach((s) => {
                 if (s.id === this.questionItem?.sceneId) {
-                  this.$set(s, "questionList", res.data || []);
+                  this.$set(s, 'questionList', res.data || [])
                 }
-              });
-            });
-          });
+              })
+            })
+          })
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     handleRemovePersonnel(row) {
-      this.$open("移除确认", "确定移除当前人员？", () => {
+      this.$open('移除确认', '确定移除当前人员？', () => {
         const params = {
-          trainingId: row.trainingId || "",
-          userId: row.userId || "",
-          topicId: row.topicId || "",
-        };
+          trainingId: row.trainingId || '',
+          userId: row.userId || '',
+          topicId: row.topicId || ''
+        }
         removeActivityPersonnel(params).then((res) => {
           if (res.code == 200) {
-            this.$message.success(res.msg);
-            this.initData(this.currentCollapseKey);
+            this.$message.success(res.msg)
+            this.initData(this.currentCollapseKey)
           } else {
-            this.$message.error(res.msg);
+            this.$message.error(res.msg)
           }
-        });
-      });
+        })
+      })
     },
     handleCloseQuestionConfig() {
-      const { currentScene } = this;
-      queryQuestionByScene({ sceneId: currentScene.id || "" }).then((res) => {
+      const { currentScene } = this
+      queryQuestionByScene({ sceneId: currentScene.id || '' }).then((res) => {
         this.tableData.forEach((t) => {
           (t.sceneVos || []).forEach((s) => {
             if (s.id === currentScene.id) {
-              this.$set(s, "questionList", res.data || []);
+              this.$set(s, 'questionList', res.data || [])
             }
-          });
-        });
-      });
+          })
+        })
+      })
     },
     // 环境配置模板下载
     handleConfigTemplate() {
       const params = {
         trainingId: String(this.trainingId),
-        topicId: String(this.selectTopic.id || ""),
-      };
+        topicId: String(this.selectTopic.id || '')
+      }
       exportTrainingSupport(params).then((res) => {
-        const { data, fileName } = res;
-        if (data.type === "application/json")
-          return this.$message.error("文件导出异常，请联系管理员");
-        puclicDownloadExcel(data, fileName);
-      });
+        const { data, fileName } = res
+        if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+        puclicDownloadExcel(data, fileName)
+      })
     },
     // 环境配置信息导入
     handleConfigSubmit(fileList) {
       const formData = new FormData();
       (fileList || []).forEach((item) => {
-        formData.append("file", item.raw);
-        formData.append("topicId", String(this.selectTopic.id || ""));
-        formData.append("trainingId", String(this.trainingId));
-      });
+        formData.append('file', item.raw)
+        formData.append('topicId', String(this.selectTopic.id || ''))
+        formData.append('trainingId', String(this.trainingId))
+      })
       importTraineesSupport(formData).then((res) => {
         if (res.code == 200) {
-          this.displayFileImport = false;
-          this.$message.success(res.msg);
-          this.initData(this.selectTopic?.id);
+          this.displayFileImport = false
+          this.$message.success(res.msg)
+          this.initData(this.selectTopic?.id)
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     // 环境配置信息窗口关闭
     handleConfigClose() {
-      this.displayFileImport = false;
+      this.displayFileImport = false
     },
     handleConfigSuccess(item) {
-      this.initData(this.currentCollapseKey);
+      this.initData(this.currentCollapseKey)
     },
     getJudgesName(row) {
-      if (row.questionJudgeDtoList && row.questionJudgeDtoList.length)
-        return row.questionJudgeDtoList.map(v => v.judgeName || '').join(",");
-      return "--";
+      if (row.questionJudgeDtoList && row.questionJudgeDtoList.length) { return row.questionJudgeDtoList.map(v => v.judgeName || '').join(',') }
+      return '--'
     },
     setTaskTime(data) {
       if (data.createTime && data.endTime) {
-        return `${data.createTime} - ${data.endTime}`;
+        return `${data.createTime} - ${data.endTime}`
       }
-      return "--";
+      return '--'
     },
 
-    //用户手册
+    // 用户手册
     handleAddHandBook(item) {
-      this.selectTopic = item;
-      this.handbookUpload = true;
+      this.selectTopic = item
+      this.handbookUpload = true
     },
 
     handlehandbookClose() {
-      this.handbookUpload = false;
+      this.handbookUpload = false
     },
 
     // 上传培训资料
     handlehandbookSubmit(fileList) {
       const formData = new FormData();
       (fileList || []).forEach((item) => {
-        formData.append("df", item.raw);
-        formData.append("topicId", String(this.selectTopic?.id || ""));
-        formData.append("trainingId", String(this.trainingId));
-        formData.append("userName", this.userName);
-      });
+        formData.append('df', item.raw)
+        formData.append('topicId', String(this.selectTopic?.id || ''))
+        formData.append('trainingId', String(this.trainingId))
+        formData.append('userName', this.userName)
+      })
       uploadTrainFiles(formData).then((res) => {
         if (res.code == 200) {
-          this.handbookUpload = false;
-          this.$message.success(res.msg);
-          this.initData(this.currentCollapseKey);
+          this.handbookUpload = false
+          this.$message.success(res.msg)
+          this.initData(this.currentCollapseKey)
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     // 删除培训资料
     deleteHandBook(item, index, row) {
       const params = {
-        fileName: row.attachmentName || "",
-        topicId: item?.id || "",
-      };
-      this.$open("删除确认", "确认删除该文件？", () => {
+        fileName: row.attachmentName || '',
+        topicId: item?.id || ''
+      }
+      this.$open('删除确认', '确认删除该文件？', () => {
         deleteTrainFiles(params).then((res) => {
           if (res.code == 200) {
-            this.$message.success(res.msg);
-            this.initData(this.currentCollapseKey);
+            this.$message.success(res.msg)
+            this.initData(this.currentCollapseKey)
           } else {
-            this.$message.error(res.msg);
+            this.$message.error(res.msg)
           }
-        });
-      });
+        })
+      })
     },
     previewHandbook(item, index, row) {
       const params = {
         filePath: row.type == 1 ? row.ossUrl : row.localUrl,
-        flag: true,
-      };
+        flag: true
+      }
       downloadTrainFiles(params).then((res) => {
-        const { data, fileName } = res;
-        if (data.type === "application/json")
-          return this.$message.error("文件导出异常，请联系管理员");
-        let fileUrl = window.URL.createObjectURL(
-          new Blob([data], { type: "application/pdf" })
-        );
-        window.open(`${fileUrl}#filename=${fileName}`, "_blank");
-      });
-    },
-  },
-};
+        const { data, fileName } = res
+        if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+        const fileUrl = window.URL.createObjectURL(
+          new Blob([data], { type: 'application/pdf' })
+        )
+        window.open(`${fileUrl}#filename=${fileName}`, '_blank')
+      })
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

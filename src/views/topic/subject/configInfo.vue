@@ -33,9 +33,9 @@
       <div class="title">课题配置：</div>
       <div>
         <el-collapse
+          v-model="currentCollapseId"
           accordion
           @change="handleCollapseChange"
-          v-model="currentCollapseId"
         >
           <el-collapse-item
             v-for="(item, index) in tableData"
@@ -59,56 +59,57 @@
                 <div>实训场景列表</div>
                 <div>已选中实验场景：{{ item.sceneIds.length }}</div>
                 <div>
-                  <el-button type="primary" @click="handleSelect(item)"
-                    >选择实验场景</el-button
-                  >
+                  <el-button
+                    type="primary"
+                    @click="handleSelect(item)"
+                  >选择实验场景</el-button>
                 </div>
               </template>
             </div>
             <el-checkbox-group v-model="item.sceneIds">
               <el-checkbox
                 v-for="(el, i) in item.child"
-                :label="el.id"
                 :key="i"
+                :label="el.id"
               >
                 {{ el.name }}
                 <div v-if="item.topicTypeId && item.topicTypeId !== 1">
                   <el-button
+                    v-if="item.id == el.topicId"
                     type="primary"
                     size="mini"
-                    v-if="item.id == el.topicId"
                     @click="handleUpdate(item, el)"
-                    >修改</el-button
-                  >
+                  >修改</el-button>
                   <el-button
                     type="primary"
                     size="mini"
                     @click="handleDele(item, el)"
-                    >删除</el-button
-                  >
+                  >删除</el-button>
                 </div>
               </el-checkbox>
             </el-checkbox-group>
             <div v-if="showAddSceneIcon(item)" class="i">
-              <i class="el-icon-plus" @click="handleAdd(item)"></i>
+              <i class="el-icon-plus" @click="handleAdd(item)" />
             </div>
           </el-collapse-item>
         </el-collapse>
       </div>
     </div>
     <div class="button">
-      <el-button type="primary" size="mini" @click="handleClick"
-        >确 定</el-button
-      >
+      <el-button
+        type="primary"
+        size="mini"
+        @click="handleClick"
+      >确 定</el-button>
     </div>
     <!-- 新增实验场景 -->
     <template v-if="dialogVisible">
       <addConfigInfo
-        :dialogVisible="dialogVisible"
-        :titleData="titleData"
-        :itemInfo="itemInfo"
+        :dialog-visible="dialogVisible"
+        :title-data="titleData"
+        :item-info="itemInfo"
         @closeDialog="closeDialog"
-      ></addConfigInfo>
+      />
     </template>
     <!-- 试验场景选择窗口 -->
     <el-dialog
@@ -119,12 +120,12 @@
       @close="handleClose"
     >
       <el-input
+        v-model="keyWords"
         placeholder="请输入内容"
         suffix-icon="el-icon-search"
-        @input="handleSearch"
-        v-model="keyWords"
         :clearable="true"
-      ></el-input>
+        @input="handleSearch"
+      />
       <!-- selectTopic.topicTypeId == 1 故障注入类型课题为单选-->
       <!-- <ex-table
         v-if="selectTopic.topicTypeId === 1"
@@ -145,20 +146,20 @@
       ></ex-table> -->
       <ex-table
         ref="multipleTable"
-        :displayPaping="false"
+        :display-paping="false"
         row-type="multiple"
         :dispaly-row-number="true"
         :column-config="{}"
         :table-fileds="sceneTableFileds"
         :data="visibleTestInfo.tableData"
         row-key="id"
-        @selection-change="handleSelectChange"
         height="400px"
-      ></ex-table>
+        @selection-change="handleSelectChange"
+      />
       <span slot="footer">
-        <el-button @click="visibleTestInfo.visibleTest = false"
-          >取 消</el-button
-        >
+        <el-button
+          @click="visibleTestInfo.visibleTest = false"
+        >取 消</el-button>
         <el-button type="primary" @click="handleConfirm">确 定</el-button>
       </span>
     </el-dialog>
@@ -166,26 +167,26 @@
 </template>
 
 <script>
-import dayjs from "dayjs";
+import dayjs from 'dayjs'
 
-import { setTaskTime, formatTimee } from "@/utils/index";
-import api from "@/api/topic";
-import _ from "lodash";
-import addConfigInfo from "./dialog/addConfigInfo.vue";
+import { setTaskTime, formatTimee } from '@/utils/index'
+import api from '@/api/topic'
+import _ from 'lodash'
+import addConfigInfo from './dialog/addConfigInfo.vue'
 export default {
+  name: '',
   components: { addConfigInfo },
-  name: "",
   data() {
     return {
       setTaskTime,
       formatTimee,
-      currentCollapseId: "",
+      currentCollapseId: '',
       detailInfo: { trainingName: null },
       tableData: [],
       cacheTableData: [],
       list: [],
       training_id: null,
-      search: "",
+      search: '',
       selectTopic: null,
       oldValueList: [],
       dialogVisible: false,
@@ -194,214 +195,211 @@ export default {
       visibleTestInfo: {
         visibleTest: false,
         data: null,
-        title: "选择实验场景",
+        title: '选择实验场景',
         tableData: [], // 可选择的场景
-        sceneIds: [], // 已经选择的场景id
+        sceneIds: [] // 已经选择的场景id
       },
-      sceneTableFileds: [{ prop: "name", label: "场景名称" }],
+      sceneTableFileds: [{ prop: 'name', label: '场景名称' }],
       sceneData: [],
       selections: [],
-      keyWords: "",
-      radioSelectvalue: "",
-    };
+      keyWords: '',
+      radioSelectvalue: ''
+    }
   },
   created() {},
   mounted() {
     if (this.$route.query.id) {
-      this.training_id = this.$route.query.id;
-      this.initData();
+      this.training_id = this.$route.query.id
+      this.initData()
     }
   },
   methods: {
     async trainingconfigdetails(id) {
-      const { code, msg, data } = await api.trainingconfigdetails(
-        this.training_id
-      );
+      const { code, msg, data } = await api.trainingconfigdetails(this.training_id, 2)
       if (code == 200 && data) {
         Object.keys(data).forEach((i) => {
-          this.detailInfo[i] = data[i];
-        });
-        this.detailInfo.id = this.training_id;
+          this.detailInfo[i] = data[i]
+        })
+        this.detailInfo.id = this.training_id
         this.tableData = data.topicVos.map((v) => {
           return {
             ...v,
             child: v.sceneVos,
-            sceneIds: (v.sceneVos || []).map((v) => v.id),
-          };
-        });
-        this.currentCollapseId = id || this.tableData?.[0]?.id || "";
-        this.handleCollapseChange(this.currentCollapseId);
+            sceneIds: (v.sceneVos || []).map((v) => v.id)
+          }
+        })
+        this.currentCollapseId = id || this.tableData?.[0]?.id || ''
+        this.handleCollapseChange(this.currentCollapseId)
       }
     },
     initData() {
-      this.trainingconfigdetails();
+      this.trainingconfigdetails()
     },
     handleBack() {
-      this.$router.go(-1);
+      this.$router.go(-1)
     },
     handleCollapseChange(arg) {
       this.tableData.forEach((s) => {
-        const cacheTopic = this.cacheTableData.find((v) => v.id === s.id);
+        const cacheTopic = this.cacheTableData.find((v) => v.id === s.id)
         if (cacheTopic) {
-          const cacheScene = cacheTopic.child || [];
+          const cacheScene = cacheTopic.child || []
           cacheScene.forEach((c) => {
-            const selectScene = s.child.find((m) => m.id === c.id);
+            const selectScene = s.child.find((m) => m.id === c.id)
             if (!selectScene) {
-              s.child.push(c);
+              s.child.push(c)
             }
-          });
+          })
         }
-        s.sceneIds = (s.child || []).map((v) => v.id);
-      });
-      this.selectTopic = this.tableData.find((v) => v.id === arg);
+        s.sceneIds = (s.child || []).map((v) => v.id)
+      })
+      this.selectTopic = this.tableData.find((v) => v.id === arg)
     },
     handleClick() {
       const params = _.cloneDeep(this.tableData).map((v) => {
-        if (v.answerSwitch !== 2 && !v.sceneIds.length)
-          return this.$message.error("请给每个课题绑定对应场景！");
+        if (v.answerSwitch !== 2 && !v.sceneIds.length) { return this.$message.error('请给每个课题绑定对应场景！') }
         return {
-          topicId: v.id || "",
+          topicId: v.id || '',
           sceneIds: v.sceneIds || [],
-          isInjectionFault: v.isInjectionFault,
-        };
-      });
+          isInjectionFault: v.isInjectionFault
+        }
+      })
       api.configtopic(params).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg);
-          this.trainingconfigdetails(this.selectTopic.id);
+          this.$message.success(res.msg)
+          this.trainingconfigdetails(this.selectTopic.id)
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     handleAdd(item) {
-      this.titleData = 0;
-      this.$set(this.itemInfo, "platformName", item?.platformName);
-      this.$set(this.itemInfo, "type", item?.platform);
-      this.$set(this.itemInfo, "topicTypeName", item?.topicTypeName);
-      this.$set(this.itemInfo, "category", item?.category);
-      this.$set(this.itemInfo, "categoryName", item?.categoryName);
-      this.$set(this.itemInfo, "topicId", item?.id);
-      this.dialogVisible = !this.dialogVisible;
+      this.titleData = 0
+      this.$set(this.itemInfo, 'platformName', item?.platformName)
+      this.$set(this.itemInfo, 'type', item?.platform)
+      this.$set(this.itemInfo, 'topicTypeName', item?.topicTypeName)
+      this.$set(this.itemInfo, 'category', item?.category)
+      this.$set(this.itemInfo, 'categoryName', item?.categoryName)
+      this.$set(this.itemInfo, 'topicId', item?.id)
+      this.dialogVisible = !this.dialogVisible
     },
     handleUpdate(item, row) {
-      this.titleData = 1;
-      this.$set(row, "platformName", item?.platformName);
-      this.$set(row, "topicTypeName", item?.topicTypeName);
-      this.itemInfo = row;
-      this.dialogVisible = !this.dialogVisible;
+      this.titleData = 1
+      this.$set(row, 'platformName', item?.platformName)
+      this.$set(row, 'topicTypeName', item?.topicTypeName)
+      this.itemInfo = row
+      this.dialogVisible = !this.dialogVisible
     },
     handleDele(item, el) {
-      this.$open("删除确认", "是否确认删除当前场景", async () => {
+      this.$open('删除确认', '是否确认删除当前场景', async() => {
         const data = {
           topicId: item.id,
-          sceneId: el.id,
-        };
+          sceneId: el.id
+        }
         api.deletetopicscene(data).then((res) => {
           if (res.code == 200) {
-            this.$message.success(res.msg);
+            this.$message.success(res.msg)
             this.tableData.forEach((v) => {
               if (v.id === item.id) {
-                const deleteIndex = v.child.findIndex((s) => s.id === el.id);
-                v.child.splice(deleteIndex, 1);
+                const deleteIndex = v.child.findIndex((s) => s.id === el.id)
+                v.child.splice(deleteIndex, 1)
               }
-            });
-            this.setCatchInfo();
-            this.trainingconfigdetails(item.id);
+            })
+            this.setCatchInfo()
+            this.trainingconfigdetails(item.id)
           } else {
-            this.$message.error(msg);
+            this.$message.error(msg)
           }
-        });
-      });
+        })
+      })
     },
     closeDialog(flag) {
-      this.dialogVisible = !this.dialogVisible;
+      this.dialogVisible = !this.dialogVisible
       if (flag) {
         // 新增或者修改成功
-        this.setCatchInfo();
-        this.trainingconfigdetails(this.itemInfo.topicId);
+        this.setCatchInfo()
+        this.trainingconfigdetails(this.itemInfo.topicId)
       }
-      this.search = "";
-      this.itemInfo = {};
+      this.search = ''
+      this.itemInfo = {}
     },
     setCatchInfo() {
-      this.cacheTableData = _.cloneDeep(this.tableData);
+      this.cacheTableData = _.cloneDeep(this.tableData)
     },
     handleSelect(topicItem) {
-      this.visibleTestInfo.tableData = [];
-      this.visibleTestInfo.visibleTest = true;
+      this.visibleTestInfo.tableData = []
+      this.visibleTestInfo.visibleTest = true
 
       api
         .scenelist({
-          category: topicItem?.category || "",
-          type: topicItem?.platform || "",
-          flag: topicItem.topicTypeId === 1 ? "2" : "1",
-          topicId: topicItem.id || "",
+          category: topicItem?.category || '',
+          type: topicItem?.platform || '',
+          flag: topicItem.topicTypeId === 1 ? '2' : '1',
+          topicId: topicItem.id || ''
         })
         .then((res) => {
           if (res.code == 200) {
-            this.sceneData = _.cloneDeep(res.data || []);
+            this.sceneData = _.cloneDeep(res.data || [])
             this.visibleTestInfo.tableData = this.sceneData.filter(
               (v) => v.name.indexOf(this.keyWords) !== -1
-            );
-            this.visibleTestInfo.sceneIds = topicItem.sceneIds;
+            )
+            this.visibleTestInfo.sceneIds = topicItem.sceneIds
             this.$nextTick(() => {
-              this.setSelectStyle(topicItem);
-            });
+              this.setSelectStyle(topicItem)
+            })
           }
-        });
+        })
     },
     handleSelectChange(selections) {
-      this.selections = selections;
+      this.selections = selections
     },
     handleSelectRow({ row }) {},
     handleRowClick(row, column, event) {
-      this.radioSelectvalue = row.id;
-      this.selections = [row];
+      this.radioSelectvalue = row.id
+      this.selections = [row]
     },
     handleClose() {
-      this.selections = [];
+      this.selections = []
     },
     handleConfirm() {
-      const sceneIds = this.selections.map((v) => v.id);
-      this.$set(this.selectTopic, "sceneIds", sceneIds);
-      this.$set(this.selectTopic, "child", _.cloneDeep(this.selections));
-      this.visibleTestInfo.visibleTest = false;
+      const sceneIds = this.selections.map((v) => v.id)
+      this.$set(this.selectTopic, 'sceneIds', sceneIds)
+      this.$set(this.selectTopic, 'child', _.cloneDeep(this.selections))
+      this.visibleTestInfo.visibleTest = false
     },
     handleSearch() {
       this.visibleTestInfo.tableData = this.sceneData.filter(
         (v) => v.name.indexOf(this.keyWords) !== -1
-      );
+      )
     },
     setSelectStyle(topicItem) {
       // 如果是故障注入
       if (topicItem.topicTypeId === 1) {
         return (this.radioSelectvalue =
-          this.visibleTestInfo?.sceneIds?.[0] || "");
+          this.visibleTestInfo?.sceneIds?.[0] || '')
       }
       // 不是故障注入
-      const tableNode = this.$refs?.multipleTable?.getRef();
+      const tableNode = this.$refs?.multipleTable?.getRef()
       this.visibleTestInfo.tableData.forEach((row) => {
         if (this.visibleTestInfo.sceneIds.indexOf(row.id) !== -1) {
-          tableNode && tableNode.toggleRowSelection(row, true);
+          tableNode && tableNode.toggleRowSelection(row, true)
         }
-      });
+      })
     },
     showAddSceneIcon(item) {
       // 是否故障注入
-      const isInjectionFault = item.topicTypeId && item.topicTypeId == 1;
+      const isInjectionFault = item.topicTypeId && item.topicTypeId == 1
       // 是否培训课题
-      const isTrain = item.answerSwitch && item.answerSwitch == 2;
+      const isTrain = item.answerSwitch && item.answerSwitch == 2
       // 如果是故障注入或者培训类型课题，就不需要添加场景
-      if (isInjectionFault || isTrain) return false;
-      return true;
+      if (isInjectionFault || isTrain) return false
+      return true
     },
     getAnswerSwatchName(val) {
-      if (val == 2) return "培训";
-      return "考试";
-    },
-  },
-};
+      if (val == 2) return '培训'
+      return '考试'
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
