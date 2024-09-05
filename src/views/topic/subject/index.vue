@@ -132,7 +132,7 @@ export default {
 
   methods: {
     formatTime(time) {
-      const _time = time ? dayjs(time).format("YYYY-MM-DD hh:mm") : "-";
+      const _time = time ? dayjs(time).format("YYYY-MM-DD HH:mm") : "-";
       return _time;
     },
     initData() {

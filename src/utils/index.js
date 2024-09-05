@@ -8,8 +8,7 @@
  * @param {string} cFormat
  * @returns {string | null}
  */
-import dayjs from "dayjs";
-
+import dayjs from 'dayjs'
 
 export function parseTime(time, cFormat) {
   if (arguments.length === 0 || !time) {
@@ -124,42 +123,30 @@ export function param2Obj(url) {
  * @returns {string}
  */
 export function formatDateTime(date) {
-  const now = new Date(date);
-  const year = now.getFullYear();
-  const month = (now.getMonth() + 1 + "").padStart(2, '0');
-  const day = now.getDate().toString().padStart(2, '0');
+  const now = new Date(date)
+  const year = now.getFullYear()
+  const month = (now.getMonth() + 1 + '').padStart(2, '0')
+  const day = now.getDate().toString().padStart(2, '0')
 
+  const hh = (dt.getHours() + '').padStart(2, '0')
+  const mm = (dt.getMinutes() + '').padStart(2, '0')
+  const ss = (dt.getSeconds() + '').padStart(2, '0')
 
-
-  const hh = (dt.getHours() + "").padStart(2, "0");
-  const mm = (dt.getMinutes() + "").padStart(2, "0");
-  const ss = (dt.getSeconds() + "").padStart(2, "0");
-
-
-  return `${year}-${month}-${day} ${hh}:${mm}:${ss}`;
+  return `${year}-${month}-${day} ${hh}:${mm}:${ss}`
 }
-
-
-
-
-
 
 export function formatTimee(time) {
-  const _time = time ? dayjs(time).format("YYYY-MM-DD hh:mm") : "";
-  return _time;
+  const _time = time ? dayjs(time).format('YYYY-MM-DD HH:mm') : ''
+  return _time
 }
 export function setTaskTime(rowInfo) {
-  const { row } = rowInfo;
+  const { row } = rowInfo
   const startTime = row.startTime
-    ? dayjs(row.startTime).format("YYYY-MM-DD hh:mm")
-    : "";
+    ? dayjs(row.startTime).format('YYYY-MM-DD HH:mm')
+    : ''
   const endTime = row.endTime
-    ? dayjs(row.endTime).format("YYYY-MM-DD hh:mm")
-    : "";
-  return `${startTime} 至 ${endTime}`;
+    ? dayjs(row.endTime).format('YYYY-MM-DD HH:mm')
+    : ''
+  return `${startTime} 至 ${endTime}`
 }
-
-
-
-
 
