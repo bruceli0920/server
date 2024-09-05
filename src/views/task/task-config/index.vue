@@ -207,17 +207,17 @@ export default {
   },
   methods: {
     formatTime(time) {
-      const _time = time ? dayjs(time).format("YYYY-MM-DD hh:mm") : "";
+      const _time = time ? dayjs(time).format("YYYY-MM-DD HH:mm") : "";
       return _time;
     },
 
     setTaskTime(rowInfo) {
       const { row } = rowInfo;
       const startTime = row.startTime
-        ? dayjs(row.startTime).format("YYYY-MM-DD hh:mm")
+        ? dayjs(row.startTime).format("YYYY-MM-DD HH:mm")
         : "";
       const endTime = row.endTime
-        ? dayjs(row.endTime).format("YYYY-MM-DD hh:mm")
+        ? dayjs(row.endTime).format("YYYY-MM-DD HH:mm")
         : "";
       return `${startTime} 至 ${endTime}`;
     },
