@@ -551,6 +551,7 @@ export default {
             )
             this.$set(params, 'id', this.dialogInfo?.data?.id || '')
             delete params.trainingUnitName
+            this.dialogInfo.loading = true
             updateTask(params)
               .then((res) => {
                 if (res.code === 200) {
@@ -573,6 +574,7 @@ export default {
     // 确认删除
     handleDeleteConfirm() {
       const params = { id: this.dialogInfo?.data?.id || '' }
+      this.dialogInfo.loading = true
       deleteTask(params)
         .then((res) => {
           if (res.code === 200) {
@@ -585,6 +587,9 @@ export default {
         })
         .catch((err) => {
           console.error('err===', err)
+        })
+        .finally(() => {
+          this.dialogInfo.loading = false
         })
     },
     // 修改当前行
