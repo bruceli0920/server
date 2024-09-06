@@ -73,6 +73,7 @@
     <!-- 操作窗口 -->
     <el-dialog
       v-if="dialogInfo.dialogVisible"
+      v-loading="dialogInfo.loading"
       :fullscreen="dialogInfo.fullscreen"
       :title="dialogInfo.title"
       :visible.sync="dialogInfo.dialogVisible"
@@ -237,7 +238,8 @@ export default {
         dialogType: 'add', // 可选 add delete update
         dialogWidth: '50%',
         data: null,
-        fullscreen: true
+        fullscreen: true,
+        loading: false
       },
       rowFields: [
         {
@@ -515,6 +517,7 @@ export default {
             this.$set(params, 'status', type)
             this.$set(params, 'trainingUnitCode', this.userOrgId)
             delete params.trainingUnitName
+            this.dialogInfo.loading = true
             addTask(params)
               .then((res) => {
                 if (res.code === 200) {
@@ -527,6 +530,9 @@ export default {
               })
               .catch((err) => {
                 console.error('err===', err)
+              })
+              .finally(() => {
+                this.dialogInfo.loading = false
               })
           }
         })
@@ -557,6 +563,9 @@ export default {
               })
               .catch((err) => {
                 console.error('err===', err)
+              })
+              .finally(() => {
+                this.dialogInfo.loading = false
               })
           }
         })
