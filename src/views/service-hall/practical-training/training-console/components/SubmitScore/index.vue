@@ -39,7 +39,7 @@
             </el-table-column>
             <el-table-column label="分数">
               <template slot-scope="scope">{{
-                scope.row.studentScore || "--"
+                scope.row.studentScore 
               }}</template>
             </el-table-column>
             <!-- <el-table-column label="评委人员" min-width="200">
@@ -209,7 +209,7 @@ export default {
       // console.log(this.rowArray);
     },
     ObjectSpanMethod({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex == 1 || columnIndex == 6) {
+      if (columnIndex == 1 || columnIndex == 5) {
         const _row = this.rowArray[rowIndex];
         const _col = _row ? 1 : 0;
         return {
@@ -241,6 +241,7 @@ export default {
           const { msg, code, data } = res || {};
           // this.loading = false;
           if (code === 200) {
+            this.fetchActivityInfoById();
             Message.success(msg || `${text}成功`);
           } else {
             Message.warning(msg || `系统异常`);
@@ -317,7 +318,9 @@ export default {
   font-weight: 600;
   color: #606266;
   padding-bottom: 48px;
-
+  .table-info {
+    width: 100%;
+  }
   .innertable {
     margin-left: 52px;
   }
