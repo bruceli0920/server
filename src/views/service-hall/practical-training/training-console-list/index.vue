@@ -169,8 +169,8 @@ export default {
     },
     openEndPOP(row) {
       this.curRow = row
-      // 判断是否结束
-      this.tipMsg = '当前还有课题未结束，是否确认结束？'
+      // 判断是否结束 allTopicEndType 1-"已全部结束" 2-"未全部结束"
+      this.tipMsg = row.allTopicEndType == 1 ? '确认结束当前任务？' : '当前还有课题未结束，确认结束当前任务？'
       this.visiable = true
     },
     handleEndTask() {
