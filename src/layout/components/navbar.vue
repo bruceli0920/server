@@ -2,7 +2,7 @@
   <div class="navbar">
     <div class="left-menu">
       <!-- <img src="@/icons/images/navBar/company-logo.png" class="company-logo"> -->
-      <img src="@/assets/image/initial.svg" class="company-logo" />
+      <img src="@/assets/image/initial.svg" class="company-logo">
       <!-- <hamburger
         v-if="showHamburger"
         :is-active="sidebar.opened"
@@ -11,15 +11,15 @@
       /> -->
       <span class="product-name">国网云实训系统</span>
       <div
+        v-if="$route.name !== 'home'"
         class="product-name homePage"
         @click="goHome"
-        v-if="$route.name !== 'home'"
       >
-        <img src="@/assets/image/home.png" alt="" class="homePage" />
+        <img src="@/assets/image/home.png" alt="" class="homePage">
         首页
       </div>
-      <div class="product-name homePage" @click="enterInto" v-if="userName">
-        <img src="@/assets/image/fwdt.png" alt="" class="homePage" />
+      <div v-if="userName" class="product-name homePage" @click="enterInto">
+        <img src="@/assets/image/fwdt.png" alt="" class="homePage">
         服务大厅
       </div>
     </div>
@@ -31,14 +31,13 @@
       <el-button
         v-if="!userName"
         style="margin-right: 10px; color: #fff"
-        @click="loginDialog"
         type="text"
-        >登 录</el-button
-      >
+        @click="loginDialog"
+      >登 录</el-button>
       <!-- 旧的头像操作区域 -->
       <div v-if="userName && false" class="avatar-wrapper">
         <!-- <svg-icon icon-class="avatar-man" class="user-avatar" /> -->
-        <img src="@/assets/image/avatar-man.png" class="user-avatar" />
+        <img src="@/assets/image/avatar-man.png" class="user-avatar">
         <el-dropdown
           class="avatar-container"
           trigger="hover"
@@ -86,13 +85,13 @@
       <!-- 新的头像操作区域 trigger="manual"-->
       <el-popover
         v-if="userName"
+        v-model="visiblePopover"
         placement="bottom-start"
         width="240"
         trigger="click"
-        v-model="visiblePopover"
       >
         <div slot="reference" class="avatar-wrapper">
-          <img src="@/assets/image/avatar-man.png" class="user-avatar" />
+          <img src="@/assets/image/avatar-man.png" class="user-avatar">
           <span class="username">{{ userName }}</span>
           <i class="el-icon-arrow-down" />
         </div>
@@ -106,8 +105,7 @@
             <div class="item-value">
               <el-dropdown>
                 <div class="item-value-icon">
-                  <span>{{ nowRole }}</span
-                  ><i class="el-icon-arrow-down"></i>
+                  <span>{{ nowRole }}</span><i class="el-icon-arrow-down" />
                 </div>
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item
@@ -122,17 +120,19 @@
             </div>
           </div>
           <div class="user-info-item">
-            <el-button type="primary" @click="updatePassword"
-              >修改密码</el-button
-            >
+            <el-button
+              type="primary"
+              @click="updatePassword"
+            >修改密码</el-button>
             <!-- <el-button type="primary" @click="handleClickControl"
               ><span>{{
                 nowRoleId === 16 ? "操作台" : "控制台"
               }}</span></el-button
             > -->
-            <el-button type="primary" @click="openLogoutDialog"
-              >退出登录</el-button
-            >
+            <el-button
+              type="primary"
+              @click="openLogoutDialog"
+            >退出登录</el-button>
           </div>
         </div>
       </el-popover>
@@ -143,6 +143,7 @@
       :dialog-visible="dialogVisible"
       :change-info="changeInfo"
       :people-phone="peoplePhone"
+      :old-password="oldPassword"
       @closeDialog="closeDialog"
     />
 
@@ -198,8 +199,8 @@
             name="password"
             tabindex="2"
             maxlength="20"
-            @keyup.enter.native="handleLogin"
             :type="passwordVisible ? 'text' : 'password'"
+            @keyup.enter.native="handleLogin"
             @mouseenter.native="startTimer"
             @mouseleave.native="cancelTimer"
           >
@@ -207,14 +208,14 @@
               slot="suffix"
               @click="togglePasswordVisibility"
             >
-             <img
-              :src="
-                passwordVisible
-                  ? require('../../assets/image/close-eye.png')
-                  : require('../../assets/image/open-eye.png')
-              "
-              alt=""
-            />
+              <img
+                :src="
+                  passwordVisible
+                    ? require('../../assets/image/close-eye.png')
+                    : require('../../assets/image/open-eye.png')
+                "
+                alt=""
+              >
             </i>
           </el-input>
         </el-form-item>
@@ -234,35 +235,34 @@
           type="primary"
           class="login-btn"
           @click.native.prevent="handleLogin"
-          >登 录</el-button
-        >
+        >登 录</el-button>
       </el-form>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import hamburger from "@/components/hamburger/hamburger";
-import screenfull from "@/components/screenfull/screenfull";
-import screenlock from "@/components/screenlock/screenlock";
-import themepicker from "@/components/themepicker/themepicker";
-import changePassword from "@/components/changePassword/changePassword";
-import { init, login, getInfo, chooseRole, loginOutUser } from "@/api/user";
-import { setToken, removeToken } from "@/utils/auth";
-import { encrypt, decrypt } from "@/utils/sm4"; // sm4加密
-import _ from "lodash";
-import { time } from "echarts";
-import { title } from "@/settings";
-import router, { pageComponents } from "@/router";
+import { mapGetters } from 'vuex'
+import hamburger from '@/components/hamburger/hamburger'
+import screenfull from '@/components/screenfull/screenfull'
+import screenlock from '@/components/screenlock/screenlock'
+import themepicker from '@/components/themepicker/themepicker'
+import changePassword from '@/components/changePassword/changePassword'
+import { init, login, getInfo, chooseRole, loginOutUser } from '@/api/user'
+import { setToken, removeToken } from '@/utils/auth'
+import { encrypt, decrypt } from '@/utils/sm4' // sm4加密
+import _ from 'lodash'
+import { time } from 'echarts'
+import { title } from '@/settings'
+import router, { pageComponents } from '@/router'
 export default {
-  name: "Navbar",
+  name: 'Navbar',
   components: {
     hamburger,
     screenfull,
     screenlock,
     themepicker,
-    changePassword,
+    changePassword
   },
   data() {
     return {
@@ -272,301 +272,302 @@ export default {
       logoutDialogVisible: false,
       loginDialogVisible: false,
       changeInfo: {
-        changeType: "设置登录新密码",
-        changeHint: this.userName,
+        changeType: '设置登录新密码',
+        changeHint: this.userName
       },
       loginForm: {
-        account: "",
-        password: "",
-        captchaId: "",
-        validCode: "",
+        account: '',
+        password: '',
+        captchaId: '',
+        validCode: ''
       },
       peoplePhone: null,
+      oldPassword: null,
       rules: {
         account: [
-          { required: true, message: "请输入用户名", trigger: "change" },
+          { required: true, message: '请输入用户名', trigger: 'change' }
         ],
         password: [
-          { required: true, message: "请输入密码", trigger: "change" },
+          { required: true, message: '请输入密码', trigger: 'change' }
         ],
         validCode: [
-          { required: true, message: "请输入验证码", trigger: "change" },
-        ],
+          { required: true, message: '请输入验证码', trigger: 'change' }
+        ]
       },
-      passwordType: "password",
+      passwordType: 'password',
       loading: false,
-      visiblePopover: false,
-    };
+      visiblePopover: false
+    }
   },
   computed: {
     ...mapGetters([
-      "sidebar",
-      "userName",
-      "roles",
-      "phone",
-      "userOrgName",
-      "nowRoleId",
-      "menuList",
-      "currentMenuList",
+      'sidebar',
+      'userName',
+      'roles',
+      'phone',
+      'userOrgName',
+      'nowRoleId',
+      'menuList',
+      'currentMenuList'
     ]),
     showHamburger() {
-      return !this.$route?.meta?.hideMenu;
+      return !this.$route?.meta?.hideMenu
     },
     nowRole() {
-      const a = this.roles?.find((item) => item.id == this.nowRoleId);
-      return a?.roleName || "--";
-    },
+      const a = this.roles?.find((item) => item.id == this.nowRoleId)
+      return a?.roleName || '--'
+    }
   },
   watch: {
     userName: {
       handler() {
-        return (this.changeInfo.changeHint = this.userName);
+        return (this.changeInfo.changeHint = this.userName)
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   created() {},
   methods: {
     handleClickControl() {
       if (this.nowRoleId == 16) {
-        this.$router.push("/sxfwdt/wdsx/sxczt");
+        this.$router.push('/sxfwdt/wdsx/sxczt')
       } else if (this.nowRoleId == 15) {
-        this.$router.push("/sxfwdt/wdsx/sxpftlist");
+        this.$router.push('/sxfwdt/wdsx/sxpftlist')
       } else {
-        this.$router.push("/sxfwdt/wdsx/sxkztList");
+        this.$router.push('/sxfwdt/wdsx/sxkztList')
       }
       // this.$router.push({ path: "/backend/index" });
-      this.visiblePopover = false;
+      this.visiblePopover = false
     },
     // 切换角色
     handleClick(item) {
-      if (item.id === this.nowRoleId) return;
-      this.visiblePopover = false;
+      if (item.id === this.nowRoleId) return
+      this.visiblePopover = false
       const info = {
         roleId: item.id,
-        phone: this.phone,
-      };
+        phone: this.phone
+      }
       chooseRole(info).then((res) => {
         if (res.code == 200) {
           this.$store.dispatch(
-            "permission/setCurrentMenus",
+            'permission/setCurrentMenus',
             _.cloneDeep(res?.data?.menus || [])
-          );
+          )
           // 设置动态路由
           this.$store.dispatch(
-            "permission/setDynamicRouting",
+            'permission/setDynamicRouting',
             _.cloneDeep(res?.data?.menus || [])
-          );
-          const routeList = [];
+          )
+          const routeList = []
           const setList = (list, routeList = []) => {
             list.forEach((i) => {
               if (i.pid !== -1) {
-                const pathArr = i.path.split("/");
-                i.key = `/${pathArr[pathArr.length - 1]}`;
+                const pathArr = i.path.split('/')
+                i.key = `/${pathArr[pathArr.length - 1]}`
               } else {
-                i.key = i.path;
+                i.key = i.path
               }
-              routeList.push(i);
+              routeList.push(i)
               if (i.children) {
-                setList(i.children, routeList);
+                setList(i.children, routeList)
               }
-            });
-          };
+            })
+          }
 
-          setList(res.data.menus, routeList);
+          setList(res.data.menus, routeList)
           // const routes = JSON.parse(JSON.stringify(this.$router.options.routes))
           // const routes = _.cloneDeep(this.$router.options.routes);
-          const routes = _.cloneDeep(this.currentMenuList);
+          const routes = _.cloneDeep(this.currentMenuList)
           const filterRoutes = (routes) => {
             if (routes.children) {
-              filterRoutes(routes.children);
+              filterRoutes(routes.children)
             }
             return routes.filter((v) => {
               if (v.meta?.noControl) {
-                routeList.unshift(v);
+                routeList.unshift(v)
               }
-              const select = routeList.find((i) => i.key === v.path);
-              return !!select;
-            });
-          };
-          const currentRoutes = filterRoutes(routes);
-          const permissionButtons = [{ id: "111", name: "tttt" }];
-          this.$store.dispatch("permission/setMenuList", currentRoutes);
-          this.$store.dispatch("permission/setRoleMenuList", routeList);
+              const select = routeList.find((i) => i.key === v.path)
+              return !!select
+            })
+          }
+          const currentRoutes = filterRoutes(routes)
+          const permissionButtons = [{ id: '111', name: 'tttt' }]
+          this.$store.dispatch('permission/setMenuList', currentRoutes)
+          this.$store.dispatch('permission/setRoleMenuList', routeList)
           this.$store.dispatch(
-            "permission/setRoleButtonList",
+            'permission/setRoleButtonList',
             permissionButtons
-          );
+          )
           // 缓存token
-          const token = "123";
-          this.$store.dispatch("user/saveTokenToStore", token);
-          setToken(token);
-          this.$store.dispatch("user/saveUserInfo", {
+          const token = '123'
+          this.$store.dispatch('user/saveTokenToStore', token)
+          setToken(token)
+          this.$store.dispatch('user/saveUserInfo', {
             userId: res.data.id,
-            avatar: "",
+            avatar: '',
             menus: [],
-            status: "",
+            status: '',
             userName: res.data.userName,
             phone: res.data.phone,
             account: res.data.account,
-            nickName: "",
+            nickName: '',
             roles: res.data.roleIds,
             userOrgName: res.data.userOrgName,
             userOrgId: res.data.userOrgId,
             nowRoleId: res.data.nowRoleId,
-            roleGrade: res.data.roleGrade,
-          });
+            roleGrade: res.data.roleGrade
+          })
           // this.$router.push({ path: "/backend/index" });
-          this.goPage();
+          this.goPage()
         } else {
-          this.loginOutUser();
+          this.loginOutUser()
         }
-      });
+      })
     },
     toggleSideBar() {
-      this.$store.dispatch("app/toggleSideBar");
+      this.$store.dispatch('app/toggleSideBar')
     },
     openDialog() {
-      this.dialogVisible = true;
+      this.dialogVisible = true
     },
     closeDialog(flag) {
-      console.log(flag, "flag");
+      console.log(flag, 'flag')
       if (flag) {
-        this.dialogVisible = false;
-        this.loginOutUser();
-        if (this.$refs["loginForm"]) this.$refs["loginForm"].resetFields();
+        this.dialogVisible = false
+        this.loginOutUser()
+        if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
       } else {
-        this.dialogVisible = false;
-        if (this.$refs["loginForm"]) this.$refs["loginForm"].resetFields();
+        this.dialogVisible = false
+        if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
       }
     },
     updatePassword() {
-      this.dialogVisible = true;
-      this.changeInfo.changeType = "修改密码";
+      this.dialogVisible = true
+      this.changeInfo.changeType = '修改密码'
     },
     openLogoutDialog() {
-      this.logoutDialogVisible = true;
+      this.logoutDialogVisible = true
     },
     loginDialog() {
-      this.loginDialogVisible = true;
+      this.loginDialogVisible = true
     },
     closeLoginDialog() {
-      this.loginDialogVisible = false;
-      this.$refs["loginForm"].resetFields();
+      this.loginDialogVisible = false
+      this.$refs['loginForm'].resetFields()
     },
     closeLogoutDialog() {
-      this.logoutDialogVisible = false;
+      this.logoutDialogVisible = false
     },
     confirmLogoutDialog() {
-      this.logoutDialogVisible = false;
-      this.loginOutUser();
+      this.logoutDialogVisible = false
+      this.loginOutUser()
     },
     async loginOutUser() {
       const { msg, code } = await loginOutUser({
-        phone: this.phone,
-      });
+        phone: this.phone
+      })
       if (code == 200) {
-        this.logout();
+        this.logout()
       }
     },
     async logout() {
-      await this.$store.dispatch("user/resetToken");
-      localStorage.clear();
-      removeToken();
-      window.location.href = `${window.location.origin}/home`;
+      await this.$store.dispatch('user/resetToken')
+      localStorage.clear()
+      removeToken()
+      window.location.href = `${window.location.origin}/home`
       // this.$router.push(`/`)
     },
     handleLogin() {
-      this.$refs["loginForm"].validate((valid) => {
+      this.$refs['loginForm'].validate((valid) => {
         if (valid) {
-          this.onLogin();
+          this.onLogin()
         } else {
-          return false;
+          return false
         }
-      });
+      })
     },
 
     async onLogin() {
       const params = {
-        account: this.loginForm?.account || "",
+        account: this.loginForm?.account || '',
         // password: encrypt(this.loginForm?.password || ""), // 加密
-        password: this.loginForm?.password || "",
-      };
+        password: this.loginForm?.password || ''
+      }
       try {
-        const res = await login(params);
+        const res = await login(params)
         this.$message({
           message: res.msg,
-          type: res.code === 200 ? "success" : "error",
-        });
-        if (res.code === 200) this.loginDialogVisible = false;
+          type: res.code === 200 ? 'success' : 'error'
+        })
+        if (res.code === 200) this.loginDialogVisible = false
         if (res.code === 200 && res.data) {
-          this.$store.dispatch("user/saveUserInfo", {
+          this.$store.dispatch('user/saveUserInfo', {
             userId: res.data.id,
-            avatar: "",
+            avatar: '',
             menus: [],
-            status: "",
+            status: '',
             userName: res.data.userName,
             phone: res.data.phone,
             account: res.data.account,
-            nickName: "",
+            nickName: '',
             roles: res.data.roleIds,
             userOrgName: res.data.userOrgName,
             userOrgId: res.data.userOrgId,
             nowRoleId: res.data.nowRoleId,
-            roleGrade: res.data.roleGrade,
-          });
-          this.$store.dispatch("permission/setRefreshStatus");
+            roleGrade: res.data.roleGrade
+          })
+          this.$store.dispatch('permission/setRefreshStatus')
           this.$store.dispatch(
-            "permission/setCurrentMenus",
+            'permission/setCurrentMenus',
             _.cloneDeep(res?.data?.menus || [])
-          );
+          )
           this.$store.dispatch(
-            "permission/setDynamicRouting",
+            'permission/setDynamicRouting',
             _.cloneDeep(res?.data?.menus || [])
-          );
-          const routeList = [];
+          )
+          const routeList = []
           const setList = (list, routeList = []) => {
             list.forEach((i) => {
               if (i.pid !== -1) {
-                const pathArr = i.path.split("/");
-                i.key = `/${pathArr[pathArr.length - 1]}`;
+                const pathArr = i.path.split('/')
+                i.key = `/${pathArr[pathArr.length - 1]}`
               } else {
-                i.key = i.path;
+                i.key = i.path
               }
-              routeList.push(i);
+              routeList.push(i)
               if (i.children) {
-                setList(i.children, routeList);
+                setList(i.children, routeList)
               }
-            });
-          };
+            })
+          }
           // 设置动态路由
-          setList(res.data.menus, routeList);
+          setList(res.data.menus, routeList)
           // const routes = _.cloneDeep(this.$router.options.routes);
-          const routes = _.cloneDeep(this.currentMenuList);
+          const routes = _.cloneDeep(this.currentMenuList)
           const filterRoutes = (routes) => {
             if (routes.children) {
-              filterRoutes(routes.children);
+              filterRoutes(routes.children)
             }
             return routes.filter((v) => {
               if (v.meta?.noControl) {
-                routeList.unshift(v);
+                routeList.unshift(v)
               }
-              const select = routeList.find((i) => i.key === v.path);
-              return !!select;
-            });
-          };
-          const currentRoutes = filterRoutes(routes);
-          const permissionButtons = [{ id: "111", name: "tttt" }];
-          this.$store.dispatch("permission/setMenuList", currentRoutes);
-          this.$store.dispatch("permission/setRoleMenuList", routeList);
+              const select = routeList.find((i) => i.key === v.path)
+              return !!select
+            })
+          }
+          const currentRoutes = filterRoutes(routes)
+          const permissionButtons = [{ id: '111', name: 'tttt' }]
+          this.$store.dispatch('permission/setMenuList', currentRoutes)
+          this.$store.dispatch('permission/setRoleMenuList', routeList)
           this.$store.dispatch(
-            "permission/setRoleButtonList",
+            'permission/setRoleButtonList',
             permissionButtons
-          );
+          )
           // 缓存token
-          const token = "123";
-          this.$store.dispatch("user/saveTokenToStore", token);
-          setToken(token);
+          const token = '123'
+          this.$store.dispatch('user/saveTokenToStore', token)
+          setToken(token)
           // this.$store.dispatch("user/saveUserInfo", {
           //   userId: res.data.id,
           //   avatar: "",
@@ -580,14 +581,15 @@ export default {
           //   userOrgId: res.data.userOrgId,
           //   nowRoleId: res.data.nowRoleId,
           // });
-          this.$refs["loginForm"].resetFields();
+          this.$refs['loginForm'].resetFields()
         } else {
           if (res.code == 200) {
-            this.peoplePhone = this.loginForm.account;
-            this.dialogVisible = true;
+            this.peoplePhone = this.loginForm.account
+            this.oldPassword = this.loginForm.password
+            this.dialogVisible = true
           } else {
-            this.dialogVisible = false;
-            this.$refs["loginForm"].resetFields();
+            this.dialogVisible = false
+            this.$refs['loginForm'].resetFields()
           }
         }
       } catch (err) {
@@ -595,7 +597,7 @@ export default {
         // this.getVerificationCode()
         // console.log('图形验证码或账号输入错误')
 
-        return false;
+        return false
       }
 
       // to generate dynamic routes controlled by server
@@ -603,52 +605,49 @@ export default {
       // const paths = []
       // menus.forEach(menu => paths.push(menu.path))
       // this.$store.dispatch('permission/generateRoutes', paths)
-      this.goPage(true);
-      this.loading = false;
+      this.goPage(true)
+      this.loading = false
     },
     goPage(isLogin) {
       // 平台管理员
-      if (this.nowRoleId == 13)
-        return this.$router.push("/sxfwdt/wdsx/sxkztList");
+      if (this.nowRoleId == 13) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
       // 实训管理员
-      if (this.nowRoleId == 14)
-        return this.$router.push("/sxfwdt/wdsx/sxkztList");
+      if (this.nowRoleId == 14) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
       // 评委
-      if (this.nowRoleId == 15)
-        return this.$router.push("/sxfwdt/wdsx/sxpftlist");
+      if (this.nowRoleId == 15) { return this.$router.push('/sxfwdt/wdsx/sxpftlist') }
       // 实训人员
-      if (this.nowRoleId == 16) return this.$router.push("/sxfwdt/wdsx/sxczt");
+      if (this.nowRoleId == 16) return this.$router.push('/sxfwdt/wdsx/sxczt')
       // 观摩人员
-      if (this.nowRoleId == 17) return this.$router.push("/");
+      if (this.nowRoleId == 17) return this.$router.push('/')
       if (isLogin) {
-        this.$router.push("/");
+        this.$router.push('/')
       } else {
-        this.$router.push("/sxfwdt");
+        this.$router.push('/sxfwdt')
       }
     },
     goHome() {
-      this.$router.push("/");
+      this.$router.push('/')
     },
     enterInto() {
-      this.$router.push("/sxfwdt");
+      this.$router.push('/sxfwdt')
     },
     togglePasswordVisibility() {
-      this.passwordVisible = !this.passwordVisible;
+      this.passwordVisible = !this.passwordVisible
     },
     startTimer() {
-      if (this.timer) return;
+      if (this.timer) return
       this.timer = setTimeout(() => {
-        this.passwordVisible = false;
-      }, 3000);
+        this.passwordVisible = false
+      }, 3000)
     },
     cancelTimer() {
       if (this.timer) {
-        clearTimeout(this.timer);
-        this.timer = null;
+        clearTimeout(this.timer)
+        this.timer = null
       }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

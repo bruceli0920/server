@@ -40,7 +40,7 @@
                     : require('../../assets/image/open-eye.png')
                 "
                 alt=""
-              />
+              >
             </i>
           </el-input>
         </el-form-item>
@@ -55,20 +55,22 @@
           v-model="ruleForm.newPassword"
           placeholder="请输入新密码"
           :type="passwordVisibleN ? 'text' : 'password'"
+          maxlength="20"
           @mouseenter.native="startTimer(2)"
           @mouseleave.native="cancelTimer(2)"
-          maxlength="20"
           @input="removeSpaces"
         >
-          <i slot="suffix" @click="togglePasswordVisibility(2)"
-            ><img
-              :src="
-                passwordVisibleN
-                  ? require('../../assets/image/close-eye.png')
-                  : require('../../assets/image/open-eye.png')
-              "
-              alt=""
-            />
+          <i
+            slot="suffix"
+            @click="togglePasswordVisibility(2)"
+          ><img
+            :src="
+              passwordVisibleN
+                ? require('../../assets/image/close-eye.png')
+                : require('../../assets/image/open-eye.png')
+            "
+            alt=""
+          >
           </i>
         </el-input>
       </el-form-item>
@@ -77,9 +79,9 @@
           v-model="ruleForm.confirmPassword"
           placeholder="请再次输入新密码"
           :type="passwordVisibleC ? 'text' : 'password'"
+          maxlength="20"
           @mouseenter.native="startTimer(3)"
           @mouseleave.native="cancelTimer(3)"
-          maxlength="20"
         >
           <i slot="suffix" @click="togglePasswordVisibility(3)">
             <img
@@ -89,7 +91,7 @@
                   : require('../../assets/image/open-eye.png')
               "
               alt=""
-            />
+            >
           </i>
         </el-input>
       </el-form-item>
@@ -99,9 +101,10 @@
     </el-form>
 
     <span slot="footer" class="dialog-footer">
-      <el-button v-if="!callerType" @click="handleClose('ruleForm')"
-        >取 消</el-button
-      >
+      <el-button
+        v-if="!callerType"
+        @click="handleClose('ruleForm')"
+      >取 消</el-button>
       <el-button type="primary" @click="submitForm('ruleForm')">{{
         callerType ? "确认修改" : "确 定"
       }}</el-button>
@@ -110,39 +113,40 @@
 </template>
 
 <script>
-import { updatePwd } from "@/api/user";
-import { mapGetters } from "vuex";
-import { encrypt } from "@/utils/sm4";
+import { updatePwd } from '@/api/user'
+import { mapGetters } from 'vuex'
+import { encrypt } from '@/utils/sm4'
 export default {
-  name: "",
+  name: '',
 
   components: {},
   props: {
     dialogVisible: Boolean,
     changeInfo: Object,
     peoplePhone: String,
+    oldPassword: String
   },
 
   data() {
     var validatePass1 = (rule, value, callback) => {
-      if (value === "") {
-        callback(new Error("请输入新密码"));
+      if (value === '') {
+        callback(new Error('请输入新密码'))
       } else {
-        if (this.ruleForm.confirmPassword !== "") {
-          this.$refs.ruleForm.validateField("confirmPassword");
+        if (this.ruleForm.confirmPassword !== '') {
+          this.$refs.ruleForm.validateField('confirmPassword')
         }
-        callback();
+        callback()
       }
-    };
+    }
     var validatePass2 = (rule, value, callback) => {
-      if (value === "") {
-        callback(new Error("请再次输入新密码"));
+      if (value === '') {
+        callback(new Error('请再次输入新密码'))
       } else if (value !== this.ruleForm.newPassword) {
-        callback(new Error("两次密码输入不一致, 请重新输入 !"));
+        callback(new Error('两次密码输入不一致, 请重新输入 !'))
       } else {
-        callback();
+        callback()
       }
-    };
+    }
     return {
       passwordVisible: false,
       passwordVisibleN: false,
@@ -152,52 +156,52 @@ export default {
       timerC: null,
       ruleForm: {
         account: this.account,
-        oldPassword: "",
-        newPassword: "",
+        oldPassword: '',
+        newPassword: ''
         // confirmPassword: "",
       },
       rules: {
         oldPassword: [
-          { required: true, message: "请输入原密码", trigger: "change" },
+          { required: true, message: '请输入原密码', trigger: 'change' }
         ],
         newPassword: [
-          { required: true, message: "请输入新密码", trigger: "change" },
+          { required: true, message: '请输入新密码', trigger: 'change' },
           {
             pattern: /^(?=.*[A-Z])(?=.*([\W]|_)).{8,16}$/,
             message:
-              "密码长度8-16位且应包含数字、大小写字母、特殊字符的任意三种！",
-            trigger: "blur",
+              '密码长度8-16位且应包含数字、大小写字母、特殊字符的任意三种！',
+            trigger: 'blur'
           },
           {
             validator: validatePass1,
-            trigger: "blur",
-          },
+            trigger: 'blur'
+          }
         ],
         confirmPassword: [
-          { required: true, message: "请再次输入新密码", trigger: "change" },
+          { required: true, message: '请再次输入新密码', trigger: 'change' },
           {
             validator: validatePass2,
-            trigger: "blur",
+            trigger: 'blur'
             // required: true
-          },
-        ],
-      },
-    };
+          }
+        ]
+      }
+    }
   },
   computed: {
-    ...mapGetters(["account"]),
+    ...mapGetters(['account']),
     callerType() {
-      return this.changeInfo.changeType === "修改密码";
-    },
+      return this.changeInfo.changeType === '修改密码'
+    }
   },
 
   watch: {
     account: {
       handler() {
-        return (this.ruleForm.account = this.account);
+        return (this.ruleForm.account = this.account)
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
 
   created() {},
@@ -208,86 +212,88 @@ export default {
     // 关闭弹窗
     handleClose(val) {
       if (val.account) {
-        if (this.$refs["ruleForm"]) this.$refs["ruleForm"].resetFields();
-        this.$emit("closeDialog", true);
+        if (this.$refs['ruleForm']) this.$refs['ruleForm'].resetFields()
+        this.$emit('closeDialog', true)
       } else {
-        if (this.$refs["ruleForm"]) this.$refs["ruleForm"].resetFields();
-        this.$emit("closeDialog", false);
+        if (this.$refs['ruleForm']) this.$refs['ruleForm'].resetFields()
+        this.$emit('closeDialog', false)
       }
     },
     // 提交数据
     submitForm() {
-      this.$refs["ruleForm"].validate((valid) => {
+      this.$refs['ruleForm'].validate((valid) => {
         if (valid) {
-          this.changePassword();
+          this.changePassword()
         } else {
-          return false;
+          return false
         }
-      });
+      })
     },
     // 调用接口修改密码
     async changePassword() {
-      const { confirmPassword, ...data } = this.ruleForm;
+      const { confirmPassword, ...data } = this.ruleForm
       // data.password = encrypt(data.password) 加密
-      const { code, msg } = await updatePwd(data);
+      data.account = this.peoplePhone
+      data.oldPassword = this.oldPassword
+      const { code, msg } = await updatePwd(data)
       if (code === 200) {
-        this.$message.success("密码修改成功");
-        this.handleClose(this.ruleForm);
+        this.$message.success('密码修改成功')
+        this.handleClose(this.ruleForm)
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     removeSpaces() {
       // 移除输入中的空格
-      this.ruleForm.newPassword = this.ruleForm.newPassword.replace(/\s/g, "");
+      this.ruleForm.newPassword = this.ruleForm.newPassword.replace(/\s/g, '')
     },
     togglePasswordVisibility(val) {
       if (val == 1) {
-        this.passwordVisible = !this.passwordVisible;
+        this.passwordVisible = !this.passwordVisible
       } else if (val === 2) {
-        this.passwordVisibleN = !this.passwordVisibleN;
+        this.passwordVisibleN = !this.passwordVisibleN
       } else {
-        this.passwordVisibleC = !this.passwordVisibleC;
+        this.passwordVisibleC = !this.passwordVisibleC
       }
     },
     startTimer(val) {
       if (val === 1) {
-        if (this.timer) return;
+        if (this.timer) return
         this.timer = setTimeout(() => {
-          this.passwordVisible = false;
-        }, 3000);
+          this.passwordVisible = false
+        }, 3000)
       } else if (val === 2) {
-        if (this.timerN) return;
+        if (this.timerN) return
         this.timerN = setTimeout(() => {
-          this.passwordVisibleN = false;
-        }, 3000);
+          this.passwordVisibleN = false
+        }, 3000)
       } else {
-        if (this.timerC) return;
+        if (this.timerC) return
         this.timerC = setTimeout(() => {
-          this.passwordVisibleC = false;
-        }, 3000);
+          this.passwordVisibleC = false
+        }, 3000)
       }
     },
     cancelTimer(val) {
       if (val === 1) {
         if (this.timer) {
-          clearTimeout(this.timer);
-          this.timer = null;
+          clearTimeout(this.timer)
+          this.timer = null
         }
       } else if (val === 2) {
         if (this.timerN) {
-          clearTimeout(this.timerN);
-          this.timerN = null;
+          clearTimeout(this.timerN)
+          this.timerN = null
         }
       } else {
         if (this.timerC) {
-          clearTimeout(this.timerC);
-          this.timerC = null;
+          clearTimeout(this.timerC)
+          this.timerC = null
         }
       }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
