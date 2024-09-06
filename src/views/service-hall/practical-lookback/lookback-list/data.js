@@ -46,7 +46,7 @@ export const tableFileds = [
   },
 
   {
-    prop: "unitName",
+    prop: "trainingUnitName",
     label: "组织单位",
     type: "input",
     columnConfig: {},
