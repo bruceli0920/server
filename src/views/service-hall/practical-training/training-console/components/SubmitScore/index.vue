@@ -39,7 +39,7 @@
             </el-table-column>
             <el-table-column label="分数">
               <template slot-scope="scope">{{
-                scope.row.studentScore 
+                (scope.row.studentScore ||scope.row.studentScore===0)?scope.row.studentScore:"--"
               }}</template>
             </el-table-column>
             <!-- <el-table-column label="评委人员" min-width="200">
