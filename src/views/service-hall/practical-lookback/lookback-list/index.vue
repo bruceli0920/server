@@ -104,6 +104,8 @@ export default {
       return false;
     },
     tableFileds() {
+      // console.log(this.roleGrade);
+      
       if ([1, 2, "1", "2"].includes(this.roleGrade)) return tableFileds;
       if ([4, "4"].includes(this.roleGrade)) return tableFileds2;
       return tableFileds;
