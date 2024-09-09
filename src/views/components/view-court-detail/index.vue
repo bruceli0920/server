@@ -174,11 +174,19 @@ export default {
             top: 16
           }
         },
+        // grid: {
+        //     left: '16px',  // 距离左边的距离可以是百分比或者像素值
+        //     right: '16px', // 距离右边的距离
+        //     top: '16px',   // 距离顶部的距离
+        //     bottom: '24px' // 距离底部的距离
+        // },
         // 图例说明
         legend: {
-          orient: 'vertical',
+          orient: 'horizontal',
           x: 'right',
-          y: 'center',
+          // y: 'top',
+          itemGap: 4,
+          // itemHeight: 4,
           data: []
         },
         xAxis: {
@@ -283,9 +291,13 @@ export default {
         trainingId: data.trainingId || '',
         topicId: data.topicId || '',
         userId: data.userId || ''
+        // trainingId: 198,
+        // topicId: 291,
+        // userId: 124
       }
       queryUserCourtDetail(params).then(res => {
         if (res.code == 200) {
+          console.log(res.data, 'rrrrrrrrrrrrr')
           this.detailInfo = res.data
           // 设置基本信息
           this.detailList.push({ key: 'baseInfo', data: res.data })
@@ -322,14 +334,23 @@ export default {
                 v.data.forEach(d => {
                   const formatTime = d.datetime ? dayjs(d.datetime).format('HH:mm') : '00:00'
                   chartOptions.xAxis.data.push(formatTime)
-                  d.values.forEach((v, index) => {
+                  d.charts?.forEach((v, index) => {
                     if (chartOptions.series[index]) {
                       chartOptions.series[index].data.push(v.value)
                     } else {
                       const seriesItem = _.cloneDeep(this.chartOptions.series[0]) // 指标数据设置
                       // 设置图例
-                      chartOptions.legend.data.push(`line${index + 1}`)
-                      seriesItem.name = `line${index + 1}`
+                      const legendItem = {
+                        name: v.key,
+                        icon: 'circle',
+                        textStyle: {
+                          color: lineColor[index],
+                          fontSize: '10px'
+                        },
+                        itemHeight: 1
+                      }
+                      chartOptions.legend.data.push(legendItem)
+                      seriesItem.name = v.key
                       // 设置折线数据
                       seriesItem.data.push(v.value)
                       // 设置折线颜色
@@ -433,6 +454,8 @@ export default {
 
 <style lang="scss" scoped>
 ::v-deep .court-detail {
+    display: flex;
+    flex-direction: column;
     background-color: #0f837a;
     color: #ffffff;
     .el-dialog__header {
