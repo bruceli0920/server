@@ -206,7 +206,8 @@ export default {
     },
     async reset() {
       const { code, msg, data } = await api.resetPwd({
-        phone: this.form.phone,
+        // account
+        account: this.form.phone,
       });
       if (code == 200) {
         Message.success(msg);
