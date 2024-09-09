@@ -297,7 +297,7 @@ export default {
       }
       queryUserCourtDetail(params).then(res => {
         if (res.code == 200) {
-          console.log(res.data, 'rrrrrrrrrrrrr')
+          // console.log(res.data, 'rrrrrrrrrrrrr')
           this.detailInfo = res.data
           // 设置基本信息
           this.detailList.push({ key: 'baseInfo', data: res.data })
