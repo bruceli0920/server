@@ -165,6 +165,7 @@
       v-if="visibleAnswer"
       :data="currentQuestion"
       @on-close="handleVisibleAnswer"
+      answerField="answerStr"
     />
   </div>
 </template>
