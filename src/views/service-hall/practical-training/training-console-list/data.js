@@ -53,7 +53,7 @@ export const tableFileds = [
   },
   // {
   //   prop: "trainingName",
-  //   label: "所属实训任务",
+  //   label: "所属实训活动",
   //   type: "input",
   //   columnConfig: {},
   // },

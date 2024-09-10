@@ -16,7 +16,7 @@
         size="mini"
         type="primary"
         @click="handleRowAdd"
-      >新增任务</el-button>
+      >新增活动</el-button>
     </div>
     <div class="table-info">
       <ex-table
@@ -234,7 +234,7 @@ export default {
       },
       dialogInfo: {
         dialogVisible: false,
-        title: '新增实训任务',
+        title: '新增实训活动',
         dialogType: 'add', // 可选 add delete update
         dialogWidth: '50%',
         data: null,
@@ -245,14 +245,14 @@ export default {
         {
           span: 24,
           prop: 'trainingName',
-          label: '任务标题',
+          label: '活动标题',
           type: 'input',
           config: {}
         },
         {
           span: 24,
           prop: 'trainingUnitName',
-          label: '任务单位',
+          label: '活动单位',
           type: 'input',
           config: { readonly: true },
           disabled: true
@@ -268,7 +268,7 @@ export default {
         {
           span: 24,
           prop: 'describes',
-          label: '任务介绍',
+          label: '活动介绍',
           type: 'textarea',
           config: {}
         },
@@ -294,7 +294,7 @@ export default {
         {
           span: 24,
           prop: 'startTime',
-          label: '任务开始时间',
+          label: '活动开始时间',
           type: 'date',
           config: {
             type: 'datetime',
@@ -306,7 +306,7 @@ export default {
         {
           span: 24,
           prop: 'endTime',
-          label: '任务结束时间',
+          label: '活动结束时间',
           type: 'date',
           config: {
             type: 'datetime',
@@ -318,7 +318,7 @@ export default {
         {
           span: 24,
           prop: 'isTopping',
-          label: '任务置顶',
+          label: '活动置顶',
           type: 'switch',
           config: {
             activeValue: '1',
@@ -331,14 +331,14 @@ export default {
       rowData: {
         reject: '', // 驳回原因
         trainingName: '', // 活动名称
-        // trainingUnitCode: '', // 任务创建单位
-        trainingUnitName: '', // 任务创建单位
-        createName: '', // 任务创建人
-        describes: '', // 任务介绍
+        // trainingUnitCode: '', // 活动创建单位
+        trainingUnitName: '', // 活动创建单位
+        createName: '', // 活动创建人
+        describes: '', // 活动介绍
         trainingContexts: '', // 活动内容
-        expirationTime: '', // 任务报名截止时间
-        startTime: '', // 任务开始时间
-        endTime: '', // 任务结束时间
+        expirationTime: '', // 活动报名截止时间
+        startTime: '', // 活动开始时间
+        endTime: '', // 活动结束时间
         // status: '1', // 状态 1-提交 2-保存草稿
         isTopping: '2' // 是否置顶 1-是 2否
       },
@@ -378,7 +378,7 @@ export default {
     },
     getTableList() {
       const params = {
-        flag: '1', // 我的实训任务页面标识 固定值
+        flag: '1', // 我的实训活动页面标识 固定值
         roleId: this.nowRoleId || '',
         trainingUnitCode: this.userOrgId || '',
         pageNum: this.pageInfo.currentPage || 1,
@@ -406,20 +406,20 @@ export default {
       this.getTableList()
     },
     handleRowAdd() {
-      this.dialogInfo.title = '新增实训任务'
+      this.dialogInfo.title = '新增实训活动'
       this.dialogInfo.type = 'add'
       this.rowFields = [
         {
           span: 24,
           prop: 'trainingName',
-          label: '任务标题',
+          label: '活动标题',
           type: 'input',
           config: {}
         },
         {
           span: 24,
           prop: 'trainingUnitName',
-          label: '任务单位',
+          label: '活动单位',
           type: 'input',
           config: { readonly: true },
           disabled: true
@@ -435,7 +435,7 @@ export default {
         {
           span: 24,
           prop: 'describes',
-          label: '任务介绍',
+          label: '活动介绍',
           type: 'textarea',
           config: {}
         },
@@ -462,7 +462,7 @@ export default {
         {
           span: 24,
           prop: 'startTime',
-          label: '任务开始时间',
+          label: '活动开始时间',
           type: 'date',
           config: {
             type: 'datetime',
@@ -475,7 +475,7 @@ export default {
         {
           span: 24,
           prop: 'endTime',
-          label: '任务结束时间',
+          label: '活动结束时间',
           type: 'date',
           config: {
             type: 'datetime',
@@ -488,7 +488,7 @@ export default {
         {
           span: 24,
           prop: 'isTopping',
-          label: '任务置顶',
+          label: '活动置顶',
           type: 'switch',
           config: {
             activeValue: '1',
@@ -595,20 +595,20 @@ export default {
     // 修改当前行
     handleRowEdit(rowInfo) {
       const { row } = rowInfo
-      this.dialogInfo.title = '修改任务'
+      this.dialogInfo.title = '修改活动'
       this.dialogInfo.type = 'update'
       this.rowFields = [
         {
           span: 24,
           prop: 'trainingName',
-          label: '任务标题',
+          label: '活动标题',
           type: 'input',
           config: {}
         },
         {
           span: 24,
           prop: 'trainingUnitName',
-          label: '任务单位',
+          label: '活动单位',
           type: 'input',
           config: { readonly: true },
           disabled: true
@@ -624,7 +624,7 @@ export default {
         {
           span: 24,
           prop: 'describes',
-          label: '任务介绍',
+          label: '活动介绍',
           type: 'textarea',
           config: {}
         },
@@ -650,7 +650,7 @@ export default {
         {
           span: 24,
           prop: 'startTime',
-          label: '任务开始时间',
+          label: '活动开始时间',
           type: 'date',
           config: {
             type: 'datetime',
@@ -662,7 +662,7 @@ export default {
         {
           span: 24,
           prop: 'endTime',
-          label: '任务结束时间',
+          label: '活动结束时间',
           type: 'date',
           config: {
             type: 'datetime',
@@ -674,7 +674,7 @@ export default {
         {
           span: 24,
           prop: 'isTopping',
-          label: '任务置顶',
+          label: '活动置顶',
           type: 'switch',
           config: {
             activeValue: '1',
@@ -692,10 +692,10 @@ export default {
       this.dialogInfo.fullscreen = true
       this.dialogInfo.dialogVisible = true
     },
-    // 查看当前任务详情
+    // 查看当前活动详情
     handleRowDetail(rowInfo) {
       const { row } = rowInfo
-      this.dialogInfo.title = '任务详情'
+      this.dialogInfo.title = '活动详情'
       this.dialogInfo.type = 'detail'
       if (row.status == 3 && this.rowFields[0].label != '审核失败原因') {
         this.rowFields.unshift({
@@ -771,8 +771,8 @@ export default {
       return now > select
     },
     checkExpirationTime(rule, value, callback) {
-      // startTime: '', // 任务开始时间
-      //   endTime: '', // 任务结束时间
+      // startTime: '', // 活动开始时间
+      //   endTime: '', // 活动结束时间
       if (!this.rowData.endTime) callback()
       if (!value) return callback(new Error('请选择报名务截止时间'))
       const expirationTime = dayjs(value).valueOf()
@@ -785,7 +785,7 @@ export default {
     },
     checkStartTime(rule, value, callback) {
       if (!this.rowData.endTime) callback()
-      if (!value) return callback(new Error('请选择任务开始时间'))
+      if (!value) return callback(new Error('请选择活动开始时间'))
       const startTime = dayjs(value).valueOf()
       const endTime = dayjs(this.rowData.endTime).valueOf()
       if (startTime >= endTime) {
@@ -796,7 +796,7 @@ export default {
     },
     checkEndTime(rule, value, callback) {
       if (!this.rowData.startTime) callback()
-      if (!value) return callback(new Error('请选择任务结束时间'))
+      if (!value) return callback(new Error('请选择活动结束时间'))
       const endTime = dayjs(value).valueOf()
       const startTime = dayjs(this.rowData.startTime).valueOf()
       const formNode = this.$refs.taskForm.getRef()

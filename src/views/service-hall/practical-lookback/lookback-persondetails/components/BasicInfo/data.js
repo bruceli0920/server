@@ -1,7 +1,7 @@
 export const BASICINFO = [
   { key: "topicName", label: "名称" },
   [{ key: "platformTypeName", label: "云平台" },
-  { key: "trainingName", label: "所属实训任务" },
+  { key: "trainingName", label: "所属实训活动" },
   ],
 
   [{ key: "operatorName", label: "实训人员" },

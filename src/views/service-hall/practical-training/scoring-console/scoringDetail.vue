@@ -38,7 +38,7 @@
             <span class="row-value" style="color: red">{{ activityInfo.actualTime }}分钟</span>
           </el-col>
           <el-col :span="24" class="col-item">
-            <span class="row-label">任务介绍：</span>
+            <span class="row-label">活动介绍：</span>
             <span class="row-value">{{ activityInfo.describes }}</span>
           </el-col>
         </el-row>

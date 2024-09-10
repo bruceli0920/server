@@ -182,7 +182,7 @@ export default {
         { prop: 'approveUnitName', label: '审批单位' },
         { prop: 'auditor', label: '审批人' },
         { prop: 'auditorTime', label: '审批时间', slotName: 'auditorTime' },
-        { prop: 'describes', label: '任务介绍' }
+        { prop: 'describes', label: '活动介绍' }
         // { prop: "mmmmm", label: "有无风采" },
       ],
       tableFileds: [
