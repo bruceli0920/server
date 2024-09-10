@@ -1,5 +1,5 @@
 export const BASICINFO = [
-  { key: "task_id", label: "任务ID" },
+  { key: "task_id", label: "活动ID" },
   { key: "task_type", label: "活动名称" },
   { key: "task_name", label: "活动时间" },
   { key: "task_family", label: "报名时间" },
@@ -11,5 +11,5 @@ export const BASICINFO = [
   { key: "schedule_affinity_preference", label: "审批时间" },
   // { key: "task_schedule_latency", label: "有无风采" },
   { key: "task_schedule_latency", label: "是否置顶" },
-  { key: "task_elapsed_time", label: "任务介绍" },
+  { key: "task_elapsed_time", label: "活动介绍" },
 ];

@@ -1,6 +1,6 @@
 <template>
   <div class="MissionStyle">
-    <CardTitle title="任务风采"></CardTitle>
+    <CardTitle title="活动风采"></CardTitle>
     <div class="formbox">
       <el-form
         :model="ruleForm"

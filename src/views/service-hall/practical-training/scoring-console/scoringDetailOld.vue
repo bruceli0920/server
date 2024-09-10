@@ -24,7 +24,7 @@
         </div>
       </div>
       <div class="third">
-        <span>任务介绍：</span>
+        <span>活动介绍：</span>
         <div class="text">{{ activityInfo.describes }}</div>
       </div>
     </div>

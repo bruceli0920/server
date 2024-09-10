@@ -3,7 +3,7 @@
 export const tableFileds = [
   {
     prop: "trainingCode",
-    label: "任务编号",
+    label: "活动编号",
     type: "",
     columnConfig: {},
   },
@@ -55,7 +55,7 @@ export const tableFileds = [
 
   {
     prop: "statusName",
-    label: "任务状态",
+    label: "活动状态",
     type: "input",
     columnConfig: {},
   },
@@ -89,7 +89,7 @@ export const tableFileds2 = [
 
   {
     prop: "trainingName",
-    label: "所属实训任务",
+    label: "所属实训活动",
     type: "input",
     columnConfig: {},
   },

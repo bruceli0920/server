@@ -1,7 +1,7 @@
 <template>
   <div class="activities-management" v-loading="loading">
     <div class="header">
-      <div class="title">任务审批详情</div>
+      <div class="title">活动审批详情</div>
       <div class="title-button" @click="handleBack">
         <i class="el-icon-arrow-left" />返回
       </div>

@@ -49,13 +49,13 @@
       }}</el-descriptions-item>
       <!-- <el-descriptions-item label="是否置顶">{{ isTop }}</el-descriptions-item> -->
 
-      <!-- <el-descriptions-item label="任务介绍">
+      <!-- <el-descriptions-item label="活动介绍">
         {{ activityInfo.describes }}
       </el-descriptions-item> -->
     </el-descriptions>
 
     <div class="activitycon">
-      <div class="label">任务介绍：</div>
+      <div class="label">活动介绍：</div>
 
       <div class="text" v-html="activityInfo.describes"></div>
     </div>
