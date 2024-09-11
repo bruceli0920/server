@@ -250,7 +250,7 @@ export default {
       })
     },
     handleUpdate(qs, index) {
-      this.title = '修改实操题',
+      this.title = '修改实操题'
       this.questionItem = {
         id: qs.id, // 题目id
         title: qs.title, // 题目名称
