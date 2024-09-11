@@ -38,7 +38,7 @@
       </div>
       <div class="third second">
         <div class="left">
-          <span>任务简介：</span>
+          <span>活动简介：</span>
           <div class="text">{{ activityInfo.describes }}</div>
         </div>
       </div>
