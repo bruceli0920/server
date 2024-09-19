@@ -50,6 +50,9 @@
                   <div class="title-content-item">
                     场景类别:{{ item.categoryName }}
                   </div>
+                  <div class="title-content-item">
+                    课题状态:{{ item.statusName }}
+                  </div>
                   <div class="title-content-item title-btn">
                     <el-button
                       type="primary"

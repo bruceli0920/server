@@ -48,6 +48,7 @@
                 <div>课题分类:{{ item.topicTypeName }}</div>
                 <div>云平台:{{ item.platformName }}</div>
                 <div>场景类别:{{ item.categoryName }}</div>
+                <div>课题状态:{{ item.statusName }}</div>
                 <div>课题用途:{{ getAnswerSwatchName(item.answerSwitch) }}</div>
               </div>
             </template>
@@ -59,6 +60,11 @@
                 <div>实训场景列表</div>
                 <div>已选中实验场景：{{ item.sceneIds.length }}</div>
                 <div>
+                  <el-button
+                    v-if="showAddSceneIcon(item)"
+                    type="primary"
+                    @click="handleAdd(item)"
+                  >新增实验场景</el-button>
                   <el-button
                     type="primary"
                     @click="handleSelect(item)"
@@ -88,8 +94,17 @@
                 </div>
               </el-checkbox>
             </el-checkbox-group>
-            <div v-if="showAddSceneIcon(item)" class="i">
-              <i class="el-icon-plus" @click="handleAdd(item)" />
+            <div v-if="!(item.answerSwitch && item.answerSwitch == 2)" class="i">
+              <el-button
+                type="primary"
+                size="mini"
+                @click="handleSave(item)"
+              >保存</el-button>
+              <el-button
+                type="primary"
+                size="mini"
+                @click="handleRelease(item)"
+              >发布</el-button>
             </div>
           </el-collapse-item>
         </el-collapse>
@@ -397,6 +412,12 @@ export default {
     getAnswerSwatchName(val) {
       if (val == 2) return '培训'
       return '考试'
+    },
+    handleRelease(item) {
+      console.log(item, '发布课题')
+    },
+    handleSave(item) {
+      console.log(item, '保存课题')
     }
   }
 }
@@ -501,7 +522,6 @@ export default {
   }
   .i {
     text-align: center;
-    font-size: 26px;
     background-color: rgb(246, 246, 246);
   }
 }
