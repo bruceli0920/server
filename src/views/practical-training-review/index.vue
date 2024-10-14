@@ -367,12 +367,12 @@ $background-main-color: #0f837a;
     // background-color: $background-color;
     color: #ffffff;
     // color: #09B28E;
+    // background-image: url('~@/assets/image/06.jpg');
     .review-title {
         font-size: 24px;
         font-weight: 600;
         height: 50px;
         text-align: center;
-        background-color: $background-color;
         display: flex;
         justify-content: center;
         align-items: flex-end;
@@ -382,7 +382,6 @@ $background-main-color: #0f837a;
         justify-content: space-between;
         align-items: center;
         padding: 0 20px 16px 20px;
-        background-color: $background-color;
         .review-header-left {
             display: flex;
             align-items: center;
@@ -403,9 +402,7 @@ $background-main-color: #0f837a;
             .topic-select {
                 margin-right: 16px;
                 ::v-deep .el-input__inner {
-                    background-color: $background-color;
                     color: #ffffff;
-                    border-color: #09B28E;
                 }
                 ::v-deep .el-select .el-tag {
                     max-width: 70%;
@@ -441,7 +438,6 @@ $background-main-color: #0f837a;
         height: calc(100% - 176px);
         width: 100%;
         padding: 0 20px;
-        background-color: $background-main-color;
         display: flex;
         .review-main-left {
             height: 100%;
@@ -617,7 +613,6 @@ $background-main-color: #0f837a;
         padding: 0 20px;
         height: 50px;
         text-align: center;
-        background-color: $background-color;
         padding-top: 24px;
         padding-bottom: 12px;
         .label {
