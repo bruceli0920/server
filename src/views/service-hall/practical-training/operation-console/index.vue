@@ -38,11 +38,11 @@
           <div class="button-group">
             <el-button
               v-if="row.answerSwitch == 1"
+              :disabled="row.status === 3"
               size="mini"
               type="text"
               @click="goNext(row)"
-              >进入考试</el-button
-            >
+            >进入考试</el-button>
             <!-- 进入考试 -->
 
             <el-button
@@ -50,8 +50,7 @@
               size="mini"
               type="text"
               @click="goTrain(row)"
-              >进入培训</el-button
-            >
+            >进入培训</el-button>
           </div>
         </template>
       </ex-table>
@@ -60,17 +59,18 @@
 </template>
 
 <script>
-import { tableFileds } from "./data.js";
-import { Message } from "element-ui";
-import { mapGetters } from "vuex";
-import {  formatTimee } from "@/utils/index";
+import { tableFileds } from './data.js'
+import { Message } from 'element-ui'
+import { mapGetters } from 'vuex'
+import { formatTimee } from '@/utils/index'
 import {
   getOperateConsoleList,
   getOperateConsoleDetail,
-} from "@/api/console/operation.js";
+  getTestStatus
+} from '@/api/console/operation.js'
 
 export default {
-  name: "",
+  name: '',
   components: {},
   data() {
     return {
@@ -83,88 +83,93 @@ export default {
       tableFileds: tableFileds,
       tableData: [],
       columnConfig: {
-        minWidth: "180",
+        minWidth: '180'
       },
       pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50],
+        pageSizes: [10, 20, 30, 40, 50]
       },
       total: 0,
       pageInfo: {
         pageSize: 10,
-        currentPage: 1,
+        currentPage: 1
       },
 
       creatVisible: false,
-      popType: "",
+      popType: '',
       submitLoading: false,
-      curRow: {},
-    };
+      curRow: {}
+    }
   },
   computed: {
     ...mapGetters([
-      "userOrgName",
-      "userName",
-      "nowRoleId",
-      "userOrgId",
-      "userId",
-    ]),
+      'userOrgName',
+      'userName',
+      'nowRoleId',
+      'userOrgId',
+      'userId'
+    ])
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   methods: {
     initData() {
-      this.getTableList();
+      this.getTableList()
     },
     getTableList() {
-      this.loading = true;
+      this.loading = true
       // this.loading = false;
       // return;
-      const { currentPage, pageSize } = this.pageInfo;
+      const { currentPage, pageSize } = this.pageInfo
       getOperateConsoleList({
         userId: this.userId,
         pageSize,
-        pageNum: currentPage,
+        pageNum: currentPage
       })
         .then((res) => {
-          const { msg, code, data } = res || {};
-          this.loading = false;
+          const { msg, code, data } = res || {}
+          this.loading = false
           if (code === 200) {
-            this.tableData = data?.list || [];
-            this.total = data.total;
+            this.tableData = data?.list || []
+            this.total = data.total
           } else {
-            Message.warning(msg);
+            Message.warning(msg)
           }
         })
         .catch((err) => {
-          this.loading = false;
-        });
+          this.loading = false
+        })
     },
     handlePageChange() {
-      this.getTableList();
+      this.getTableList()
     },
-    goNext(row) {
-      this.$router.push({
-        path: "/nomenubackend/sct",
-        query: {
-          topicId: row.id,
-          trainingId: row.trainingId,
-          topicTitle: row.name,
-        },
-      });
+    async goNext(row) {
+      const res = await getTestStatus({ userId: this.userId, topicId: row.id })
+      if (res.data) {
+        this.$router.push({
+          path: '/nomenubackend/sct',
+          query: {
+            topicId: row.id,
+            trainingId: row.trainingId,
+            topicTitle: row.name
+          }
+        })
+      } else {
+        this.$open('提示', '当前试卷已提交', () => {})
+      }
     },
 
     goTrain(row) {
       this.$router.push({
-        path: "/nomenubackend/traindetail",
+        path: '/nomenubackend/traindetail',
         query: {
           topicId: row.id,
-          trainingId: row.trainingId,
-        },
-      });
-    },
-  },
-};
+          trainingId: row.trainingId
+        }
+      })
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .roles-management {

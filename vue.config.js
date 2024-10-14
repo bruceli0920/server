@@ -44,12 +44,13 @@ module.exports = {
     proxy: {
       [process.env.VUE_APP_BASE_API]: {
         // target: `http://172.37.40.195:8085/`, // 云桌面 开发环境
-        target: `http://172.37.38.210:8085/`, // 云桌面 开发环境新
+        // target: `http://172.37.38.210:8085/`, // 云桌面 开发环境新
         // target: `http://172.29.128.30:8090/`, // 云桌面 邵佳明
         // target: `http://172.29.128.73:8090/`, // 云桌面 杨恒杰
         // target: `http://172.29.140.244:8090/`, // 云桌面 郭建
         // target: `http://172.29.139.166:8090/`, // 云桌面 丁林松/
         // target: `http://localhost:8090/`, // 本地
+        target: `http://10.13.63.137:8090/`, // 泰安-佳明
 
         // target: `http://10.13.63.137:8090/`, // taplink 邵佳明
         // target: `http://10.13.63.10:8090/`, // taplink 杨恒杰
