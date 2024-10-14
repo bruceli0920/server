@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="课题配置" :fullscreen="true" :visible.sync="dialogVisible" :modal="false" :show-close="true" @close="handleClose">
+  <el-dialog title="课题配置" :fullscreen="true" :visible.sync="dialogVisible" :modal="false" :show-close="false" @close="handleClose">
     <template #title>
       <div class="dialog-title">
         <div>题目配置</div>
