@@ -32,10 +32,10 @@ export default {
   justify-content: flex-start;
 }
 .title {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: bolder;
   color: white;
   // background: orange;
-  padding: 8px 48px;
+  padding: 6px 48px;
 }
 </style>

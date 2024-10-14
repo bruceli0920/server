@@ -42,3 +42,12 @@ export function detailTrainessApi(params) {
   })
 }
 
+// 活动报名
+export function addJudeApi(data) {
+  return request({
+    url: `/trainees/addJudge`,
+    method: 'post',
+    data
+  })
+}
+

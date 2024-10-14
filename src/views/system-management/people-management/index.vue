@@ -121,7 +121,7 @@ export default {
           label: "",
           minWidth: "180",
           type: "input",
-          placeholder: "请输入姓名或手机号",
+          placeholder: "请输入姓名或账号",
         },
       ],
       searchData: {
@@ -153,7 +153,8 @@ export default {
           label: "",
           minWidth: "180",
           type: "input",
-          placeholder: "请输入姓名或手机号",
+          placeholder: "请输入姓名或账号",
+          labelWidth: '0'
         },
       ];
     } else {

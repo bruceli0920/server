@@ -19,7 +19,7 @@
               v-for="(item, idx) in basicInfo"
               :key="`${idx}`"
             >
-              <span class="cuber"></span>
+              <!-- <span class="cuber"></span> -->
               <span class="label">{{ item.label }}:</span>
               <span class="text">{{ ele.resoursVo[item.key] || "-" }}</span>
             </div>
@@ -32,7 +32,7 @@
                 class="left"
               >
                 <div class="innerleft" v-if="item.name">
-                  <span class="cuber"></span>
+                  <!-- <span class="cuber"></span> -->
                   <span class="label">{{ item.name }}:</span>
                   <span class="text">{{ item.value || "-" }}</span>
                 </div>
@@ -110,7 +110,7 @@ export default {
       display: flex;
       line-height: 24px;
       padding-bottom: 10px;
-      align-items: center;
+      align-items: baseline;
     }
 
     .others {
@@ -127,7 +127,7 @@ export default {
           padding-bottom: 10px;
           width: 100%;
           display: flex;
-          align-items: center;
+          align-items: baseline;
         }
       }
     }
@@ -141,9 +141,22 @@ export default {
     }
     .label {
       margin-right: 10px;
+      position: relative;
+      white-space: nowrap;
+      &::before {
+        position: absolute;
+        content: ' ';
+        display: block;
+        width: 8px;
+        height: 8px;
+        background: #4fc1b0;
+        top: calc(50% - 4px);
+        left: -14px;
+      }
     }
     .text {
       font-weight: 400;
+      word-break: break-word;
     }
   }
   // ::v-deep .el-tabs {
@@ -154,6 +167,7 @@ export default {
     .el-tabs__content {
       height: calc(154px - 52px);
       overflow-y: auto;
+      padding-left: 16px;
     }
   }
 }

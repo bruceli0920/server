@@ -321,9 +321,9 @@ export default {
           label: '活动置顶',
           type: 'switch',
           config: {
-            activeValue: '1',
+            activeValue: 1,
             activeText: '是',
-            inactiveValue: '2',
+            inactiveValue: 2,
             inactiveText: '否'
           }
         }
@@ -491,9 +491,9 @@ export default {
           label: '活动置顶',
           type: 'switch',
           config: {
-            activeValue: '1',
+            activeValue: 1,
             activeText: '是',
-            inactiveValue: '2',
+            inactiveValue: 2,
             inactiveText: '否'
           }
         }
@@ -503,8 +503,8 @@ export default {
         this.rowData[key] = ''
       }
       this.setFormEdit()
-      this.rowData.isTopping = '1' // 默认不置顶
-      this.rowData.createName = this.userName // 默认不置顶
+      this.rowData.isTopping = '2' // 默认不置顶
+      this.rowData.createName = this.userName
       this.rowData.trainingUnitName = this.userOrgName
       this.dialogInfo.dialogVisible = true
     },
@@ -677,9 +677,9 @@ export default {
           label: '活动置顶',
           type: 'switch',
           config: {
-            activeValue: '1',
+            activeValue: 1,
             activeText: '是',
-            inactiveValue: '2',
+            inactiveValue: 2,
             inactiveText: '否'
           }
         }

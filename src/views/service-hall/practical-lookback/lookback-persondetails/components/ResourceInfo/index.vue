@@ -2,10 +2,9 @@
   <div class="resourceInfo">
     <CardTitle title="课题资源配置"></CardTitle>
     <div class="container">
-      <div v-if="activeName">
+      <div v-if="activeName" class="container-main">
         <!--  type="card" -->
         <el-tabs
-          style="height: 238px"
           v-model="activeName"
           @tab-click="handleClick"
         >
@@ -31,7 +30,7 @@
                 v-for="(item, idx) in basicInfo"
                 :key="`${idx}`"
               >
-                <span class="cuber"></span>
+                <!-- <span class="cuber"></span> -->
                 <span class="label">{{ item.label }}:</span>
                 <span class="text">{{ ele.resoursVo[item.key] || "-" }}</span>
               </div>
@@ -50,7 +49,7 @@
                   class="left"
                 >
                   <div class="innerleft" v-if="item.name">
-                    <span class="cuber"></span>
+                    <!-- <span class="cuber"></span> -->
                     <span class="label">{{ item.name }}:</span>
                     <span class="text">{{ item.value || "-" }}</span>
                   </div>
@@ -117,16 +116,22 @@ export default {
   .container {
     // display: flex;
     border: 1px solid #4fc1b0;
-
     font-size: 14px;
     font-weight: 600;
     color: #606266;
     padding: 12px 20px;
     padding-right: 0;
+    height: 215px;
+    .container-main {
+      height: 100%;
+    }
+    .wrapper {
+      margin-left: 16px;
+    }
     .innercon {
       display: flex;
       line-height: 24px;
-      padding-bottom: 20px;
+      padding-bottom: 10px;
       align-items: center;
     }
 
@@ -157,20 +162,34 @@ export default {
       margin-right: 6px;
     }
     .label {
+      position: relative;
       margin-right: 10px;
+      white-space: nowrap;
+      &::before {
+        position: absolute;
+        content: ' ';
+        display: block;
+        width: 8px;
+        height: 8px;
+        background: #4fc1b0;
+        top: calc(50% - 4px);
+        left: -14px;
+      }
     }
     .text {
       font-weight: 400;
     }
   }
   ::v-deep .el-tabs {
-
+    height: 100%;
     .el-tabs__header{
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
-
+    .el-tabs__content {
+      height: calc(100% - 56px);
+    }
     .el-tab-pane {
-      height: calc(238px - 76px);
+      height: 100%;
       overflow-y: scroll;
     }
   }

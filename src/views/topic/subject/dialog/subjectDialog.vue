@@ -1,5 +1,6 @@
 <template>
   <el-dialog
+    ref="editTopic"
     :title="title[titleData]"
     :visible.sync="dialogVisible"
     width="55%"
@@ -176,6 +177,17 @@
                   ></el-option>
                 </el-select>
               </el-form-item>
+              <el-form-item
+                label="课题用时"
+                :rules="{
+                  required: 'true',
+                  message: '请输入课题用时',
+                  trigger: ['blur'],
+                }"
+                prop="duration"
+              >
+                <div class="duration-content"><el-input v-model.number="item.duration" clearable type="number" placeholder="课题用时(分钟)"/>分钟</div>
+              </el-form-item>
             </div>
             <div v-if="item.type !== 1">
               <div style="margin: 10px 0px">所需环境系统列表</div>
@@ -281,6 +293,7 @@ export default {
         category: "", // 实验类型
         type: "", // 考试类型
         answerSwitch: "", // 课题用途
+        duration: "", // 预计耗时
         tbTopicSystemList: [], //所需系统
       },
       rules: {},
@@ -292,6 +305,7 @@ export default {
           category: "", // 实验类型
           type: "", // 考试类型
           answerSwitch: "", // 课题用途
+          duration: "", // 课题用途
           nsystemList: [],
         },
       ],
@@ -310,7 +324,8 @@ export default {
     },
     //新增题目
     async insertTopic() {
-      const data = this.tableData.map((v) => {
+      const data = this.tableData?.filter(v => v.isLock !== 1)
+      ?.map((v) => {
         v.tbTopicSystemList = [];
         v.nsystemList?.map((el) => {
           v.tbTopicSystemList.push({ systemId: el, topicId: v.id });
@@ -354,7 +369,8 @@ export default {
                 });
             }
             // 是否禁止编辑信息
-            ele.disabledEdit = this.detailInfo.isLock == 1 || this.detailInfo.isLock == 2
+            // ele.disabledEdit = this.detailInfo.isLock == 1 || this.detailInfo.isLock == 2 // 旧逻辑
+            ele.disabledEdit = ele.isLock == 1 || ele.isLock == 2
           });
         } else {
           this.tableData = [];
@@ -449,8 +465,15 @@ export default {
         category: "", // 实验类型
         type: "", // 考试类型
         answerSwitch: "", // 课题用途
+        duration: "", // 考试时间
         nsystemList: [], //系统列表
       });
+      this.$nextTick(() => {
+        const refNode = this.$refs.editTopic?.$el?.getElementsByClassName('el-dialog__body')?.[0]
+        if (refNode) {
+          refNode.scrollTop = refNode.scrollHeight
+        }
+      })
     },
     handleRemove(row, index) {
       if (row.id) {
@@ -458,6 +481,8 @@ export default {
           if (res.code === 200) {
             this.tableData.splice(index, 1);
             this.$message.success(res.msg);
+          } else {
+            this.$message.warning(res.msg);
           }
         });
       } else {
@@ -513,6 +538,15 @@ export default {
   display: flex;
   .el-form-item {
     margin-right: 10px;
+  }
+  .duration-content {
+    display: flex;
+    justify-content: space-between;
+    white-space: nowrap;
+    width: 189px;
+    ::v-deep .el-input {
+      width: 155px;
+    }
   }
 }
 .list-box-one {

@@ -25,11 +25,9 @@
         <div class="table-header">
           <div class="table-title">人员审核</div>
           <div>
-            <el-button type="primary" @click="handleAdd">新增人员</el-button>
-            <el-button
-              type="primary"
-              @click="handleBatchAdd"
-            >批量导入</el-button>
+            <el-button type="primary" @click="handleAdd(0)">新增人员</el-button>
+            <el-button type="primary" @click="handleAdd(1)">新增评委</el-button>
+            <el-button type="primary" @click="handleBatchAdd">批量导入</el-button>
             <el-button type="primary" @click="handleExport">导出人员</el-button>
             <el-button type="primary" @click="handleReview">审核</el-button>
             <el-button type="primary" @click="handleDelete">驳 回</el-button>
@@ -46,6 +44,9 @@
           height="400px"
           @selection-change="handleSelectChange"
         >
+          <template #isJudge="scoped">
+            {{ scoped.row.isJudge && scoped.row.isJudge == 1 ? '是' : '否' }}
+          </template>
           <template #btnSlot="scoped">
             <el-button
               type="text"
@@ -131,7 +132,8 @@ import { formatTimee } from '@/utils/index'
 import BasicInfo from './components/basic-info.vue'
 import api from '@/api/topic'
 import {
-  addTrainessApi,
+  addTrainessApi, // 新增实训人员
+  addJudeApi, // 新增评委
   updateTrainessApi,
   queryCompanyCode
 } from '@/api/home'
@@ -186,11 +188,12 @@ export default {
         // { prop: "mmmmm", label: "有无风采" },
       ],
       tableFileds: [
-        { prop: 'id', label: 'ID', columnConfig: {}},
+        // { prop: 'id', label: 'ID', columnConfig: {}},
         { prop: 'userUnit', label: '单位名称', columnConfig: {}},
         { prop: 'userName', label: '姓名', columnConfig: {}},
         { prop: 'account', label: '账号', columnConfig: {}},
         { prop: 'userPhone', label: '手机号码', columnConfig: {}},
+        { prop: 'isJudge', label: '是否评委', columnConfig: {}, slotName: 'isJudge' },
         { prop: 'userStatusName', label: '审核状态', columnConfig: {}},
         {
           prop: '',
@@ -240,6 +243,13 @@ export default {
           slotName: 'userName',
           config: {} // fetchSuggestions: _.debounce(this.querySearchUser, 500)
         },
+        // {
+        //   prop: 'isJudge',
+        //   label: '是否评委',
+        //   minWidth: '180',
+        //   type: 'switch',
+        //   config: { activeColor: '#13ce66', inactiveColor: '#dcdfe6', activeText: '是', inactiveText: '否', activeValue: 1, inactiveValue: 0}
+        // },
         {
           prop: 'account',
           label: '账号',
@@ -259,7 +269,8 @@ export default {
         userUnitId: '',
         userPhone: '',
         account: '',
-        userName: ''
+        userName: '',
+        isJudge: 0,
         // userId: '',
         // userUnit: '',
       },
@@ -336,15 +347,16 @@ export default {
       this.selectionData = selection
     },
     // 新增人员
-    handleAdd() {
+    handleAdd(type) {
       this.dialogInfo.type = 'add'
-      this.dialogInfo.title = '添加人员'
+      this.dialogInfo.title = type === 1 ? '新增评委' : '新增人员'
       this.dialogInfo.dialogWidth = '35%'
       this.searchData = {
         userUnitId: '',
         userPhone: '',
         account: '',
-        userName: ''
+        userName: '',
+        isJudge: type // 0-新增人员 1 新增评委
       }
       this.searchFields.forEach((v) => {
         this.$set(v.config, 'readonly', false)
@@ -360,7 +372,8 @@ export default {
         userUnitId: scoped.row?.userUnitId,
         userPhone: scoped.row?.userPhone,
         account: scoped.row?.account,
-        userName: scoped.row?.userName
+        userName: scoped.row?.userName,
+        isJudge: scoped.row?.isJudge || 0
       }
       this.searchFields.forEach((v) => {
         if (v.prop === 'userPhone' || v.prop === 'account') {
@@ -408,7 +421,8 @@ export default {
               userId: '',
               userUnit: userUnitObj?.label || ''
             }
-            addTrainessApi(params).then((res) => {
+            const addFun = this.searchData.isJudge === 1 ? addJudeApi : addTrainessApi
+            addFun(params).then((res) => {
               if (res.code === 200) {
                 this.$message.success(res.msg)
                 this.initData()
@@ -545,7 +559,7 @@ export default {
       this.searchData.account = data.account || ''
     },
     userUnitChange(val) {
-      selectTraineesFormUser({ unitId: val, name: '' }).then((res) => {
+      selectTraineesFormUser({ unitId: val, name: '', isJudge: this.searchData?.isJudge || 0 }).then((res) => {
         if (res.code == 200) {
           this.selectUnitUserList = res.data || []
         } else {

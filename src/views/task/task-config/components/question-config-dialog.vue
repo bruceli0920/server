@@ -62,7 +62,7 @@ export default {
             fields: [
                 { prop: "title", label: "题目名称", type: "input" },
                 { prop: "answers", label: "参考答案", slotName: 'answer' },
-                { prop: "timeConsuming", label: "预计耗时", type: 'input', config: { type: 'number' }, span: 12 },
+                // { prop: "timeConsuming", label: "预计耗时", type: 'input', config: { type: 'number' }, span: 12 },
                 { prop: "score", label: "分值", type: 'input', config: { type: 'number' }, span: 12 },
                 { prop: "questionSetterName", label: "题目录入人", slotName: 'questionSetterName' },
                 { prop: "ratingPerson", label: "题目评分人", type: "select", options: [], optionConfig: { value: 'id', label: 'userName' }, config: { multiple: true } },
@@ -76,13 +76,13 @@ export default {
                 ratingPerson: '', // 题目评分人 id
                 ratingPersonName: '', // 题目评分人名称
                 score: 0, // 分值
-                timeConsuming: 0, // 预计耗时
+                // timeConsuming: 0, // 预计耗时
                 judgmentCriteria: '', // 评判标准
             },
             rules: {
                 title:  [{ required: true, message: "请选择资源类型", trigger: "chenge" }],
                 answers: [{ required: true, message: "请输入答案", trigger: "blur" }],
-                timeConsuming: [{ required: true, message: "请输入预计耗时,单位分", trigger: "blur" }],
+                // timeConsuming: [{ required: true, message: "请输入预计耗时,单位分", trigger: "blur" }],
                 score: [{ required: true, message: "请输入分值", trigger: "blur" }],
                 questionSetterName: [{ required: true, message: "请选择题目录入人", trigger: "blur" }],
                 ratingPerson: [{ required: true, message: "请输选择题目评分人", trigger: "change" }],
@@ -113,7 +113,9 @@ export default {
             this.rowData = _.cloneDeep(this.data)
             getRatingPerson().then(res => {
                 this.ratingPersonList = res.data || []
-                this.fields[5].options = this.ratingPersonList
+                const selectField = this.fields.find(v => v.prop === 'ratingPerson')
+                if (selectField) selectField.options = this.ratingPersonList
+                // this.fields[4].options = this.ratingPersonList
             })
         },
         handleClose() {

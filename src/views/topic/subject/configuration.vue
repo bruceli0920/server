@@ -15,10 +15,10 @@
       >
         <template #buttonSlot="data">
           <div class="button-group">
+            <!-- :disabled="data.row.status !== 2" -->
             <el-button
               size="mini"
               type="text"
-              :disabled="data.row.status !== 2"
               @click="handleConfig(data.row)"
               >课题配置</el-button
             >
@@ -115,14 +115,14 @@ export default {
           slotName: "taskTime",
           columnConfig: { width: "360" },
         },
-        {
-          prop: "isLock",
-          label: "是否锁定",
-          type: "Number",
-          isFlag: true,
-          columnConfig: {},
-          slotName: "isLock",
-        },
+        // {
+        //   prop: "isLock",
+        //   label: "是否锁定",
+        //   type: "Number",
+        //   isFlag: true,
+        //   columnConfig: {},
+        //   slotName: "isLock",
+        // },
         {
           prop: "",
           label: "操作",

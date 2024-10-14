@@ -27,9 +27,9 @@
       <el-form-item label="场景类别：" prop="categoryName" class="item">
         <el-input v-model="form.categoryName" disabled></el-input>
       </el-form-item>
-      <el-form-item label="建议用时：" prop="duration" class="item">
+      <!-- <el-form-item label="建议用时：" prop="duration" class="item">
         <el-input v-model.number="form.duration"></el-input> <span>分钟</span>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="备注：" prop="describes">
         <el-input v-model="form.describes" type="textarea"></el-input> 
       </el-form-item>
@@ -79,18 +79,18 @@ export default {
         describes: null, //"描述"
         topicId: null, //课题id
         introdution: null, //"简介"
-        duration: null, //用时
+        // duration: null, //用时
       },
       rules: {
         name: [{ required: true, message: "请输入名称", trigger: "blur" }],
-        duration: [
-          {
-            required: true,
-            message: "请输入用时且大于1的正整数！",
-            trigger: "blur",
-          },
-          { validator: validateInteger, trigger: "blur" },
-        ],
+        // duration: [
+        //   {
+        //     required: true,
+        //     message: "请输入用时且大于1的正整数！",
+        //     trigger: "blur",
+        //   },
+        //   { validator: validateInteger, trigger: "blur" },
+        // ],
       },
     };
   },

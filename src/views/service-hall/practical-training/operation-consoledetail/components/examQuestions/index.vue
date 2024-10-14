@@ -29,7 +29,7 @@
             :class="{'is-actived': currentQuestionId && currentQuestionId === el.questionsId}"
             @click="handleClickQuestion(el, item)"
           >
-            <el-radio v-model="currentQuestionId" fill="#00bfbf" text-color="#00bfbf" :label="el.questionsId">题目{{ i + 1}}</el-radio>
+            <el-radio v-model="currentQuestionId" fill="#00bfbf" text-color="#00bfbf" :label="el.questionsId">{{ questionTitle(el, i) }}</el-radio>
             <div class="question-answer" :class="{'has-answer': el.answerStatus == '已答题'}">
               {{ el.answerStatus }}
             </div>
@@ -51,8 +51,7 @@
           >
             <div class="innercon">
               <div class="left" :class="{ 'show-answer': showAnswer }">
-                题目 {{ `${currentQuestion.orderNum}、 ` }}
-
+                {{ titleString }} {{ `${currentQuestion.orderNum}、 ` }}
                 <span>{{ currentQuestion.title }}</span>
                 <span class="question-score">{{ `（${currentQuestion.score || 0}分）` }}</span>
               </div>
@@ -117,7 +116,7 @@
             >
               <div class="innercon">
                 <div class="left" :class="{ 'show-answer': showAnswer }">
-                  题目 {{ `${currentQuestion.orderNum}、 ` }}
+                  {{ titleString }} {{ `${currentQuestion.orderNum}、 ` }}
 
                   <span>{{ currentQuestion.title }}</span>
                 </div>
@@ -208,6 +207,12 @@ export default {
       const allQuestionList = (this.infos.sceneList || []).map(v => v.questionsVos)?.flat() || []
       return allQuestionList.length
     },
+    titleString() {
+      if (this.infos?.userTopicVo?.isInjectionFault == 1) {
+        return '步骤'
+      }
+      return '题目'
+    }
   },
   created() {
     this.initData()
@@ -288,6 +293,14 @@ export default {
     handleVisibleAnswer() {
       this.visibleAnswer = false;
     },
+    questionTitle(item, i) {
+      const isInjectionFault = this.infos?.userTopicVo?.isInjectionFault
+      // 如果是故障注入
+      if (isInjectionFault && isInjectionFault == 1) {
+        return `步骤${i + 1}：${item.title}(${item.score}分)`
+      }
+      return `题目${i + 1}`
+    }
   },
 };
 </script>

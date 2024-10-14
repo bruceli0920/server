@@ -246,12 +246,8 @@ export default {
                     type: "warning",
                   })
                     .then(() => {
-                      this.handleSubmit();
                       this.savedisabled = true;
-                      const c = setTimeout(() => {
-                        this.handleBack();
-                        clearTimeout(c);
-                      }, 1000);
+                      this.handleSubmit();
                     })
                     .catch(() => {
                       clearInterval(this.timerForSave);
@@ -323,7 +319,7 @@ export default {
                 //       this.handleSubmit();
                 //       this.savedisabled = true;
                 //       const c = setTimeout(() => {
-                //         this.handleBack();
+                //         this.submitSuccessBack();
                 //         clearTimeout(c);
                 //       }, 1000);
                 //     })
@@ -497,12 +493,8 @@ export default {
                 type: "warning",
               })
                 .then(() => {
-                  this.handleSubmit();
                   this.savedisabled = true;
-                  const c = setTimeout(() => {
-                    this.handleBack();
-                    clearTimeout(c);
-                  }, 1000);
+                  this.handleSubmit();
                 })
                 .catch(() => {
                   clearInterval(this.timerForSave);
@@ -638,12 +630,15 @@ export default {
               }
             });
             Message.success(res.msg || "提交成功");
+            this.submitSuccessBack()
           } else {
             Message.warning(res.msg);
+            this.savedisabled = false
           }
         })
         .catch((err) => {
           this.submitLoading = false;
+          this.savedisabled = false
         })
         .finally(() => (this.submitLoading = false));
     },
@@ -678,13 +673,8 @@ export default {
         .then(() => {
           // return;
           clearInterval(this.timerForSave);
-          this.handleSubmit();
-          const c = setTimeout(() => {
-            this.handleBack();
-            clearTimeout(c);
-          }, 1000);
-
           this.savedisabled = true;
+          this.handleSubmit();
         })
         .catch(() => {});
     },
@@ -718,6 +708,28 @@ export default {
       const { answerList, submitType, params } = data;
       this.onSave(submitType, answerList, params);
     },
+    // 提交成功回调提示
+    submitSuccessBack() {
+      debugger
+      this.$confirm("提交成功", "提示", {
+        confirmButtonText: "确认",
+        cancelButtonText: "取消",
+        showCancelButton: false, //不显示取消按钮
+        showClose: false,
+        closeOnClickModal: false,
+        type: "success",
+      })
+        .then(() => {
+          // this.handleBack();
+        })
+        .catch(() => {
+          // this.handleBack();
+        })
+        .finally(() => {
+          console.log('finallyfinally')
+          this.handleBack();
+        });
+    }
   },
   async created() {
     // await this.initData();

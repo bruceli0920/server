@@ -308,7 +308,8 @@ export default {
       'userOrgName',
       'nowRoleId',
       'menuList',
-      'currentMenuList'
+      'currentMenuList',
+      'account'
     ]),
     showHamburger() {
       return !this.$route?.meta?.hideMenu
@@ -345,7 +346,8 @@ export default {
       this.visiblePopover = false
       const info = {
         roleId: item.id,
-        phone: this.phone
+        phone: this.phone,
+        account: this.account,
       }
       chooseRole(info).then((res) => {
         if (res.code == 200) {
@@ -464,7 +466,8 @@ export default {
     },
     async loginOutUser() {
       const { msg, code } = await loginOutUser({
-        phone: this.phone
+        phone: this.phone,
+        account: this.account
       })
       if (code == 200) {
         this.logout()
@@ -618,7 +621,7 @@ export default {
       // 实训人员
       if (this.nowRoleId == 16) return this.$router.push('/sxfwdt/wdsx/sxczt')
       // 观摩人员
-      if (this.nowRoleId == 17) return this.$router.push('/')
+      if (this.nowRoleId == 17) return this.$router.push('/sxfwdt/gst')
       if (isLogin) {
         this.$router.push('/')
       } else {

@@ -139,6 +139,14 @@
                       >删除</el-button>
                     </template>
                   </ex-table>
+                  <div class="topic-info-footer">
+                      <el-button
+                        v-if="dispalyBackTopicBtn(item)"
+                        type="primary"
+                        size="mini"
+                        @click.stop="handleBackTopic(item)"
+                      >取消发布</el-button>
+                    </div>
                 </div>
                 <!-- 场景-题目信息 非培训类型课题显示-->
                 <template v-else>
@@ -190,6 +198,12 @@
                     </div>
                     <div class="topic-info-footer">
                       <!-- <el-button type="primary" size="mini" @click.stop="handleStaging()">保 存</el-button> -->
+                      <el-button
+                        v-if="dispalyBackTopicBtn(item)"
+                        type="primary"
+                        size="mini"
+                        @click.stop="handleBackTopic(item)"
+                      >取消发布</el-button>
                       <el-button
                         type="primary"
                         size="mini"
@@ -451,7 +465,8 @@ export default {
       this.trainingId = this.$route.query?.trainingId || ''
       api.trainingconfigdetails(this.trainingId, 2).then((res) => {
         this.basicData = res.data
-        this.tableData = res.data?.topicVos || []
+        // 只显示非待发布状态的数据
+        this.tableData = (res.data?.topicVos || []).filter(v => v.status || v.status !== 0)
         if (this.tableData.length) {
           this.currentCollapseKey = openCollapseKey || this.tableData[0].id
           this.handleCollapseChange(this.currentCollapseKey)
@@ -495,6 +510,27 @@ export default {
         return
       }
       this.$message.warning('请新增人员')
+    },
+    // 回退按钮显示
+    dispalyBackTopicBtn(item) {
+      if (item.status == 1) return true
+      return false
+    },
+    // 回退课题
+    handleBackTopic(item) {
+      console.log(item, 'yyyyyyy')
+      this.$open(
+        '回退提示',
+        '确定回退课题？',
+        () => {
+            api.resetTopic({ topicId: item.id }).then(res => {
+              if(res.code == 200) {
+                this.$message.success(res.msg)
+                this.initData()
+              }
+            })
+        }
+      )
     },
     handleEnvRow(item, index, row) {
       // this.currentTopic = item
@@ -785,6 +821,9 @@ export default {
       margin-top: 16px;
       text-align: center;
     }
+    ::v-deep .el-collapse-item__header {
+      background-color: #81d3f8;
+    }
   }
 }
 .title-content {
@@ -877,7 +916,9 @@ export default {
         padding: 0 16px;
       }
     }
-    .topic-info-footer {
+  }
+}
+.topic-info-footer {
       width: 100%;
       display: flex;
       justify-content: center;
@@ -886,8 +927,6 @@ export default {
         padding: 0 16px;
       }
     }
-  }
-}
 ::v-deep .test-paper-dialog {
   .el-dialog__body {
     height: calc(100% - 56px);

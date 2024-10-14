@@ -76,7 +76,8 @@ export default {
     },
     methods: {
         initData() {
-            this.personnelList = (this.basicData?.userList || []).filter(v => v.userStatus == 0).sort((a, b) => a.ticket - b.ticket);
+            // 状态为0 -审核通过的 0- isJudge 不是评委
+            this.personnelList = (this.basicData?.userList || []).filter(v => v.userStatus == 0 && !v.isJudge).sort((a, b) => a.ticket - b.ticket);
             this.checkList = (this.data?.tbTraineesDtos || []).map(v => v.userId);
         },
         handleClose() {

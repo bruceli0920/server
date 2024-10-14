@@ -75,15 +75,16 @@
           :label="scoreItem.label"
           :width="180"
         >
-          <template slot-scope="scope">{{
-            scope.row[scoreItem.prop]
-          }}</template>
+          <template slot-scope="scope">
+            <template v-if="scope.row[scoreItem.prop] || scope.row[scoreItem.prop] == 0">{{scope.row[scoreItem.prop]}}</template>
+            <span v-else class="color-1">不参与评分</span>
+          </template>
         </el-table-column>
         <el-table-column label="操作" width="320" fixed="right">
           <template slot-scope="scope">
-            <!-- 0-未开始评分 1-待评分 2-已评分 -->
+            <!-- 0-未开始评分 1-待评分 2-已评分 评委和管理人员进入不同页面 !scope.row.ratingStatus -->
             <el-button
-              :disabled="!scope.row.ratingStatus"
+              :disabled="setDetailDisabled(scope.row) "
               size="mini"
               type="text"
               @click="handleRowDetail(scope.row)"
@@ -158,9 +159,18 @@ export default {
       return this.nowRoleId == 13 || this.nowRoleId == 14;
     },
     judgeScoresColumn() {
-      return (this.tableDataList?.[0]?.judgeScores || []).map((v, sIndex) => {
+      // 获取所有的评委
+      const allJudgeList = this.tableDataList?.map(v => v.judgeScores)?.flat()?.map(v => {
+        return { judgeName: v.judgeName, judgeId: v.judgeId }
+      })
+      // 评委去重
+      const judgeList = allJudgeList.filter((j ,index) => {
+        const selectIndex = allJudgeList.findIndex(a => a.judgeId === j.judgeId)
+        return selectIndex === index
+      })
+      return judgeList.map((v, sIndex) => {
         const label = `评委(${v.judgeName || "--"})`;
-        const prop = `studentScore${sIndex + 1}`;
+        const prop = `studentScore${v.judgeId}`;
         return { label, prop, with: 220 };
       });
     },
@@ -245,7 +255,7 @@ export default {
                   if (ele.topicId === e.topicId) {
                     const scoreMap = {};
                     e.judgeScores.forEach((s, sIndex) => {
-                      const prop = `studentScore${sIndex + 1}`;
+                      const prop = `studentScore${s.judgeId}`;
                       scoreMap[prop] = s.score || s.score == 0 ? s.score : "--";
                     });
                     this.tableDataList.push({
@@ -436,6 +446,14 @@ export default {
     handleTableChange(selection) {
       this.selectionRows = selection;
     },
+    // 设置评分详情按钮禁用状态
+    setDetailDisabled(row) {
+      // ratingStatus 0-未开始评分 1-待评分 2-已评分 课题状态
+      if (row.ratingStatus == 0) return true
+      // 如果是评委 且课题已经发布评分 isPublicRating(0,"未发布评分"),(1, "已发布评分")
+      if (this.nowRoleId == 15 && row.isPublicRating == 1) return true
+      return false
+    }
   },
 };
 </script>

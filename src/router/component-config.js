@@ -34,7 +34,7 @@ import ScoringConsole from "@/views/service-hall/practical-training/scoring-cons
 import ScoringDetail from "@/views/service-hall/practical-training/scoring-console/scoringDetail.vue"; // 实训评分台
 import TrainingTaskRecord from "@/views/service-hall/practical-lookback/trainingTaskRecord.vue"; // 实训任务记录详情页
 import OperationConsoleDetail from "@/views/service-hall/practical-training/operation-consoledetail/index.vue"; // 实操台
-import PracticalTrainingReview from "@/views/practical-training-review/index.vue"; // 实训观赛台
+import PracticalTrainingReview from "@/views/practical-training-review/index.vue"; // 实训观赛台大屏
 import TrainingConsoleList from "@/views/service-hall/practical-training/training-console-list/index.vue"; // 控制台列表
 import Experiment from "@/views/topic/experiment/index.vue"; // 实训实验
 import ScoringConsoleList from "@/views/service-hall/practical-training/taskscore-console/index.vue"; // 实训评分台-新
@@ -46,7 +46,9 @@ import TrainDetail from "@/views/service-hall/practical-training/training-detail
 import TaskAnalysis from "@/views/analysis/task-analysis/index.vue"; // 培训详情
 
 import DispatchPlatform from "@/views/dispatch-platform/index.vue"; // 调度平台
+import PracticalTrainingReviewList from "@/views/service-hall/spectator-stand/index.vue"; // 观赛台-列表（观摩人员）
 
+import DispatchPlatformList from "@/views/service-hall/practical-training/dispatch-platform-list/index.vue"; // 控制台列表
 export const pages = {
   Layout,
   LayoutNo,
@@ -93,4 +95,6 @@ export const pages = {
   TrainDetail,
   TaskAnalysis,
   DispatchPlatform,
+  PracticalTrainingReviewList,
+  DispatchPlatformList
 };

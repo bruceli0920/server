@@ -5,7 +5,7 @@
       <div class="innercon" v-for="ele in basicInfo" :key="ele.key">
         <div v-if="Array.isArray(ele)" class="inlineItems">
           <div v-for="v in ele" :key="v.key" class="itemCon">
-            <span class="cuber"></span>
+            <!-- <span class="cuber"></span> -->
             <span class="label">{{ v.label }}:</span>
             <span class="text"
               >{{
@@ -19,7 +19,7 @@
           </div>
         </div>
         <div class="itemCon" v-else>
-          <span class="cuber"></span>
+          <!-- <span class="cuber"></span> -->
           <span class="label">{{ ele.label }}:</span>
           <span class="text">{{ userTopicVo[ele.key] || "-" }}</span>
         </div>
@@ -65,26 +65,27 @@ export default {
 .basicInfo {
   // width: 48%;
   .container {
-    height: calc(100% - 39px);
+    height: 215px;
     // display: flex;
     border: 1px solid #4fc1b0;
-
     min-width: 408px;
     font-size: 14px;
     font-weight: 600;
     color: #606266;
     padding: 12px 20px;
     padding-top: 30px;
+    padding-left: 30px;
+    overflow: auto;
     .innercon {
       display: flex;
       line-height: 24px;
-      padding-bottom: 20px;
+      padding-bottom: 10px;
       align-items: center;
       .inlineItems {
         width: 100%;
         display: flex;
         .itemCon {
-          width: 45%;
+          width: calc(50% - 16px);
         }
       }
 
@@ -92,7 +93,7 @@ export default {
         display: flex;
         flex-direction: row;
         justify-content: flex-start;
-        align-items: center;
+        align-items: baseline;
       }
       .cuber {
         display: block;
@@ -102,11 +103,23 @@ export default {
         margin-right: 6px;
       }
       .label {
+        position: relative;
         margin-right: 10px;
-        // min-width: 89px;
+        white-space: nowrap;
+        &::before {
+          position: absolute;
+          content: ' ';
+          display: block;
+          width: 8px;
+          height: 8px;
+          background: #4fc1b0;
+          top: calc(50% - 4px);
+          left: -14px;
+        }
       }
       .text {
         font-weight: 400;
+        word-break: break-all;
       }
     }
   }

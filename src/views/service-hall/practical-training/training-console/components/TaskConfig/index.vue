@@ -71,6 +71,11 @@
                     {{ formatTimee(scope.row.dataTime) || "-" }}
                   </template>
                 </el-table-column>
+                <el-table-column label="结束时间" prop="studentEndTime">
+                  <template slot-scope="scope">
+                    {{ formatTimee(scope.row.studentEndTime) || "-" }}
+                  </template>
+                </el-table-column>
                 <el-table-column width="240" label="环境配置" prop="name"
                   ><template slot-scope="scope">
                     <el-button
@@ -133,7 +138,7 @@
           </template>
         </el-table-column>
 
-        <el-table-column width="380" label="btn" prop="name"
+        <el-table-column width="410" label="btn" prop="name"
           ><template slot-scope="scope">
             <div v-if="!(scope.row.status == 5 || scope.row.status == 6)">
               <el-button

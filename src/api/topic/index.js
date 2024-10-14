@@ -243,9 +243,17 @@ export default {
   // 填写结果
   updateDrill(data) {
     return request({
-      url: `trainingconsole/updateDrill `,
+      url: `trainingconsole/updateDrill`,
       method: 'post',
       data
+    })
+  },
+  // 课题回退
+  resetTopic(params) {
+    return request({
+      url: `topic/resetTopic`,
+      method: 'get',
+      params
     })
   }
 }

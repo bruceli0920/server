@@ -53,6 +53,8 @@
       v-if="visibleAnswer"
       :data="data"
       @on-close="handleVisibleAnswer"
+      answerField="answerStr"
+      :z="99999"
     />
   </el-dialog>
 </template>

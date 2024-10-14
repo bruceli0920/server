@@ -4,7 +4,7 @@
     <div class="review-header">
       <div class="review-header-left">
         <img src="@/assets/image/initial.svg" class="company-logo">
-        <div class="company-title">国网云实训观测台</div>
+        <div class="company-title">国网云实训观赛台</div>
       </div>
       <div class="review-header-right">
         <div class="topic-select">
@@ -292,11 +292,14 @@ export default {
       this.pageInfo.currentPage = Number(item)
     },
     handleClickIcon(item) {
-      // 关闭定时任务
-      if (this.setIntervalNum) clearInterval(this.setIntervalNum)
-      this.selectData = item
-      this.selectData.trainingName = this.trainingName
-      this.viewCourtDetailVisible = true
+      // 如果是故障注入的，才可以查看详情
+      if (item.isInjectionFault == 1) {
+        // 关闭定时任务
+        if (this.setIntervalNum) clearInterval(this.setIntervalNum)
+        this.selectData = item
+        this.selectData.trainingName = this.trainingName
+        this.viewCourtDetailVisible = true
+      }
     },
     handleCloseView() {
       // 关闭定时任务
@@ -314,9 +317,11 @@ export default {
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
         const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
         const durationSecond = currentTime.diff(startTime, 'second') // 距离时间秒
-        const totalHour = durationHour == 0 ? '00' : durationHour
-        const totalMin = durationMinutes - durationHour * 60
+        let totalHour = durationHour == 0 ? 0 : durationHour
+        let totalMin = durationMinutes - durationHour * 60
         let totalSecond = durationSecond - durationMinutes * 60
+        totalHour = totalHour < 10 ? `0${totalHour}` : totalHour
+        totalMin = totalMin < 10 ? `0${totalMin}` : totalMin
         totalSecond = totalSecond < 10 ? `0${totalSecond}` : totalSecond
         return `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
       }
@@ -326,9 +331,11 @@ export default {
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
         const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
         const durationSecond = currentTime.diff(startTime, 'second') // 距离时间秒
-        const totalHour = durationHour == 0 ? '00' : durationHour
-        const totalMin = durationMinutes - durationHour * 60
+        let totalHour = durationHour == 0 ? 0 : durationHour
+        let totalMin = durationMinutes - durationHour * 60
         let totalSecond = durationSecond - durationMinutes * 60
+        totalHour = totalHour < 10 ? `0${totalHour}` : totalHour
+        totalMin = totalMin < 10 ? `0${totalMin}` : totalMin
         totalSecond = totalSecond < 10 ? `0${totalSecond}` : totalSecond
         return `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
         // return listItem.usedTime || '0'

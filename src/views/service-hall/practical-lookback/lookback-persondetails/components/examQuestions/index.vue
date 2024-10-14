@@ -1,162 +1,164 @@
 <template>
   <div class="examInfo">
-    <div class="tableCon">
-      <el-table
-        :data="sceneList"
-        style="width: 100%"
-        :row-class-name="addRowIndex"
-        @row-click="handleRowClick"
-        row-key="id"
-        highlight-current-row
-        ref="table"
-        :expand-row-keys="expandRowkeys"
-      >
-        <el-table-column prop="describes" type="expand">
-          <template slot-scope="props">
-            <div class="describes">
-              <span>场景描述：</span>{{ props.row.describes }}
-            </div>
-          </template>
-        </el-table-column>
-
-        <el-table-column width="180" label="序号" prop=""
-          ><template slot-scope="scope">
-            {{ scope.$index + 1 }}
-          </template>
-        </el-table-column>
-
-        <el-table-column
-          v-for="(column, idx) in tableFiled"
-          :key="idx"
-          :label="column.label"
-          :prop="column.prop"
-          :width="column.width"
-          :min-width="column.minWidth"
+    <div class="header">
+      <CardTitle :bgColor="bgcolor" title="题目"></CardTitle>
+    </div>
+    <div class="wrapper">
+      <div class="radios">
+        <div
+            v-for="(item, index) in infos.sceneList"
+            :key="index"
+            :name="item.id"
+            class="scene-list"
         >
-        </el-table-column>
-
-        <el-table-column :min-width="360" label="答题进度" prop="schedule"
-          ><template slot-scope="scope">
-            <div class="outer">
-              <div
-                class="inner"
-                :style="`width:${scope.row.schedule}%;background:#4fc1b0`"
-              >
-                <div class="innertext">
-                  {{
-                    scope.row.schedule > 0
-                      ? `${scope.row.schedule}%`
-                      : scope.row.schedule
-                  }}
-                </div>
-              </div>
+          <div class="scene-title">
+            <span class="cube"></span>
+            {{ item ? item.name : "" }}
+            <span class="scene-score">({{ item && item.questionsVos ? item.questionsVos.reduce((sum, item) => sum + item.score, 0) : ""}}分)</span>
+          </div>
+          <div class="scene-desc">
+            【场景介绍】：{{ item.introdution }}
+          </div>
+          <div
+            v-for="(el, i) in item.questionsVos"
+            :key="i"
+            class="question-list"
+            :class="{'is-actived': currentQuestionId && currentQuestionId === el.questionsId}"
+            @click="handleClickQuestion(el, item)"
+          >
+            <el-radio v-model="currentQuestionId" fill="#00bfbf" text-color="#00bfbf" :label="el.questionsId">{{ questionTitle(el, i) }}</el-radio>
+            <div class="question-answer" :class="{'has-answer': el.answerStatus == '已答题'}">
+              {{ el.answerStatus }}
             </div>
-          </template>
-        </el-table-column>
-
-        <el-table-column width="260" label="操作" prop="name"
-          ><template slot-scope="scope">
-            <div>
-              <div class="curow" v-if="scope.row.id == curRow.id">
-                当前实验场景
+          </div>
+        </div>
+      </div>
+      <div class="questions">
+        <el-form
+          ref="ruleForm"
+          :model="currentQuestion"
+          label-width="0px"
+          class="demo-ruleForm"
+        >
+          <el-form-item
+            :key="radioValue"
+            label=""
+            :disabled="disabledExam"
+            :prop="`answer${radioValue}`"
+          >
+            <div class="innercon">
+              <div class="left" :class="{ 'show-answer': showAnswer }">
+                {{ titleString }} {{ `${currentQuestion.orderNum}、 ` }}
+                <span>{{ currentQuestion.title }}</span>
+                <span class="question-score">{{ `（${currentQuestion.score || 0}分）` }}</span>
               </div>
-              <div v-else class="togrow">
+
+              <div class="right" :class="{ 'show-answer': showAnswer }">
+                <span @click="handleFullScreen"
+                  ><i class="el-icon-full-screen"></i
+                ></span>
                 <el-button
+                  v-if="showAnswer"
+                  :disabled="disabledExam"
                   type="primary"
-                  size="small"
-                  @click="handleTogle(scope.row)"
-                  >切换实验场景</el-button
+                  @click="handleShowAnswer(currentQuestion)"
+                  >参考答案</el-button
                 >
               </div>
             </div>
-          </template>
-        </el-table-column>
-      </el-table>
-    </div>
-    <CardTitle :bgColor="bgcolor" title="题目"></CardTitle>
-
-    <div>
-      <el-form
-        ref="ruleForm"
-        :model="ruleForm"
-        :rules="rules"
-        label-width="0px"
-        class="demo-ruleForm"
-      >
-        <el-form-item
-          v-for="(el, index) in questionsVos"
-          :key="index"
-          label=""
-          :disabled="disabledExam"
-          :prop="`answer${el.questionsId}`"
-        >
-          <div class="innercon">
-            <div class="left">
-              <span class="cuber"></span>
-              <span> {{ `${index + 1}. ` }}</span>
-              <!-- <span class="cuber"></span> -->
-              <span>{{ el.title }}</span>
+            <div class="editorCon">
+              <EditorVue
+                v-if="!dialogVisible"
+                :key="currentQuestion.questionsId"
+                ref="editorVue"
+                class="editor"
+                v-model="currentQuestion.studentAnswer"
+                :readonly="disabledExam"
+              ></EditorVue>
             </div>
-
-            <!-- <div class="right">
-              <el-button type="primary" :key="index" @click="onQuestionSave(el)"
-                >保存</el-button
-              >
-            </div> -->
-
-            <div class="right" v-if="el.judgmentCriteria">
-              <el-popover
-                placement="top-start"
-                width="200"
-                trigger="hover"
-                :content="el.judgmentCriteria"
-                size="small"
-              >
-                <el-button slot="reference" plain>
-                  评分标准<i class="el-icon-info"></i>
-                </el-button>
-              </el-popover>
-            </div>
-          </div>
-          <div class="editorCon">
-            <EditorVue
-              ref="editorVue"
-              class="editor"
-              v-model="ruleForm[`answer${el.questionsId}`]"
-              :readonly="disabledExam"
-            ></EditorVue>
-          </div>
-        </el-form-item>
-      </el-form>
+          </el-form-item>
+        </el-form>
+      </div>
     </div>
+    <!-- 全屏 -->
+    <el-dialog
+      v-if="dialogVisible"
+      title=""
+      :visible.sync="dialogVisible"
+      :fullscreen="true"
+      :show-close="false"
+    >
+      <CardTitle :bgColor="bgcolor" title="题目"></CardTitle>
 
-    <div class="btns" v-if="sceneList.length > 1">
-      <el-button
-        type="primary"
-        :disabled="upDisabled"
-        @click="goBefore"
-        :loading="upLoading"
-        >上一个实验场景</el-button
-      >
-      <el-button
-        type="primary"
-        @click="goNext"
-        :loading="nextLoading"
-        :disabled="nextDisabled"
-        >下一个实验场景</el-button
-      >
-    </div>
+      <div class="wrapper">
+        <div class="questions">
+          <el-form
+            ref="ruleForm"
+            :model="currentQuestion"
+            label-width="0px"
+            class="demo-ruleForm"
+          >
+            <el-form-item
+              :key="radioValue"
+              label=""
+              :disabled="disabledExam"
+              :prop="`answer${radioValue}`"
+            >
+              <div class="innercon">
+                <div class="left" :class="{ 'show-answer': showAnswer }">
+                  {{ titleString }} {{ `${currentQuestion.orderNum}、 ` }}
+
+                  <span>{{ currentQuestion.title }}</span>
+                </div>
+
+                <div class="right" :class="{ 'show-answer': showAnswer }">
+                  <span @click="closeFullScreen"
+                    ><i class="el-icon-full-screen"></i
+                  ></span>
+                  <el-button
+                    v-if="showAnswer"
+                    type="primary"
+                    :disabled="disabledExam"
+                    @click="handleShowAnswer(currentQuestion)"
+                    >参考答案</el-button
+                  >
+                </div>
+              </div>
+              <div class="editorCon">
+                <EditorVue
+                  :key="currentQuestion.questionsId"
+                  ref="editorVue"
+                  class="editor"
+                  v-model="currentQuestion.studentAnswer"
+                  :readonly="disabledExam"
+                ></EditorVue>
+              </div>
+            </el-form-item>
+          </el-form>
+        </div>
+      </div>
+    </el-dialog>
+    <!-- 参考答案 -->
+    <ReferenceAnswer
+      v-if="visibleAnswer"
+      :data="showAnswerQuestion"
+      answerField="answerStr"
+      @on-close="handleVisibleAnswer"
+      :z="99999"
+    />
   </div>
 </template>
 
 <script>
 import CardTitle from "../CardTitle.vue";
 import EditorVue from "@/views/operation/list/editor.vue";
+import ReferenceAnswer from "@/views/components/reference-answer";
 import { tableFileds } from "./data.js";
+import _ from "lodash";
 
 export default {
   name: "",
-  components: { CardTitle, EditorVue },
+  components: { CardTitle, EditorVue, ReferenceAnswer },
   props: {
     infos: {}, //userQuestionsVoList
     disabledExam: { type: Boolean, default: true },
@@ -165,189 +167,140 @@ export default {
     return {
       bgcolor: "#4fc1b0",
       tableFiled: tableFileds,
-      tableData: [],
-      upLoading: false,
-      nextLoading: false,
       curRow: null,
-      rules: {},
-      ruleForm: {},
-      answerDatas: [],
-      expandRowkeys: [],
-      // soloSaveLoading: false,
+      soloSaveLoading: false,
+      radioValue: null,
+      dialogVisible: false,
+      switchScene: false, // 是否切换场景
+      showAnswerQuestion: null,
+      visibleAnswer: false,
+      currentQuestionId: '', // 当前选中的题目id
+      currentQuestion: {}, // 当前选中的题目
     };
   },
   computed: {
-    questionsVos() {
-      const id = this.curRow?.id;
-      const questionsVos =
-        this.infos?.sceneList?.find((v) => v.id == id)?.questionsVos || [];
-      // console.log("questionsVos", questionsVos);
-      const ruleForm = {};
-      questionsVos?.map((v) => {
-        const key = `answer${v.questionsId}`;
-        ruleForm[key] = v.studentAnswer;
-      });
-
-      this.ruleForm = ruleForm;
-      // console.log("kkkkk", questionsVos);
-      return questionsVos;
+    showAnswer() {
+      return this.infos?.userTopicVo?.answerSwitch == 2;
     },
-    sceneList() {
-      return this.infos.sceneList || [];
-    },
-
-    upDisabled() {
-      const firstId = this.sceneList?.[0]?.id;
-      return this.curRow.id == firstId;
-    },
-    nextDisabled() {
-      const lastId = this.infos.sceneList[this.infos.sceneList?.length - 1].id;
-      return this.curRow.id == lastId;
-    },
+    titleString() {
+      if (this.infos?.userTopicVo?.isInjectionFault == 1) {
+        return '步骤'
+      }
+      return '题目'
+    }
   },
-
-  watch: {
-    infos: {
-      handler(nval) {
-        // console.log("nval",nval);
-        this.answerDatas =
-          nval?.sceneList?.map((v) => v.questionsVos)?.flat() || [];
-        if (!this.curRow) {
-          this.curRow = nval?.sceneList?.[0];
-          this.expandRowkeys = [nval?.sceneList?.[0]?.id];
-
-          this.$nextTick(() => {
-            this.$refs.table?.setCurrentRow(nval?.sceneList?.[0]);
-          });
-        }
-      },
-      immediate: true,
-      deep: true,
-    },
+  created() {
+    this.initData()
   },
   methods: {
-    addRowIndex({ row, rowIndex }) {
-      row.index = rowIndex;
-    },
-    handleRowClick(row, column, event) {
-      this.curRow = row;
-      this.expandRowkeys = [row?.id];
-    },
-    handleTogle(row) {
-      const _curRow = this.curRow;
-      this.curRow = row;
-      this.expandRowkeys = [row?.id];
-    },
-
-    handleAnawers() {},
-    goBefore() {
-      // this.upLoading = true;
-      let upRow;
-
-      this.infos.sceneList?.map((v, index) => {
-        const _curRow = this.curRow;
-        // console.log(v.id == _curRow.id);
-        if (v.id == _curRow.id && index != 0) {
-          const idx = index - 1;
-          const item = this.infos.sceneList[idx];
-          upRow = item;
-          // console.log(index, idx, item);
+    initData() {
+      (this.infos?.sceneList || []).forEach((s, sIndex) => {
+        (s.questionsVos || []).forEach((q, qIndex) =>{
+          q.orderNum = qIndex + 1
+          if(sIndex == 0 && qIndex == 0) {
+            this.currentQuestion = q
+            this.currentQuestionId = q.questionsId
+          }
+        });
+        if (sIndex == 0) {
+          this.curRow = s
         }
       });
-      // if (this.infos.userTopicVo?.status == 2) {
-      //   const datas = this.composeFormDatas();
-      //   this.$emit("toggleScene", datas);
-      // }
-
-      // this.$emit("toggleScene", datas);
-
-      this.curRow = upRow;
-      this.$refs.table?.setCurrentRow(upRow);
     },
-    goNext() {
-      // this.nextLoading = true;
-      let nextRow;
-      this.infos.sceneList?.map((v, index) => {
-        const _curRow = this.curRow;
-        // console.log(v.id == _curRow.id);
-        if (v.id == _curRow.id && index != this.infos.sceneList.lenghth - 1) {
-          const idx = index + 1;
-          const item = this.infos.sceneList[idx];
-          nextRow = item;
+    handleClickQuestion(question, scene) {
+      // 关闭参考答案窗口
+      this.visibleAnswer = false;
+      // 备份切换题目之前的场景和题目
+      const beforScene = _.cloneDeep(this.curRow);
+      const beforQuestion = _.cloneDeep(this.currentQuestion);
+      const beforQuestionId = beforQuestion.questionsId;
+      // 设置切换后当前的题目和场景
+      this.curRow = scene
+      this.currentQuestionId = question.questionsId
+      this.currentQuestion = question
+      // 切换场景
+      if (beforScene.id !== this.curRow.id) {
+        if (this.infos?.userTopicVo?.status == 2 || !this.disabledExam) {
+          this.$emit("toggleScene", {
+            currentAnswer: beforQuestion.studentAnswer || '',
+            sceneId: beforScene.id,
+            questionId: beforQuestionId,
+            nextQuestionId: this.currentQuestionId || "",
+            nextSceneId: this.curRow.id || '',
+          });
         }
-      });
-
-      // console.log("nextRow", nextRow);
-
-      // if (this.infos.userTopicVo?.status == 2) {
-      //   const datas = this.composeFormDatas();
-      //   this.$emit("toggleScene", datas);
-      // }
-      // this.$emit("toggleScene", datas);
-
-      this.curRow = nextRow;
-      this.expandRowkeys = [nextRow.id];
-      this.$refs.table?.setCurrentRow(nextRow);
-
-      // setTimeout(() => {
-      //   this.nextLoading = false;
-      // });
+        return
+      }
+      // 只切换了题目
+      if (beforQuestionId !== this.currentQuestionId) {
+        this.onQuestionSave(beforQuestion, 2, this.currentQuestion);
+      }
     },
-    setFirstHight() {
-      this.sceneList.forEach((item) => {
-        this.$refs.table?.setCurrentRow(this.infos.sceneList[0]);
-        this.curRow = this.infos.sceneList[0];
-        this.expandRowkeys = [this.infos.sceneList[0].id];
-      });
+    // 打开全屏
+    handleFullScreen() {
+      this.visibleAnswer = false; // 关闭参考答案窗口
+      this.dialogVisible = true; // 打开全屏答题窗口
     },
-
-    //切换场景保存组装数据
-
-    // composeFormDatas() {
-    //   const datas = this.answerDatas?.map((ele) => {
-    //     return { ...ele, answer: this.ruleForm[`answer${ele.questionsId}`] };
-    //   });
-
-    //   this.answerDatas = datas;
-    //   // console.log(datas);
-    //   return datas;
-    // },
-
-    // onQuestionSave(qs) {
-    //   // console.log("qs", qs, this.ruleForm);
-    //   //当前题目答案
-    //   const answerList = {
-    //     questionId: qs.questionsId,
-    //     answer: this.ruleForm[`answer${qs.questionsId}`] || "",
-    //   };
-    //   //所有题目答案
-    //   this.answerDatas = this.answerDatas?.map((ele) => {
-    //     if (ele.questionsId == qs.questionsId) {
-    //       return { ...ele, answer: this.ruleForm[`answer${ele.questionsId}`] };
-    //     }
-    //     return ele;
-    //   });
-    //   this.soloSaveLoading = true;
-    //   this.$emit("onQuestionSave", answerList);
-    // },
-  },
-  mounted() {
-    this.setFirstHight();
+    // 关闭全屏
+    closeFullScreen() {
+      this.visibleAnswer = false; // 关闭参考答案窗口
+      this.dialogVisible = false; // 关闭全屏答题窗口
+    },
+    onQuestionSave(question, submitType, nextQuestion) {
+      this.soloSaveLoading = true;
+      const answerList = {
+        questionId: question.questionsId || '',
+        answer: question.studentAnswer || "",
+      };
+      const params = {
+        sceneId: this.curRow?.id || "",
+        questionId: question.questionsId || '',
+        nextQuestionId: submitType === 4 ? "" : nextQuestion.questionsId,
+      };
+      this.$emit("onQuestionSave", { answerList, submitType, params });
+    },
+    // 打开参考答案
+    handleShowAnswer(question) {
+      this.showAnswerQuestion = question;
+      this.visibleAnswer = !this.visibleAnswer;
+    },
+    // 关闭参考答案
+    handleVisibleAnswer() {
+      this.visibleAnswer = false;
+    },
+    questionTitle(item, i) {
+      const isInjectionFault = this.infos?.userTopicVo?.isInjectionFault
+      // 如果是故障注入
+      if (isInjectionFault && isInjectionFault == 1) {
+        return `步骤${i + 1}：${item.title}(${item.score}分)`
+      }
+      return `题目${i + 1}`
+    }
   },
 };
 </script>
 
 <style lang="scss" scoped>
 .examInfo {
-  .tableCon {
-    margin: 0px 0 24px;
+  padding-top: 16px;
+  padding-left: 16px;
+  .header {
+    display: flex;
+    justify-content: space-between;
+    .question-count {
+      padding: 6px 48px;
+      background: orange;
+      font-size: 16px;
+      font-weight: bolder;
+      color: white;
+      .answer-question-count {
+        color: #09b28e;
+      }
+    }
   }
   .cardStyle {
     background: #4fc1b0;
   }
-  padding-top: 36px;
-  padding-left: 16px;
-
   .editorCon {
     border: 1px solid #4fc1b0;
     border-top: none;
@@ -356,49 +309,145 @@ export default {
       border: none !important;
     }
   }
-
   .innercon {
+    position: relative;
     display: flex;
     padding: 12px 20px;
     border: 1px solid #4fc1b0;
-
+    background: #e6f7f4;
     font-size: 14px;
     font-weight: 600;
     color: #606266;
     align-items: flex-start;
     align-items: center;
+    .question-score {
+      color: #09b28e;
+    }
     .left {
-      width: calc(100% - 110px);
-      padding-right: 8px;
-
-      .cuber {
-        display: inline-block;
-        width: 12px;
-        height: 12px;
-        background: #4fc1b0;
-        margin-right: 6px;
+      width: calc(100% - 108px);
+      line-height: 20px;
+      font-size: 14px;
+      &.show-answer {
+        width: calc(100% - 216px);
       }
     }
+
     .right {
-      // padding: 12px;
+      position: absolute;
+      right: 16px;
+      top: 6px;
+      text-align: left;
+      width: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      &.show-answer {
+        width: 216px;
+      }
+      span {
+        position: absolute;
+        right: -12px;
+        top: -12px;
+        ::v-deep .el-icon-full-screen {
+          font-weight: 600;
+        }
+      }
+
+      ::v-deep.el-button {
+        height: 28px;
+        width: 98px;
+      }
+
+      ::v-deep.el-button + .el-button,
+      .el-checkbox.is-bordered + .el-checkbox.is-bordered {
+        margin: 0;
+      }
     }
-    .cuber {
-      display: block;
-      width: 8px;
-      height: 8px;
-      background: #4fc1b0;
-      margin-right: 6px;
-    }
+
     .innertable {
       margin-left: 60px;
     }
   }
 
-  .btns {
-    margin-top: 16px;
-    text-align: right;
-  }
+  .wrapper {
+    border: 2px solid #4fc1b0;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
 
+    .title {
+      display: flex;
+      align-items: flex-start;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .cuber {
+      display: block;
+      width: 14px;
+      height: 14px;
+      background: #4fc1b0;
+      margin-right: 6px;
+      margin-top: 2px;
+    }
+    .title-name {
+      font-weight: 600;
+    }
+    .radios {
+      height: 100%;
+      overflow: auto;
+      width: 380px;
+      margin-right: 24px;
+      border-right: 1px solid #999999;
+      padding-right: 16px;
+      .scene-list {
+        .cube {
+          display: inline-block;
+          margin-right: 8px;
+          width: 12px;
+          height: 12px;
+          background-color: #09b28e;
+        }
+        .scene-title {
+          margin-bottom: 10px;
+          font-weight: 600;
+          .scene-score {
+            color: #09b28e;
+          }
+        }
+        .scene-desc {
+          margin-left: 16px;
+          margin-bottom: 10px;
+        }
+      }
+      .question-list {
+        height: 30px;
+        background-color: #f2f2f2b9;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 16px;
+        cursor: pointer;
+        &.is-actived {
+          background-color: #eefbfb;
+        }
+        .question-answer {
+          color: #d9001b;
+          &.has-answer {
+            color: #00bfbf;
+          }
+        }
+      }
+    }
+
+    .questions {
+      flex: 1;
+      width: calc(100% - 381px);
+      ::v-deep .el-form-item {
+        margin: 0;
+      }
+    }
+  }
   .curow {
     padding-left: 16px;
   }
@@ -419,5 +468,8 @@ export default {
   .describes {
     margin-left: 20px;
   }
+}
+::v-deep .edit-container {
+  z-index: 999;
 }
 </style>

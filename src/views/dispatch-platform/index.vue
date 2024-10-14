@@ -1,110 +1,128 @@
 <template>
   <div class="container">
     <div class="header">
+      <div class="bg"><img class="headerbg" :src="headerImg" /></div>
       <div class="left">实训云演练调度平台</div>
       <div class="right">
         <div class="radios">
-          <span>负责人：</span>
-          <el-radio-group v-model="radioValue">
-            <el-radio :label="1">备选项1</el-radio>
-            <el-radio :label="2">备选项2</el-radio>
-            <el-radio :label="3">备选项3</el-radio>
+          <div class="label">负责人：</div>
+          <el-radio-group @input="handleRadioChange" v-model="radioValue">
+            <el-radio
+              v-for="(radio, i) in radioList"
+              :key="radio.index"
+              :label="radio.index"
+              >{{ radio.name }}</el-radio
+            >
           </el-radio-group>
         </div>
         <div class="curTime">
-          <span>当前时间：</span><span class="time">{{ currentime }}</span>
+          <div class="label">当前时间：</div>
+          <div class="time">{{ currentime }}</div>
         </div>
       </div>
     </div>
     <div class="content">
       <div class="leftWrapper">
         <div class="btn">
-          <el-button type="primary" @click="handlePop">人员列表</el-button>
+          <el-button
+            type="primary"
+            :disabled="radioValue !== 1"
+            @click="handlePop"
+            >人员列表</el-button
+          >
         </div>
         <div class="flowwrapper">
-          <div class="flowchart">
+          <div
+            class="flowchart"
+            v-for="(progress, idx) in stepProgressList"
+            :key="idx"
+          >
             <div class="titlewrapper">
               <div class="left">
-                <span class="status">状态：进行中</span>
-                <span class="plat">
-                  <span class="platlabel"> 云平台：</span>
-                  <span class="platname">华为云</span>
-                </span>
+                <div class="status">
+                  <div class="label">状态：</div>
+                  <div class="value">{{ progressStatus[progress.status] }}</div>
+                </div>
+                <div class="plat">
+                  <!--   //平台类型：1-阿里侧；2-华为侧 -->
+                  <div class="platlabel">云平台：</div>
+                  <div class="platname">
+                    {{
+                      progress.platform == 1
+                        ? "阿里云"
+                        : progress.platform == 2
+                        ? "华为云"
+                        : "--"
+                    }}
+                  </div>
+                </div>
               </div>
               <div class="right">
-                开始时间：<span class="timeItem">09月14日 09:07:30</span
-                >预计结束时间：<span class="timeItem">09月14日 09:07:30</span>
-                实际结束时间：<span>09月14日 09:07:30</span>
+                <div
+                  class="itembtn"
+                  v-if="progress.status == 1 || progress.status == 3"
+                >
+                  <el-button
+                    v-if="radioValue == 1 && progress.status != 2"
+                    type="primary"
+                    @click="handleToggle(progress.id, progress.status)"
+                    >{{
+                      progress.status == 1
+                        ? "紧急停止"
+                        : progress.status == 3
+                        ? "恢复执行"
+                        : ""
+                    }}</el-button
+                  >
+                </div>
+                <div class="item">
+                  <div class="timeLabel">开始时间：</div>
+                  <div class="timeItem">{{ progress.startTime || "--" }}</div>
+                </div>
+                <div class="item">
+                  <div class="timeLabel">预计结束时间：</div>
+                  <div class="timeItem">
+                    {{ progress.expectedEndTime || "--" }}
+                  </div>
+                </div>
+
+                <div class="item">
+                  <div class="timeLabel">实际结束时间：</div>
+                  <div class="timeItem">{{ progress.endTime || "--" }}</div>
+                </div>
               </div>
             </div>
-            <div class="stepswrapper"><Steps></Steps></div>
-          </div>
-          <div class="flowchart">
-            <div class="titlewrapper">
-              <div class="left">
-                <span class="status">状态：进行中</span>
-                <span class="plat">
-                  <span class="platlabel"> 云平台：</span>
-                  <span class="platname">华为云</span>
-                </span>
-              </div>
-              <div class="right">
-                开始时间：<span class="timeItem">09月14日 09:07:30</span
-                >预计结束时间：<span class="timeItem">09月14日 09:07:30</span>
-                实际结束时间：<span>09月14日 09:07:30</span>
-              </div>
+            <div class="stepswrapper">
+              <div class="mask" v-if="progress.status == 3"></div>
+              <Steps
+                :stepList="progress.nodeVos"
+                :status="progress.status"
+                :platform="progress.platform"
+                :rightList="rightList"
+                :roleId="radioValue"
+                :stepsId="progress.id"
+                :thirdDrillId="progress.thirdDrillId"
+                @changebtnstatus="updateStepProgress"
+              ></Steps>
             </div>
-            <div class="stepswrapper"><Steps></Steps></div>
-          </div>
-          <div class="flowchart">
-            <div class="titlewrapper">
-              <div class="left">
-                <span class="status">状态：进行中</span>
-                <span class="plat">
-                  <span class="platlabel"> 云平台：</span>
-                  <span class="platname">华为云</span>
-                </span>
-              </div>
-              <div class="right">
-                开始时间：<span class="timeItem">09月14日 09:07:30</span
-                >预计结束时间：<span class="timeItem">09月14日 09:07:30</span>
-                实际结束时间：<span>09月14日 09:07:30</span>
-              </div>
-            </div>
-            <div class="stepswrapper"><Steps></Steps></div>
           </div>
         </div>
       </div>
       <div class="rightWrapper">
         <div class="title">保障人员</div>
-        <div class="members">
-          <div class="item">
-            <div class="label">阿里：</div>
+        <div class="members" v-loading="guaranteeLoading">
+          <div
+            class="item"
+            v-for="(guarantee, idx) in guaranteeList"
+            :key="idx"
+          >
+            <!-- <div class="label">阿里：</div> -->
             <div class="valueWrap">
               <div class="valueItem">
                 <div class="cuber"></div>
-                <div class="name">张三</div>
-                <div class="phone">15195761164</div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="label">华为调度：</div>
-            <div class="valueWrap">
-              <div class="valueItem">
-                <div class="cuber"></div>
-                <div class="name">张三</div>
-                <div class="phone">15195761164</div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="label">华为调度：</div>
-            <div class="valueWrap">
-              <div class="valueItem">
-                <div class="cuber"></div>
-                <div class="name">张三</div>
-                <div class="phone">15195761164</div>
+                <div class="name">{{ guarantee.dispatchRoleName }}：</div>
+                <div class="name">{{ guarantee.userName }}</div>
+                <div class="phone">{{ guarantee.phone }}</div>
               </div>
             </div>
           </div>
@@ -112,27 +130,45 @@
       </div>
     </div>
 
-    <el-dialog
-      title="请选择人员"
-      :visible.sync="dialogVisible"
-      width="40%"
-      :before-close="handleClose"
-    >
-      <span>
-        <el-checkbox-group v-model="checkList">
-          <el-checkbox label="复选框 A"></el-checkbox>
-          <el-checkbox label="复选框 B"></el-checkbox>
-          <el-checkbox label="复选框 C"></el-checkbox>
-          <el-checkbox label="禁用" disabled></el-checkbox>
+    <el-dialog title="请选择人员" :visible.sync="dialogVisible" width="40%">
+      <span v-loading="traineeListLoading">
+        <el-checkbox-group v-model="checkList" @change="handleCheckedChange">
           <el-checkbox
-            label="选中且禁用"
-            disabled
-          ></el-checkbox> </el-checkbox-group
-      ></span>
+            v-for="(user, i) in traineesList"
+            :key="user.userId"
+            :label="user.userId"
+            >{{ user.userName }}</el-checkbox
+          >
+        </el-checkbox-group></span
+      >
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="dialogVisible = false"
+        <el-button
+          type="primary"
+          @click="confirmUpdateTrainees"
+          :loading="updatetraineesLoading"
           >确 定</el-button
         >
+      </span>
+    </el-dialog>
+    <el-dialog
+      title="请先选择负责人"
+      :show-close="false"
+      :visible.sync="visible"
+      width="40%"
+    >
+      <div class="radios">
+        <span class="label">负责人：</span>
+        <el-radio-group @input="handleRadioChange" v-model="radioValue">
+          <el-radio
+            v-for="(radio, i) in radioList"
+            :key="radio.index"
+            :label="radio.index"
+            >{{ radio.name }}</el-radio
+          >
+        </el-radio-group>
+      </div>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="confirmRadioValue">确 定</el-button>
       </span>
     </el-dialog>
   </div>
@@ -140,7 +176,23 @@
 
 <script>
 import Steps from "@/views/components/step-progress";
+import headerImg from "@/assets/image/headerbg.jpg";
+import { popInfos, progressStatus } from "./data.js";
+import { Message } from "element-ui";
+import {
+  getDispatcherList,
+  getGuaranteeList,
+  getDispatchTraineesList,
+  updateTrainees,
+  getDispatchDetails,
+  getDispatcherRoleList,
+  updateNodeStatus,
+  bindingRole,
+} from "@/api/dispatchPlatform.js";
+import { scaleScreen, resetScaleScreen } from "@/api/scalePlatform";
 import dayjs from "dayjs";
+
+import { mapGetters } from "vuex";
 const weekList = [
   "星期日",
   "星期一",
@@ -155,13 +207,56 @@ export default {
   components: { Steps },
   data() {
     return {
+      //
+      visible: true,
+      // confirmRadioVal: false,
+      //
       currentime: "--",
       currentTimer: null,
-      radioValue: 2,
+      radioValue: null,
+      radioList: [],
+      //新增人员列表弹窗
       dialogVisible: false,
-      checkList: ["选中且禁用", "复选框 A"],
-      //
+      traineesList: [], //新增人员
+      traineeListLoading: false,
+      checkList: [],
+      checkedAndClosedFlag: false,
+      updatetraineesLoading: false,
+      //保障人员列表
+      guaranteeLoading: false,
+      guaranteeList: [],
+      //步骤条相关
+      // popFlag: null,
+      stepProgressList: [], //s
+      allStepProgressList: [],
+      stepList: [],
+      curStep: null,
+      rightList: [],
+      //权限节点
+      popInfos,
+      nodePopVisible: false,
+      progressStatus,
+      headerImg,
+      BZTimer: null,
+      BZTimerFlag: false,
     };
+  },
+
+  computed: {
+    trainingId() {
+      return this.$route?.query?.trainingId;
+    },
+    stepLists() {
+      return [];
+    },
+
+    ...mapGetters([
+      // "userOrgName",
+      // "userName",
+      // "nowRoleId",
+      // "userOrgId",
+      "userId",
+    ]),
   },
   watch: {},
   mounted() {
@@ -173,34 +268,275 @@ export default {
     this.resetScaleScreen();
     // 清除定时任务
     if (this.currentTimer) clearInterval(this.currentTimer);
+    if (this.BZTimer) clearInterval(this.BZTimer);
   },
   methods: {
     setScaleScreen() {
-      // this.scaleScreen();
+      scaleScreen();
     },
+    //右上角当前时间
     setCurrentTime() {
       this.currentTimer = setInterval(() => {
         this.currentime =
           dayjs().format("YYYY-MM-DD") + `  ` + dayjs().format("HH:mm:ss");
       }, 1000);
     },
-    initData() {
-      this.setCurrentTime();
-      // const trainingId = this.$route?.query?.trainingId || "19";
-      // getCourtTopics({ trainingId }).then((res) => {
-      //   this.topicList = res.data || [];
-      //   // this.topicId = [res.data[0].id] // 默认查询的课题
-      //   this.getTableList();
-      // });
+    updateGuaranteeList() {
+      this.BZTimer = setInterval(() => {
+        if (this.BZTimerFlag) {
+          this.fetchGuaranteeList();
+        } else {
+          // this.bindingRoleFunc();
+        }
+      }, 1000);
     },
-    handlePop() {
+
+    //获取保障人员列表getGuaranteeList
+    fetchGuaranteeList() {
+      this.guaranteeLoading = true;
+      const params = {};
+      getGuaranteeList(params)
+        .then((res) => {
+          const { msg, code, data } = res || {};
+          this.guaranteeLoading = false;
+          if (code === 200) {
+            this.guaranteeList = data || [];
+          } else {
+            Message.warning(msg);
+          }
+        })
+        .catch(() => {
+          this.guaranteeLoading = false;
+        });
+    },
+    // 获取负责人角色列表
+    fetchDispatcherList() {
+      // this.guaranteeLoading = true;
+      const params = {};
+      getDispatcherList(params)
+        .then((res) => {
+          const { msg, code, data } = res || {};
+          // this.guaranteeLoading = false;
+          if (code === 200) {
+            this.radioList = data || [];
+          } else {
+            Message.warning(msg);
+          }
+        })
+        .catch(() => {
+          // this.guaranteeLoading = false;
+        });
+    },
+
+    async handleRadioChange(val) {
+      // console.log(val, this.radioValue);
+
+      if (this.radioValue) {
+        this.fetchDispatcherRoleList();
+        await this.bindingRoleFunc();
+        this.fetchGuaranteeList();
+      }
+      if (this.radioValue == 2 || this.radioValue == 5) {
+        this.stepProgressList = this.allStepProgressList.filter(
+          (p) => p.platform == 1
+        );
+
+        // console.log(this.stepProgressList);
+      } else if (this.radioValue == 3 || this.radioValue == 6) {
+        this.stepProgressList = this.allStepProgressList.filter(
+          (p) => p.platform == 2
+        );
+      } else {
+        this.stepProgressList = this.allStepProgressList;
+      }
+    },
+
+    confirmRadioValue() {
+      if (!this.radioValue) {
+        Message.warning("请优先选择负责人");
+        return;
+      }
+      this.visible = false;
+    },
+
+    // 获取新增人员列表getDispatchTraineesList
+    fetchDispatchTraineesList() {
+      this.traineeListLoading = true;
+      // const params = {};
+      getDispatchTraineesList(this.trainingId)
+        .then((res) => {
+          const { msg, code, data } = res || {};
+          this.traineeListLoading = false;
+          if (code === 200) {
+            this.traineesList = data || [];
+            const _checkList = data
+              ?.filter((v) => v.choiceStatus == 1)
+              ?.map((item) => item.userId);
+            this.checkList = _checkList;
+            if (_checkList?.length) {
+              this.fetchDispatchDetails();
+            }
+          } else {
+            Message.warning(msg);
+          }
+        })
+        .catch(() => {
+          this.traineeListLoading = false;
+        });
+    },
+    async handlePop() {
       this.dialogVisible = true;
     },
+    handleCheckedChange(val) {
+      // console.log(val);
+      this.checkList = val;
+    },
+    // 确认新增人员列表
+    confirmUpdateTrainees() {
+      this.updatetraineesLoading = true;
+      const params = { trainingId: this.trainingId, userIds: this.checkList };
+      updateTrainees(params)
+        .then((res) => {
+          const { msg, code, data } = res || {};
+          this.updatetraineesLoading = false;
+          console.log(22);
+          if (code == 200) {
+            console.log(111);
+            this.fetchDispatchDetails();
+            Message.success(msg);
+            this.dialogVisible = false;
+          } else {
+            Message.warning(msg);
+          }
+        })
+        .catch(() => {
+          this.updatetraineesLoading = false;
+        });
+    },
+
+    //步骤条详情-获取调度详情getDispatchDetails
+    fetchDispatchDetails() {
+      // this.guaranteeLoading = true;
+      const params = { trainingId: this.trainingId, userIds: this.checkList };
+      if (this.checkList?.length) {
+        getDispatchDetails(params)
+          .then((res) => {
+            const { msg, code, data } = res || {};
+            // this.guaranteeLoading = false;
+            if (code === 200) {
+              // console.log(data);
+              const stepProgressList = data?.infoVoList || [];
+              this.stepProgressList = stepProgressList;
+              this.allStepProgressList = stepProgressList;
+            } else {
+              Message.warning(msg);
+            }
+          })
+          .catch(() => {
+            // this.guaranteeLoading = false;
+          });
+      }
+    },
+    //角色权限
+    fetchDispatcherRoleList() {
+      if (this.radioValue) {
+        getDispatcherRoleList(this.radioValue)
+          .then((res) => {
+            const { msg, code, data } = res || {};
+            // this.guaranteeLoading = false;
+            if (code === 200) {
+              this.rightList = data;
+
+              // const midStepist = data || [];
+            } else {
+              Message.warning(msg);
+            }
+          })
+          .catch(() => {
+            // this.guaranteeLoading = false;
+          });
+      }
+    },
+
+    updateStepProgress(params) {
+      updateNodeStatus(params)
+        .then((res) => {
+          const { msg, code, data } = res || {};
+          // this.guaranteeLoading = false;
+          if (code === 200) {
+            this.fetchDispatchDetails();
+            Message.success(msg);
+          } else {
+            Message.warning(msg);
+          }
+        })
+        .catch(() => {
+          // this.guaranteeLoading = false;
+        });
+    },
+
+    bindingRoleFunc() {
+      this.BZTimerFlag = false;
+      const params = { dispatchRole: this.radioValue, userId: this.userId };
+      if (this.radioValue) {
+        bindingRole(params)
+          .then((res) => {
+            const { msg, code, data } = res || {};
+            // this.guaranteeLoading = false;
+            if (code === 200) {
+              this.BZTimerFlag = true;
+              // Message.success(msg);
+            } else {
+              Message.warning(msg);
+              this.BZTimerFlag = false;
+            }
+          })
+          .catch(() => {
+            this.BZTimerFlag = false;
+            // this.guaranteeLoading = false;
+          });
+      }
+    },
+
+    handleToggle(id, status) {
+      //紧急停止：3   恢复：1
+
+      let _status;
+      if (status == 1) {
+        _status = 3;
+        // this.popFlag = true;
+      } else if (status == 3) {
+        _status = 1;
+        // this.popFlag = false;
+      }
+
+      const params = {
+        id,
+        status: _status,
+      };
+      this.updateStepProgress(params);
+    },
+
+    // openNodePop(nodeCode) {
+    //   this.openNodePop = true;
+    // },
 
     // 重置屏幕放缩比例
     resetScaleScreen() {
       window.removeEventListener("resize", this.setScaleScreen);
       resetScaleScreen();
+    },
+
+    async initData() {
+      this.setCurrentTime();
+      await this.bindingRoleFunc();
+      this.fetchDispatcherList(); //负责人列表
+      // this.fetchGuaranteeList(); //保障人员列表
+      this.updateGuaranteeList();
+      await this.fetchDispatchTraineesList();
+
+      this.fetchDispatchDetails();
+      this.fetchDispatcherRoleList();
     },
   },
 };
@@ -215,29 +551,94 @@ $steps-bg-color: #2b2d38;
 
 .container {
   background: $background-color;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   color: #fffffe;
   .header {
-    padding: 60px 40px 40px;
+    padding: 30px 20px 30px;
     display: flex;
     flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
+    // background-image: url("../../assets/image/headerbg.jpg");
+    // background-repeat: no-repeat;
+    // background-size: 50%;
+    // background-position: left, right bottom;
+    position: relative;
+    .bg {
+      position: absolute;
+      width: 633px;
+      height: 27px;
+      bottom: 42px;
+    }
+    .headerbg {
+      width: 100%;
+    }
     .left {
+      // padding: 0px 10px 10px 36px;
       // width: 40%;
-      font-size: 28px;
+      padding-left: 36px;
+      font-size: 36px;
+      min-width: 366;
+      // background-image: url("../../assets/image/headerbg.jpg");
+      // background-repeat: no-repeat;
+      // background-size: 100%;
+      // background-position: left, right bottom;
     }
     .right {
+      padding: 30px 0 20px 20px;
       font-size: 18px;
       display: flex;
       flex-wrap: nowrap;
-      justify-content: space-between;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+
+      // .radios {
+      //   margin-right: 20px;
+      //   ::v-deep.el-radio__label {
+      //     color: #fffffe;
+      //   }
+      // }
+
       .radios {
         margin-right: 20px;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        align-items: center;
+        .label {
+          min-width: 72px;
+        }
+        ::v-deep.el-radio-group {
+          // display: flex;
+          // flex-wrap: wrap;
+          // flex: 1;
+          // .el-radio {
+          //   width: 25%;
+          //   margin-bottom: 8px;
+          // }
+          .el-radio {
+            // min-width: 108px;
+            margin-right: 16px;
+          }
+          .el-radio__label {
+            color: #fffffe;
+            font-size: 14px;
+          }
+        }
       }
-      .time {
-        color: #09b28e;
+      .curTime {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        align-items: center;
+        .label {
+          min-width: 90px;
+        }
+        .time {
+          color: #09b28e;
+        }
       }
     }
   }
@@ -266,20 +667,45 @@ $steps-bg-color: #2b2d38;
         background: $steps-bg-color;
         border: 1px solid $border-color;
         margin-bottom: 30px;
+        overflow: auto;
+        padding: 0 12pxs;
         &:last-child {
           margin-bottom: 0px;
         }
         .titlewrapper {
           display: flex;
           justify-content: space-between;
+          align-items: center;
           padding: 16px 20px;
           font-size: 14px;
           border-bottom: 1px solid $border-bottom-color;
-          .status {
-            margin-right: 20px;
+          .left {
+            padding: 10px 0;
+            display: flex;
+            .status {
+              display: flex;
+              margin-right: 20px;
+            }
+            .plat {
+              display: flex;
+              .platlabel {
+                color: #d4d118;
+              }
+            }
           }
-          .platlabel {
-            color: #d4d118;
+
+          .right {
+            // padding: 10px 0;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            .itembtn {
+              margin-right: 20px;
+            }
+            .item {
+              display: flex;
+              flex-wrap: nowrap;
+            }
           }
 
           .timeItem {
@@ -289,13 +715,22 @@ $steps-bg-color: #2b2d38;
 
         .stepswrapper {
           min-height: 180px;
-          padding: 40px 0;
+          padding: 50px 0;
+          position: relative;
+        }
+        .mask {
+          position: absolute;
+          z-index: 2;
+          width: 100%;
+          height: 68%;
+          background: rgba($color: #fff, $alpha: 0.5);
         }
       }
     }
     .rightWrapper {
       border: 1px solid $border-color;
       width: 20%;
+      min-width: 320px;
       .title {
         padding: 16px 20px;
         font-size: 18px;
@@ -308,6 +743,7 @@ $steps-bg-color: #2b2d38;
           display: flex;
           flex-wrap: nowrap;
           align-items: flex-start;
+
           .label {
             text-align: right;
             width: 80px;
@@ -334,14 +770,50 @@ $steps-bg-color: #2b2d38;
     }
   }
 
+  ::v-deep.el-dialog__wrapper {
+    background-color: rgba($color: #fff, $alpha: 0.2);
+  }
+  ::v-deep.el-loading-mask {
+    background-color: transparent;
+  }
   ::v-deep .el-dialog {
     border: 2px solid $border-color;
     background: $background-color;
     min-width: 880px;
+
+    .el-dialog__body {
+      color: #fffffe;
+      font-size: 22px;
+
+      .radios {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        .label {
+        }
+      }
+      .el-radio-group {
+        display: flex;
+        flex-wrap: wrap;
+        flex: 1;
+        .el-radio {
+          width: 25%;
+          margin-bottom: 12px;
+        }
+      }
+      .el-radio__label {
+        color: #fffffe;
+        font-size: 20px;
+      }
+    }
+
+    .el-checkbox__label {
+      color: #fffffe;
+    }
     .el-dialog__title {
       color: #fff;
     }
-    .el-dialog__header{
+    .el-dialog__header {
       border-bottom: 1px solid $border-bottom-color;
     }
 

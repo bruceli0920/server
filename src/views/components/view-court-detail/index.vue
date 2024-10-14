@@ -425,9 +425,11 @@ export default {
           const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
           const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
           const durationSecond = currentTime.diff(startTime, 'second') // 距离时间秒
-          const totalHour = durationHour == 0 ? '00' : durationHour
-          const totalMin = durationMinutes - durationHour * 60
+          let totalHour = durationHour == 0 ? 0 : durationHour
+          let totalMin = durationMinutes - durationHour * 60
           let totalSecond = durationSecond - durationMinutes * 60
+          totalHour = totalHour < 10 ? `0${totalHour}` : totalHour
+          totalMin = totalMin < 10 ? `0${totalMin}` : totalMin
           totalSecond = totalSecond < 10 ? `0${totalSecond}` : totalSecond
           this.currentTotalTime = `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
         }, 1000)
@@ -439,11 +441,12 @@ export default {
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
         const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
         const durationSecond = currentTime.diff(startTime, 'second') // 距离时间秒
-        const totalHour = durationHour && durationHour == 0 ? '00' : durationHour
-        const totalMin = durationMinutes - durationHour * 60
+        let totalHour = durationHour && durationHour == 0 ? 0 : durationHour
+        let totalMin = durationMinutes - durationHour * 60
         let totalSecond = durationSecond - durationMinutes * 60
+        totalHour = totalHour < 10 ? `0${totalHour}` : totalHour
+        totalMin = totalMin < 10 ? `0${totalMin}` : totalMin
         totalSecond = totalSecond < 10 ? `0${totalSecond}` : totalSecond
-        // return this.currentTotalTime = listItem.usedTime || '0'
         this.currentTotalTime = `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
         return
       }

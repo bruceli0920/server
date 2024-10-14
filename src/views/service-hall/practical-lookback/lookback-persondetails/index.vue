@@ -17,7 +17,7 @@
         <ResourceInfo v-if="isHideRecource" :infos="info"></ResourceInfo>
       </div>
 
-      <ExamQuestions ref="examQuestion" :infos="info"></ExamQuestions>
+      <ExamQuestions v-if="!loading" ref="examQuestion" :infos="info"></ExamQuestions>
 
       <!--   @toggleScene="toggleTheScene" @onQuestionSave="handleQuestionSave" -->
     </div>
@@ -90,7 +90,7 @@ export default {
             this.loading = false;
             if (code === 200) {
               this.info = data;
-
+              
               // this.info.topicResourceVoList = [
               //   {
               //     category: 1,
@@ -148,6 +148,7 @@ export default {
     handleBack() {
       // this.$router.push("/sxfwdt/wdsx/sxczt");
       this.$router.go(-1);
+      // this.$router.push(`/nomenubackend/sxrwxq?trainingId=${this.trainingId}`)
     },
 
     //切换场景保存

@@ -7,27 +7,27 @@
       </div>
     </div>
     <div class="configInfo-form">
-      <div class="title">活动基本信息：</div>
-      <div class="info">
-        <div>活动名称：{{ detailInfo.trainingName || "--" }}</div>
-        <div>
-          活动时间：{{ formatTimee(detailInfo.startTime) }} 至
-          {{ formatTimee(detailInfo.endTime) }}
-        </div>
-        <div>
-          报名截止时间：{{ formatTimee(detailInfo.expirationTime) || "--" }}
-        </div>
-        <div>组织单位：{{ detailInfo.trainingUnitName || "--" }}</div>
-        <div>组织人：{{ detailInfo.createName || "--" }}</div>
-        <div>创建时间：{{ formatTimee(detailInfo.createTime) || "--" }}</div>
-        <div>审批人：{{ detailInfo.auditor || "--" }}</div>
-        <div>审批单位：{{ detailInfo.approveUnitName || "--" }}</div>
-        <div>审批时间：{{ formatTimee(detailInfo.auditorTime) || "--" }}</div>
-        <div>
-          活动介绍：
-          <span>{{ detailInfo.describes || "--" }}</span>
-        </div>
-      </div>
+      <basic-info
+        :data="detailInfo"
+        :fields="basicDataFields"
+        title="活动基本信息"
+        :showClose="false"
+      >
+        <template #taskTime>
+          {{ formatTimee(detailInfo.startTime) || "--" }} 至
+          {{ formatTimee(detailInfo.endTime) || "--" }}
+        </template>
+
+        <template #expirationTime>
+          {{ formatTimee(detailInfo.expirationTime) || "--" }}
+        </template>
+        <template #createTime>
+          {{ formatTimee(detailInfo.createTime) || "--" }}
+        </template>
+        <template #auditorTime>
+          {{ formatTimee(detailInfo.auditorTime) || "--" }}
+        </template>
+      </basic-info>
     </div>
     <div class="configInfo-table">
       <div class="title">课题配置：</div>
@@ -54,7 +54,7 @@
             </template>
             <div class="input">
               <template v-if="item.answerSwitch && item.answerSwitch == 2">
-                <div class="input-msg">用于培训的课题无需配置场景</div>
+                <div class="input-msg">用于培训的课题无需配置场景，可以直接发布</div>
               </template>
               <template v-else>
                 <div>实训场景列表</div>
@@ -66,6 +66,7 @@
                     @click="handleAdd(item)"
                   >新增实验场景</el-button>
                   <el-button
+                    v-if="showSelectSceneBtn(item)"
                     type="primary"
                     @click="handleSelect(item)"
                   >选择实验场景</el-button>
@@ -81,12 +82,13 @@
                 {{ el.name }}
                 <div v-if="item.topicTypeId && item.topicTypeId !== 1">
                   <el-button
-                    v-if="item.id == el.topicId"
+                    v-if="item.id == el.topicId && showSelectSceneBtn(item)"
                     type="primary"
                     size="mini"
                     @click="handleUpdate(item, el)"
                   >修改</el-button>
                   <el-button
+                    v-if="showSelectSceneBtn(item)"
                     type="primary"
                     size="mini"
                     @click="handleDele(item, el)"
@@ -94,13 +96,16 @@
                 </div>
               </el-checkbox>
             </el-checkbox-group>
-            <div v-if="!(item.answerSwitch && item.answerSwitch == 2)" class="i">
+            <!-- v-if="!(item.answerSwitch && item.answerSwitch == 2)" -->
+            <div class="i">
               <el-button
+                v-if="showSaveSceneBtn(item)"
                 type="primary"
                 size="mini"
                 @click="handleSave(item)"
               >保存</el-button>
               <el-button
+                v-if="showSelectSceneBtn(item)"
                 type="primary"
                 size="mini"
                 @click="handleRelease(item)"
@@ -111,11 +116,11 @@
       </div>
     </div>
     <div class="button">
-      <el-button
+      <!-- <el-button
         type="primary"
         size="mini"
         @click="handleClick"
-      >确 定</el-button>
+      >确 定</el-button> -->
     </div>
     <!-- 新增实验场景 -->
     <template v-if="dialogVisible">
@@ -183,14 +188,17 @@
 
 <script>
 import dayjs from 'dayjs'
-
+import { mapGetters } from "vuex";
 import { setTaskTime, formatTimee } from '@/utils/index'
 import api from '@/api/topic'
 import _ from 'lodash'
 import addConfigInfo from './dialog/addConfigInfo.vue'
+import { releaseTopic } from "@/api/task/index.js";
+import BasicInfo from '@/views/task/task-config/components/basic-info.vue'
+
 export default {
   name: '',
-  components: { addConfigInfo },
+  components: { addConfigInfo, BasicInfo },
   data() {
     return {
       setTaskTime,
@@ -218,8 +226,27 @@ export default {
       sceneData: [],
       selections: [],
       keyWords: '',
-      radioSelectvalue: ''
+      radioSelectvalue: '',
+      basicDataFields: [
+        { prop: 'trainingName', label: '活动名称' },
+        { prop: 'taskTime', label: '活动时间', slotName: 'taskTime' },
+        {
+          prop: 'expirationTime',
+          label: '报名截止时间',
+          slotName: 'expirationTime'
+        },
+        { prop: 'trainingUnitName', label: '组织单位' },
+        { prop: 'createName', label: '组织人' },
+        { prop: 'createTime', label: '创建时间', slotName: 'createTime' },
+        { prop: 'approveUnitName', label: '审批单位' },
+        { prop: 'auditor', label: '审批人' },
+        { prop: 'auditorTime', label: '审批时间', slotName: 'auditorTime' },
+        { prop: 'describes', label: '活动介绍' }
+      ],
     }
+  },
+  computed: {
+    ...mapGetters(["userName"]),
   },
   created() {},
   mounted() {
@@ -230,7 +257,7 @@ export default {
   },
   methods: {
     async trainingconfigdetails(id) {
-      const { code, msg, data } = await api.trainingconfigdetails(this.training_id, 2)
+      const { code, msg, data } = await api.trainingconfigdetails(this.training_id, 3)
       if (code == 200 && data) {
         Object.keys(data).forEach((i) => {
           this.detailInfo[i] = data[i]
@@ -270,6 +297,10 @@ export default {
       this.selectTopic = this.tableData.find((v) => v.id === arg)
     },
     handleClick() {
+      this.$router.push({
+        path: '/sxktgl/ktpzgl'
+      })
+      return
       const params = _.cloneDeep(this.tableData).map((v) => {
         if (v.answerSwitch !== 2 && !v.sceneIds.length) { return this.$message.error('请给每个课题绑定对应场景！') }
         return {
@@ -405,8 +436,24 @@ export default {
       const isInjectionFault = item.topicTypeId && item.topicTypeId == 1
       // 是否培训课题
       const isTrain = item.answerSwitch && item.answerSwitch == 2
-      // 如果是故障注入或者培训类型课题，就不需要添加场景
-      if (isInjectionFault || isTrain) return false
+      // 是否发布 0-待发布 1-配置中 2-配置完成
+      const isRelease = item.status || item.status == 1 || item.status == 2
+      // 如果是故障注入或者培训类型课题或者课题已发布，就不需要添加场景
+      if (isInjectionFault || isTrain || isRelease) return false
+      return true
+    },
+    showSelectSceneBtn(item) {
+      // 是否发布 0-待发布 1-配置中 2-配置完成
+      const isRelease = item.status || item.status == 1 || item.status == 2
+      // 课题已发布就不需要配置场景
+      if (isRelease) return false
+      return true
+    },
+    showSaveSceneBtn(item) {
+      // 是否发布 0-待发布 1-配置中 2-配置完成
+      const isRelease = item.status || item.status == 1 || item.status == 2
+      // 课题已发布就不需要配置场景 或者课题类型为培训类
+      if (isRelease || item.answerSwitch == 2) return false
       return true
     },
     getAnswerSwatchName(val) {
@@ -414,10 +461,40 @@ export default {
       return '考试'
     },
     handleRelease(item) {
-      console.log(item, '发布课题')
+      if (item.answerSwitch == 1 && !item?.sceneIds?.length) return this.$message.warning('请选择场景')
+      const params = {
+        trainingId: item.trainingId || "",
+        isLock: "1", // 1-锁定 2-解锁
+        operatoe: this.userName || "", // 操作人
+        topicId: item.id,
+        sceneIds: item.sceneIds,
+        isInjectionFault: item.isInjectionFault
+      };
+      releaseTopic(params).then((res) => {
+        if (res.code === 200) {
+          this.$message.success(res.msg);
+          this.trainingconfigdetails(this.selectTopic.id)
+        } else {
+          this.$message.error(res.msg);
+        }
+      });
     },
     handleSave(item) {
-      console.log(item, '保存课题')
+      const params = _.cloneDeep([item]).map((v) => {
+        return {
+          topicId: v.id || '',
+          sceneIds: v.sceneIds || [],
+          isInjectionFault: v.isInjectionFault
+        }
+      })
+      api.configtopic(params).then((res) => {
+        if (res.code == 200) {
+          this.$message.success(res.msg)
+          this.trainingconfigdetails(this.selectTopic.id)
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
     }
   }
 }
@@ -462,20 +539,11 @@ export default {
     margin: 20px 0px;
   }
   .configInfo-form {
-    .info {
-      display: flex;
-      flex-wrap: wrap;
-      div {
-        width: calc((100% - 30px) / 3);
-        // margin: 20px 0px;
-        height: 44px;
-      }
-      div:last-child {
-        width: 100%;
-      }
-      span {
-        display: inline-block;
-        width: 60%;
+    ::v-deep .basic-info-content {
+      background: unset;
+      padding: 0;
+      .el-descriptions__body {
+        background: unset;
       }
     }
   }

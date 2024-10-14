@@ -75,6 +75,11 @@ export default {
   }
   ::v-deep .el-descriptions-item__container .el-descriptions-item__content {
     white-space: pre-wrap;
+    line-height: 20px;
+    margin-right: 8px;
+  }
+  ::v-deep .el-descriptions-item__container {
+    align-items: baseline;
   }
   ::v-deep
     .el-descriptions__body
