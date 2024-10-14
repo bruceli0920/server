@@ -421,7 +421,7 @@ export default {
       if (listItem.status == 2) {
         this.setIntervalNum = setInterval(() => {
           const startTime = dayjs(listItem.studentStartTime)
-          const currentTime = dayjs()
+          const currentTime = listItem.currentTime ? dayjs(listItem.currentTime) : dayjs()
           const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
           const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
           const durationSecond = currentTime.diff(startTime, 'second') // 距离时间秒

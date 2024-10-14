@@ -60,10 +60,14 @@
             <el-row class="list-item-row">
               <div class="list-item-col" :class="[`color-${listItem.status}`]">
                 <div class="label">耗时</div>
-                <div class="value">{{ setUsedTime(listItem) }}</div>
+                <div class="value">
+                  <use-time v-if="listItem.status == 2" :start-time="listItem.studentStartTime" :current-time="listItem.currentTime" />
+                  <template v-else>{{ setUsedTime(listItem) }}</template>
+                  <!-- {{ setUsedTime(listItem) }} -->
+                </div>
               </div>
               <div class="list-item-col">
-                <div class="label">预计耗时</div>
+                <div class="label">考试时间</div>
                 <div class="value">{{ listItem.totalTime || '--' }}分钟</div>
               </div>
               <div class="list-item-col" :class="[`color-${listItem.status}`]">
@@ -135,6 +139,7 @@
 
 <script>
 import ViewCourtDetail from '@/views/components/view-court-detail'
+import UseTime from '@/views/components/use-time'
 import { getCourtList, getCourtTopics } from '@/api/task'
 import { scaleScreen, resetScaleScreen } from '@/api/scale'
 import dayjs from 'dayjs'
@@ -142,7 +147,8 @@ const weekList = ['星期日', '星期一', '星期二', '星期三', '星期四
 export default {
   name: 'PracticalTrainingReview',
   components: {
-    ViewCourtDetail
+    ViewCourtDetail,
+    UseTime
   },
   data() {
     return {
