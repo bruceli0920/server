@@ -403,6 +403,7 @@ $background-main-color: #0f837a;
                 margin-right: 16px;
                 ::v-deep .el-input__inner {
                     color: #ffffff;
+                    background: transparent;
                 }
                 ::v-deep .el-select .el-tag {
                     max-width: 70%;
