@@ -102,15 +102,13 @@
             <span class="text">{{ popText[0] }}</span>
 
             <el-button
-              v-if="clickStep.nodeStatus == 0"
+              v-if="curCodeStatus == 0"
               type="primary"
               @click="handleFirstConfirm"
               :disabled="!nodeHandleRight"
               >请确认</el-button
             >
-            <el-tag v-if="clickStep.nodeStatus !==0" type="success">
-              已确认</el-tag
-            >
+            <el-tag v-if="curCodeStatus !== 0" type="success"> 已确认</el-tag>
           </div>
           <div class="popConinner">
             <div>
@@ -118,11 +116,14 @@
             </div>
             <span class="text">{{ popText[1] }}</span>
 
+            <!-- clickStep.nodeCode -->
             <el-button
-              v-if="clickStep.nodeStatus !== 2"
+              v-if="curCodeStatus !== 2"
               type="primary"
               @click="handleConfirm"
-              :disabled="roleId!==4||!nodeHandleRight || clickStep.nodeStatus !== 1"
+              :disabled="
+                roleId !== 4 || !nodeHandleRight || curCodeStatus !== 1
+              "
               >请确认</el-button
             >
             <el-tag v-else type="success"> 已确认</el-tag>
@@ -199,6 +200,7 @@ export default {
       textType: "",
       curStep: 0,
       inputval: "",
+      curCodeStatus: 0,
     };
   },
   computed: {
@@ -256,7 +258,7 @@ export default {
 
     stepList: {
       handler(nVal) {
-        // console.log(nVal);
+      
 
         if (nVal && nVal.length) {
           // console.log(nVal);
@@ -267,7 +269,15 @@ export default {
               return { ...v, hasRight: false };
             }
           });
-          // console.log(nSteps);
+          console.log("0000", nSteps, this.clickStep);
+          const curClickNode = nSteps?.filter(
+            (v) => v.nodeCode == this.clickStep.nodeCode
+          );
+          // console.log("nSteps", curClickNode);
+
+          this.curCodeStatus = curClickNode?.[0]?.nodeStatus;
+          console.log("kkkkk", this.curCodeStatus);
+
           this.steps = nSteps;
           if (this.status == 0) {
             this.curStep = 0;
@@ -385,6 +395,15 @@ export default {
       this.popCode = step.nodeCode;
       // console.log(step);
       this.clickStep = step;
+
+      console.log("ppp0000", this.steps, this.clickStep);
+      const curClickNode = this.steps?.filter(
+        (v) => v.nodeCode == this.clickStep.nodeCode
+      );
+      // console.log("nSteps", curClickNode);
+
+      this.curCodeStatus = curClickNode?.[0]?.nodeStatus;
+      console.log("pppkkkkk", this.curCodeStatus);
     },
     handleFirstConfirm() {
       const popCode = this.popCode;

@@ -541,7 +541,7 @@ export default {
       await this.bindingRoleFunc();
       this.fetchDispatcherList(); //负责人列表
       // this.fetchGuaranteeList(); //保障人员列表
-      this.updateGuaranteeList();
+      // this.updateGuaranteeList();
       await this.fetchDispatchTraineesList();
 
       this.fetchDispatchDetails();
