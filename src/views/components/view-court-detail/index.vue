@@ -461,6 +461,7 @@ export default {
     flex-direction: column;
     background-color: #0f837a;
     color: #ffffff;
+    background: transparent;
     .el-dialog__header {
         border-bottom: none;
     }
@@ -468,13 +469,16 @@ export default {
         height: calc(100% - 54px);
         background-color: #12171e;
         padding: 0 16px;
+        background: transparent;
     }
     .el-dialog__wrapper {
         top: -1px;
+        background-image: url('~@/assets/image/lg-screen-bg.jpg');
     }
 }
 .el-dialog__wrapper {
     top: -1px;
+    background-image: url('~@/assets/image/lg-screen-bg.jpg');
 }
 .custom-title {
     text-align: center;

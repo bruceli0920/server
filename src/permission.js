@@ -9,24 +9,26 @@ import { getInfo } from '@/api/user'
 import api from '@/api/group'
 
 const whiteList = [
-  '/login', 
-  '/404', 
-  '/noPermission', 
-  '/home', 
-  '/activitylist', 
+  '/login',
+  '/404',
+  '/noPermission',
+  '/home',
+  '/activitylist',
   '/activitydetail',
   '/addactivity',
   '/backend/index'
 ]
 
 router.beforeEach(async(to, from, next) => {
+  const assetToken = getToken()
+  console.log(assetToken, 'ttttt')
   NProgress.start()
   // set page title
   document.title = getPageTitle(to.meta.title)
   if (store.getters?.isRefresh) {
     // 如果是刷新页面
-    store.dispatch("permission/setRefreshStatus")
-    store.dispatch("permission/setDynamicRouting", store?.getters?.currentMenus || [])
+    store.dispatch('permission/setRefreshStatus')
+    store.dispatch('permission/setDynamicRouting', store?.getters?.currentMenus || [])
     return next(to.redirectedFrom)
   }
   if (whiteList.findIndex(v => v === to.path) !== -1) {
@@ -51,12 +53,12 @@ router.beforeEach(async(to, from, next) => {
     }
   } else {
     // 未登录，不在白名单的都跳转到首页
-    next()
-    // if (whiteList.findIndex(v => v === to.path) !== -1) {
-    //   next()
-    // } else {
-    //   next('/404')
-    // }
+    // next()
+    if (whiteList.findIndex(v => v === to.path) !== -1) {
+      next()
+    } else {
+      location.href = '/home'
+    }
   }
 })
 

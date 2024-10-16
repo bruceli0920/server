@@ -270,7 +270,7 @@ export default {
         userPhone: '',
         account: '',
         userName: '',
-        isJudge: 0,
+        isJudge: 0
         // userId: '',
         // userUnit: '',
       },
@@ -394,10 +394,10 @@ export default {
     // 删除人员
     handleDelete() {
       if (!this.selectionData.length) { return this.$message.warning('请选择需要驳回的人员') }
-      this.dialogInfo.type = 'delete';
-      (this.dialogInfo.title = '确认驳回'),
-      (this.dialogInfo.dialogWidth = '25%'),
-      (this.dialogInfo.dialogFormVisible = true)
+      this.dialogInfo.type = 'delete'
+      this.dialogInfo.title = '确认驳回'
+      this.dialogInfo.dialogWidth = '25%'
+      this.dialogInfo.dialogFormVisible = true
     },
     handleCommit() {
       if (this.dialogInfo.type === 'add') return this.addRow()

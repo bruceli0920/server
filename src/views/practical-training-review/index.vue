@@ -67,7 +67,7 @@
                 </div>
               </div>
               <div class="list-item-col">
-                <div class="label">考试时间</div>
+                <div class="label">考试时长</div>
                 <div class="value">{{ listItem.totalTime || '--' }}分钟</div>
               </div>
               <div class="list-item-col" :class="[`color-${listItem.status}`]">
