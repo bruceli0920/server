@@ -686,7 +686,8 @@ export default {
     justify-content: space-between;
     align-items: center;
     .title-button {
-        color: #09b28e;
+        // color: #09b28e;
+        color: #ffffff;
         font-size: 18px;
         cursor: pointer;
     }
