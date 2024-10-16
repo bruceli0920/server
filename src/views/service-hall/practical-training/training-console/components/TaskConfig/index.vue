@@ -143,7 +143,6 @@
           width="430"
           label="btn"
           prop="name"
-          fixed="right"
         ><template slot-scope="scope">
           <div v-if="!(scope.row.status == 5 || scope.row.status == 6)">
             <el-button
