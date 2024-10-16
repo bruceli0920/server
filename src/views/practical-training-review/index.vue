@@ -217,17 +217,20 @@ export default {
       scaleScreen()
     },
     initData() {
-      // 设置当前时间
-      this.currentDateTimeNum = setInterval(() => {
-        const currentDate = dayjs().format('MM月DD日')
-        const week = weekList[Number(dayjs().day())]
-        this.currentDate = `${currentDate} ${week}`
-        this.currentTime = dayjs().format('HH:mm:ss')
-      }, 1000)
       const trainingId = this.$route?.query?.trainingId || '19'
       getCourtTopics({ trainingId }).then(res => {
         this.topicList = res.data || []
         // this.topicId = [res.data[0].id] // 默认查询的课题
+        // 设置当前时间
+        let currentTimeStamp = res.data.nowTime || dayjs().valueOf()
+        console.log(currentTimeStamp, dayjs(currentTimeStamp), 'yyyy')
+        this.currentDateTimeNum = setInterval(() => {
+          const currentDate = dayjs(currentTimeStamp).format('MM月DD日')
+          const week = weekList[Number(dayjs(currentTimeStamp).day())]
+          this.currentDate = `${currentDate} ${week}`
+          this.currentTime = dayjs(currentTimeStamp).format('HH:mm:ss')
+          currentTimeStamp = currentTimeStamp + 1000
+        }, 1000)
         this.getTableList()
       })
     },
