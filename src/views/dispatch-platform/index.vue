@@ -110,7 +110,8 @@
       </div>
       <div class="rightWrapper">
         <div class="title">保障人员</div>
-        <div class="members" v-loading="guaranteeLoading">
+        <!--  v-loading="guaranteeLoading" -->
+        <div class="members">
           <div
             class="item"
             v-for="(guarantee, idx) in guaranteeList"
@@ -239,6 +240,7 @@ export default {
       headerImg,
       BZTimer: null,
       BZTimerFlag: false,
+      updateStepsTimer: false,
     };
   },
 
@@ -269,6 +271,7 @@ export default {
     // 清除定时任务
     if (this.currentTimer) clearInterval(this.currentTimer);
     if (this.BZTimer) clearInterval(this.BZTimer);
+    if (this.updateStepsTimer) clearInterval(this.updateStepsTimer);
   },
   methods: {
     setScaleScreen() {
@@ -280,6 +283,12 @@ export default {
         this.currentime =
           dayjs().format("YYYY-MM-DD") + `  ` + dayjs().format("HH:mm:ss");
       }, 1000);
+    },
+
+    updateSteps() {
+      this.updateStepsTimer = setInterval(() => {
+        this.fetchDispatchDetails();
+      }, 30000);
     },
     updateGuaranteeList() {
       this.BZTimer = setInterval(() => {
@@ -537,6 +546,7 @@ export default {
 
       this.fetchDispatchDetails();
       this.fetchDispatcherRoleList();
+      this.updateSteps();
     },
   },
 };
