@@ -297,7 +297,7 @@ export default {
         } else {
           // this.bindingRoleFunc();
         }
-      }, 1000);
+      }, 60000);
     },
 
     //获取保障人员列表getGuaranteeList
