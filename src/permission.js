@@ -54,6 +54,8 @@ router.beforeEach(async(to, from, next) => {
   } else {
     // 未登录，不在白名单的都跳转到首页
     // next()
+    await store.dispatch('user/resetToken')
+    localStorage.clear()
     if (whiteList.findIndex(v => v === to.path) !== -1) {
       next()
     } else {
