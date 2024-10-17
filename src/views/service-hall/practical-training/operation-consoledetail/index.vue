@@ -218,11 +218,15 @@ export default {
               const eTime =
                 trainingEndTime && +new Date(trainingEndTime).getTime(); // 考试结束时间
               let restTimeRange = (eTime - cTime) / 1000; // 考试结束时间-当前时间
+              let testRangeTime = (eTime - sTime) / 1000; //考试时长
               this.restTime =
                 restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0"; // 考试剩余时间
               let pastTimeRange;
               pastTimeRange = (cTime - sTime) / 1000;
-              this.pastTime = this.showtime(pastTimeRange);
+              this.pastTime =
+                pastTimeRange >= testRangeTime
+                  ? this.showtime(testRangeTime)
+                  : this.showtime(pastTimeRange);
               if (this.timerForRest) {
                 clearInterval(this.timerForRest);
               }
@@ -232,7 +236,11 @@ export default {
                   this.restTime =
                     restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0";
                   pastTimeRange += 1;
-                  this.pastTime = this.showtime(pastTimeRange);
+                  // this.pastTime = this.showtime(pastTimeRange);
+                  this.pastTime =
+                    pastTimeRange >= testRangeTime
+                      ? this.showtime(testRangeTime)
+                      : this.showtime(pastTimeRange);
                 }
                 if (restTimeRange <= 0 && !this.showConfirm) {
                   this.showConfirm = true;
@@ -445,7 +453,7 @@ export default {
       const answer = [
         {
           questionId: currentQuestion.questionsId,
-          answer: currentQuestion.studentAnswer || '',
+          answer: currentQuestion.studentAnswer || "",
         },
       ];
       const params = {
@@ -572,7 +580,7 @@ export default {
       const answer = [
         {
           questionId: currentQuestion.questionsId,
-          answer: currentQuestion.studentAnswer || '',
+          answer: currentQuestion.studentAnswer || "",
         },
       ];
       const tempparams = {
@@ -630,15 +638,15 @@ export default {
               }
             });
             Message.success(res.msg || "提交成功");
-            this.submitSuccessBack()
+            this.submitSuccessBack();
           } else {
             Message.warning(res.msg);
-            this.savedisabled = false
+            this.savedisabled = false;
           }
         })
         .catch((err) => {
           this.submitLoading = false;
-          this.savedisabled = false
+          this.savedisabled = false;
         })
         .finally(() => (this.submitLoading = false));
     },
@@ -710,7 +718,7 @@ export default {
     },
     // 提交成功回调提示
     submitSuccessBack() {
-      debugger
+      debugger;
       this.$confirm("提交成功", "提示", {
         confirmButtonText: "确认",
         cancelButtonText: "取消",
@@ -726,10 +734,10 @@ export default {
           // this.handleBack();
         })
         .finally(() => {
-          console.log('finallyfinally')
+          console.log("finallyfinally");
           this.handleBack();
         });
-    }
+    },
   },
   async created() {
     // await this.initData();
