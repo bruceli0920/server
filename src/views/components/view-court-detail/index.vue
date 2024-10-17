@@ -419,9 +419,10 @@ export default {
         return
       }
       if (listItem.status == 2) {
+        const totalTime = listItem.totalTime * 60
+        let currentTime = listItem.currentTime ? dayjs(listItem.currentTime) : dayjs()
         this.setIntervalNum = setInterval(() => {
-          const startTime = dayjs(listItem.studentStartTime)
-          const currentTime = listItem.currentTime ? dayjs(listItem.currentTime) : dayjs()
+          const startTime = dayjs(listItem.trainingStartTime)
           const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
           const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
           const durationSecond = currentTime.diff(startTime, 'second') // 距离时间秒
@@ -432,11 +433,19 @@ export default {
           totalMin = totalMin < 10 ? `0${totalMin}` : totalMin
           totalSecond = totalSecond < 10 ? `0${totalSecond}` : totalSecond
           this.currentTotalTime = `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
+          if (durationSecond >= totalTime) {
+            clearInterval(this.setIntervalNum)
+          } else {
+            currentTime = currentTime.add(1, 's')
+          }
         }, 1000)
         return
       }
       if (listItem.status == 3 || listItem.status == 4) {
-        const startTime = dayjs(listItem.studentStartTime)
+        const startTimeStamp = dayjs(listItem.trainingStartTime).valueOf()
+        const endTimeStamp = dayjs(listItem.studentEndTime).valueOf()
+        if (endTimeStamp < startTimeStamp) return '00:00:00'
+        const startTime = dayjs(listItem.trainingStartTime)
         const currentTime = dayjs(listItem.studentEndTime)
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
         const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟

@@ -61,7 +61,7 @@
               <div class="list-item-col" :class="[`color-${listItem.status}`]">
                 <div class="label">耗时</div>
                 <div class="value">
-                  <use-time v-if="listItem.status == 2" :start-time="listItem.studentStartTime" :current-time="listItem.currentTime" />
+                  <use-time v-if="listItem.status == 2" :start-time="listItem.trainingStartTime" :current-time="listItem.currentTime" :total-time="listItem.totalTime" />
                   <template v-else>{{ setUsedTime(listItem) }}</template>
                   <!-- {{ setUsedTime(listItem) }} -->
                 </div>
@@ -321,7 +321,7 @@ export default {
         return `00:00:00`
       }
       if (listItem.status == 2) {
-        const startTime = dayjs(listItem.studentStartTime)
+        const startTime = dayjs(listItem.trainingStartTime)
         const currentTime = dayjs()
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
         const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟
@@ -335,7 +335,10 @@ export default {
         return `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
       }
       if (listItem.status == 3 || listItem.status == 4) {
-        const startTime = dayjs(listItem.studentStartTime)
+        const startTimeStamp = dayjs(listItem.trainingStartTime).valueOf()
+        const endTimeStamp = dayjs(listItem.studentEndTime).valueOf()
+        if (endTimeStamp < startTimeStamp) return '00:00:00'
+        const startTime = dayjs(listItem.trainingStartTime)
         const currentTime = dayjs(listItem.studentEndTime)
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
         const durationMinutes = currentTime.diff(startTime, 'minutes') // 距离时间分钟

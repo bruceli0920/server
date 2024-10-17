@@ -18,6 +18,11 @@ export default {
     startTime: {
       type: String,
       default: ''
+    },
+    // 考试时长
+    totalTime: {
+      type: Number,
+      default: 0
     }
   },
   data() {
@@ -39,6 +44,8 @@ export default {
       if (!this.startTime) return
       // 设置当前时间
       let currentTime = this.currentTime ? dayjs(this.currentTime) : dayjs()
+      // 考试时长（秒）
+      const totalTime = this.totalTime * 60
       this.currentDateTimeNum = setInterval(() => {
         const startTime = dayjs(this.startTime)
         const durationHour = currentTime.diff(startTime, 'hours') // 距离时间小时
@@ -51,7 +58,11 @@ export default {
         totalMin = totalMin < 10 ? `0${totalMin}` : totalMin
         totalSecond = totalSecond < 10 ? `0${totalSecond}` : totalSecond
         this.value = `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
-        currentTime = currentTime.add(1, 's')
+        if (durationSecond >= totalTime) {
+          clearInterval(this.currentDateTimeNum)
+        } else {
+          currentTime = currentTime.add(1, 's')
+        }
       }, 1000)
     }
   }
