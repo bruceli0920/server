@@ -330,10 +330,11 @@ export default {
       }
     },
     handleBack() {
-      this.$router.push({
-        path: "/sxfwdt/wdsx/sxpft",
-        query: { trainingId: this.activityInfo.trainingId },
-      });
+      this.$router.go(-1)
+      // this.$router.push({
+      //   path: "/sxfwdt/wdsx/sxpft",
+      //   query: { trainingId: this.activityInfo.trainingId },
+      // });
     },
     converNumber(num) {
       const units = ["", "十", "百", "千"];
