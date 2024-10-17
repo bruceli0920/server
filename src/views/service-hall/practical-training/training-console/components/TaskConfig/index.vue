@@ -239,7 +239,7 @@
       :fullscreen="true"
       :visible.sync="testPaperVisible"
       custom-class="test-paper-dialog"
-      :show-close="true"
+      :show-close="false"
     >
       <template #title>
         <div class="dialog-title">
