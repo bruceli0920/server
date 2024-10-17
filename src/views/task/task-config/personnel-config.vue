@@ -60,6 +60,7 @@
                       @click.stop="handleBatchEnv(item, index)"
                     >导入环境信息</el-button>
                     <el-button
+                      :disabled="item.status !== 1"
                       type="primary"
                       size="mini"
                       @click.stop="handlePersonnel(item, index)"
@@ -140,13 +141,13 @@
                     </template>
                   </ex-table>
                   <div class="topic-info-footer">
-                      <el-button
-                        v-if="dispalyBackTopicBtn(item)"
-                        type="primary"
-                        size="mini"
-                        @click.stop="handleBackTopic(item)"
-                      >取消发布</el-button>
-                    </div>
+                    <el-button
+                      v-if="dispalyBackTopicBtn(item)"
+                      type="primary"
+                      size="mini"
+                      @click.stop="handleBackTopic(item)"
+                    >取消发布</el-button>
+                  </div>
                 </div>
                 <!-- 场景-题目信息 非培训类型课题显示-->
                 <template v-else>
@@ -163,6 +164,7 @@
                             {{ `场景信息${inx + 1}：${sceneItem.name}` }}
                           </div>
                           <el-button
+                            :disabled="item.status !== 1"
                             type="primary"
                             size="mini"
                             @click="handleQuestionConfig(item, sceneItem)"
@@ -182,10 +184,12 @@
                           </template>
                           <template #btnSlot="{ row }">
                             <el-button
+                              :disabled="item.status !== 1"
                               type="text"
                               @click="handleQuestionUpdate(row)"
                             >修改</el-button>
                             <el-button
+                              :disabled="item.status !== 1"
                               type="text"
                               @click="handleQuestionDelete(row)"
                             >删除</el-button>
@@ -205,11 +209,13 @@
                         @click.stop="handleBackTopic(item)"
                       >取消发布</el-button>
                       <el-button
+                        :disabled="item.status !== 1"
                         type="primary"
                         size="mini"
                         @click.stop="handlePaper(item)"
                       >预览试卷</el-button>
                       <el-button
+                        :disabled="item.status !== 1"
                         type="primary"
                         size="mini"
                         @click.stop="handleNewSave(item)"
@@ -523,12 +529,12 @@ export default {
         '回退提示',
         '确定回退课题？',
         () => {
-            api.resetTopic({ topicId: item.id }).then(res => {
-              if(res.code == 200) {
-                this.$message.success(res.msg)
-                this.initData()
-              }
-            })
+          api.resetTopic({ topicId: item.id }).then(res => {
+            if (res.code == 200) {
+              this.$message.success(res.msg)
+              this.initData()
+            }
+          })
         }
       )
     },
