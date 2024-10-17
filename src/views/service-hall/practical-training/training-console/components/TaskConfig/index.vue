@@ -118,7 +118,7 @@
           <div class="innercell">
             <div class="left">
               <div>
-                <span>参训人员：</span>
+                <span>总人数：</span>
                 <span class="num"> {{ scope.row.traineesNum || 0 }}人</span>
               </div>
               <div>
