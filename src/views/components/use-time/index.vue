@@ -60,10 +60,29 @@ export default {
         this.value = `${totalHour || '00'}:${totalMin || '00'}:${totalSecond || '00'}`
         if (durationSecond >= totalTime) {
           clearInterval(this.currentDateTimeNum)
+          this.value = this.showtime(totalTime)
         } else {
           currentTime = currentTime.add(1, 's')
         }
       }, 1000)
+    },
+    showtime(totalTime) {
+      const hour = Math.floor(totalTime / (60 * 60)) // 计算小时
+      const minute = Math.floor((totalTime % (60 * 60)) / 60) // 计算分钟
+      const seconds = totalTime - (hour * 60 * 60) - (minute * 60) // 计算秒数
+      const value =
+        this.formTime(hour) +
+        ':' +
+        this.formTime(minute) +
+        ':' +
+        this.formTime(seconds)
+      return value
+    },
+    formTime(time) {
+      if (time < 10) {
+        return `0${time}`
+      }
+      return `${time}`
     }
   }
 }
