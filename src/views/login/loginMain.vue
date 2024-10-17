@@ -11,7 +11,7 @@
             auto-complete="off"
             label-position="left"
           >
-            <h2 class="title-header">实训云管理系统</h2>
+            <h2 class="title-header">统一实训管理工具</h2>
             <div class="title-container">
               <h3 class="title">账号登录</h3>
               <div

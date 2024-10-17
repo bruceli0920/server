@@ -9,7 +9,7 @@
         class="hamburger-container"
         @toggleClick="toggleSideBar"
       /> -->
-      <span class="product-name">国网云实训系统</span>
+      <span class="product-name">统一实训管理工具</span>
       <div
         v-if="$route.name !== 'home'"
         class="product-name homePage"
@@ -347,7 +347,7 @@ export default {
       const info = {
         roleId: item.id,
         phone: this.phone,
-        account: this.account,
+        account: this.account
       }
       chooseRole(info).then((res) => {
         if (res.code == 200) {

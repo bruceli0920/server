@@ -1,6 +1,6 @@
 module.exports = {
 
-  title: '实训云管理系统',
+  title: '统一实训管理工具',
 
   /**
    * @type {boolean} true | false
