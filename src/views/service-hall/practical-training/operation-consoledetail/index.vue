@@ -221,7 +221,7 @@ export default {
               this.restTime =
                 restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0"; // 考试剩余时间
               let pastTimeRange;
-              pastTimeRange = (cTime - ssTime) / 1000;
+              pastTimeRange = (cTime - sTime) / 1000;
               this.pastTime = this.showtime(pastTimeRange);
               if (this.timerForRest) {
                 clearInterval(this.timerForRest);
