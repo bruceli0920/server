@@ -154,8 +154,9 @@ export default {
   // 人员审核-删除人员
   deleteTrainees(params) {
     return request({
-      url: `/trainees/deleteTrainees?ids=${params}`,
-      method: 'GET'
+      url: '/trainees/deleteTrainees',
+      method: 'GET',
+      params
     })
   },
   // 人员配置-审核完成

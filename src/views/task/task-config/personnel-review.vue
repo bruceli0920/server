@@ -438,7 +438,7 @@ export default {
       this.selectionData?.forEach((item) => {
         userIds.push(item.id)
       })
-      api.deleteTrainees(userIds).then((res) => {
+      api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
         if (res.code == 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogFormVisible = false
