@@ -25,7 +25,7 @@
         :column-config="columnConfig"
         :table-fileds="tableFileds"
         :data="tableData"
-        :total="100"
+        :total="total"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
         @page-change="handlePageChange"
@@ -92,7 +92,7 @@ export default {
       columnConfig: {
         minWidth: '180'
       },
-      total: null,
+      total: 0,
       tableData: [],
       pageConfig: {
         pageSizes: [10, 20, 30, 40, 50]
