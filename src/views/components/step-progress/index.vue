@@ -13,13 +13,17 @@
         :class="step.nodeCode <= curStep ? 'step_item_right' : ''"
       >
         <template v-slot:icon>
-          <i
+          <!-- <i
             class="el-icon-check"
             @click="
               step.nodeCode <= curStep
                 ? handleClick(step.hasRight, step)
                 : () => {}
             "
+          /> -->
+          <i
+            class="el-icon-check"
+            @click="handleClick(step.hasRight, step)"
           />
         </template>
       </el-step>
@@ -37,84 +41,14 @@
     <el-dialog
       :title="popTitle"
       :visible="nodePopVisible"
-      width="40%"
+      width="20%"
       center=""
       @close="nodePopVisible = false"
     >
-      <div v-if="textType == 'text'" class="popCon">
-        <div v-if="popCode !== 1" class="popConinner">
-          <div>
-            {{ popLabel }}
-          </div>
-          <span class="text">{{ popText }}</span>
-
-          <el-button
-            v-if="clickStep.nodeStatus !== 2"
-            type="primary"
-            :disabled="!nodeHandleRight"
-            @click="handleConfirm"
-          >请确认</el-button>
-          <el-tag v-else type="success"> 已确认</el-tag>
-        </div>
-
-        <div v-else>
-          <div class="popConinner">
-            <div>
-              {{ popLabel[0] }}
-            </div>
-            <span class="text">{{ popText[0] }}</span>
-
-            <el-button
-              v-if="curCodeStatus == 0"
-              type="primary"
-              :disabled="!nodeHandleRight"
-              @click="handleFirstConfirm"
-            >请确认</el-button>
-            <el-tag v-if="curCodeStatus !== 0" type="success"> 已确认</el-tag>
-          </div>
-          <div class="popConinner">
-            <div>
-              {{ popLabel[1] }}
-            </div>
-            <span class="text">{{ popText[1] }}</span>
-
-            <!-- clickStep.nodeCode -->
-            <el-button
-              v-if="curCodeStatus !== 2"
-              type="primary"
-              :disabled="
-                roleId !== 4 || !nodeHandleRight || curCodeStatus !== 1
-              "
-              @click="handleConfirm"
-            >请确认</el-button>
-            <el-tag v-else type="success"> 已确认</el-tag>
-          </div>
-        </div>
-      </div>
-
-      <div v-if="textType == 'input'" class="popConIn">
-        <div class="textwrap">
-          {{ popLabel }}
-          <div class="text">{{ popText }}</div>
-        </div>
-        <div class="textwrap">
-          <span>ID：</span><el-input
-            v-model="inputval"
-            width="60px"
-            oninput="value=value.replace(/[^\d]/g,'')"
-            placeholder="请输入ID"
-            :disabled="!nodeHandleRight || clickStep.nodeStatus == 2"
-          />
-
-          <el-button
-            v-if="clickStep.nodeStatus !== 2"
-            type="primary"
-            :disabled="!nodeHandleRight"
-            @click="handleConfirm"
-          >请确认</el-button>
-          <el-tag v-else type="success"> 已确认</el-tag>
-          <!-- <el-button disabled type="primary">已确认</el-button> -->
-        </div>
+      <div class="btn-list">
+        <el-button @click="nodePopVisible = false">取 消</el-button>
+        <el-button v-if="showSureBtn" type="primary" @click="handleSureEvent">确 定</el-button>
+        <el-button v-if="showBackBtn" type="primary" @click="handleBackEvent">回 退</el-button>
       </div>
     </el-dialog>
   </div>
@@ -122,7 +56,21 @@
 
 <script>
 import { Message } from 'element-ui'
-import { popInfos, popInfos2, progressStatus } from './data.js'
+import { popInfos, popInfos2 } from './data.js'
+
+const obg = {
+  0: { id: 0, statusKey: '', status: 1 },
+  1: { id: 0, statusKey: 'preInspectionStatus', status: 2 },
+  2: { id: 0, statusKey: 'prepareInjectionStatus', status: 2 },
+  3: { id: 0, statusKey: 'injectionEndStatus', status: 2 },
+  4: { id: 0, statusKey: 'startExamConfigStatus', status: 2 },
+  5: { id: 0, statusKey: 'endExamConfigStatus', status: 2 },
+  6: { id: 0, statusKey: 'examineeAdmissionStatus', status: 2 },
+  7: { id: 0, statusKey: 'examineeGooutStatus', status: 2 },
+  8: { id: 0, statusKey: 'examRecoveryCheckStatus', status: 2 },
+  9: { id: 0, statusKey: 'completeInjectionStatus', status: 2 },
+  10: { id: 0, statusKey: '', status: 2 }
+}
 
 export default {
   name: 'StepProgress',
@@ -141,10 +89,22 @@ export default {
       type: Number,
       default: null
     },
-    stepsId: Number,
-    thirdDrillId: Number || String,
-    rightList: { type: Array, default: () => [] },
-    platform: Number
+    stepsId: {
+      type: Number,
+      default: null
+    },
+    thirdDrillId: {
+      type: Number || String,
+      default: ''
+    },
+    rightList: {
+      type: Array,
+      default: () => []
+    },
+    platform: {
+      type: Number,
+      default: null
+    }
   },
   data() {
     return {
@@ -193,6 +153,15 @@ export default {
       } else {
         return this.popInfos2[this.platform]?.[this.popCode]?.text
       }
+    },
+    showSureBtn() {
+      return true
+    },
+    showBackBtn() {
+      if (this.clickStep.nodeCode !== 0 && this.clickStep.nodeCode !== 10) {
+        return true
+      }
+      return false
     }
   },
   watch: {
@@ -306,40 +275,39 @@ export default {
   methods: {
     initData() {},
     handleStart() {
-      // console.log(this.roleId);
-      if (this.roleId == 1) {
-        this.nodeHandleRight = true
-      } else {
-        this.nodeHandleRight = false
+      if (this.roleId === 1 && this.curStep === 0) {
+        this.textType = this.popInfos[0].type
+        this.popTitle = '开始'
+        this.popCode = 0
+        this.clickStep = {
+          nodeCode: 0,
+          nodeStatus: this.status === 0 ? 0 : 2
+        }
+        this.nodePopVisible = true
+        return
       }
-
-      this.nodePopVisible = true
-      this.textType = this.popInfos[0].type
-      this.popTitle = '开始'
-      this.popCode = 0
-      this.clickStep = { nodeCode: 0, nodeStatus: this.status == 0 ? 0 : 2 }
+      this.nodePopVisible = false
     },
 
     handleEnd() {
-      // console.log(11);
-
-      if (this.roleId == 1) {
-        this.nodeHandleRight = true
+      if (this.roleId === 1 && this.curStep === 10 && this.status === 1) {
+        this.textType = this.popInfos[0].type
+        this.popTitle = '结束'
+        this.popCode = 10
+        this.clickStep = {
+          nodeCode: 10,
+          nodeStatus: this.status === 2 ? 2 : 0
+        }
+        this.nodePopVisible = true
+        return
       } else {
-        this.nodeHandleRight = false
+        this.nodePopVisible = false
       }
-
-      this.nodePopVisible = true
-      this.textType = this.popInfos[0].type
-      this.popTitle = '结束'
-      this.popCode = 10
-      this.clickStep = { nodeCode: 10, nodeStatus: this.status == 2 ? 2 : 0 }
     },
     handleClick(hasRight, step) {
-      console.log('step', step)
+      console.log('step', step, this.curStep)
       console.log('hasRight', hasRight)
       this.nodeHandleRight = hasRight
-      this.nodePopVisible = true
       if (this.inputval) {
         this.inputval = ''
       }
@@ -357,10 +325,8 @@ export default {
       const curClickNode = this.steps?.filter(
         (v) => v.nodeCode == this.clickStep.nodeCode
       )
-      // console.log("nSteps", curClickNode);
-
       this.curCodeStatus = curClickNode?.[0]?.nodeStatus
-      console.log('pppkkkkk', this.curCodeStatus)
+      if (step.nodeCode === this.curStep && step.available) this.nodePopVisible = true
     },
     handleFirstConfirm() {
       const popCode = this.popCode
@@ -432,6 +398,34 @@ export default {
       if (popCode == 10) {
         this.curStep = 10
       }
+      this.nodePopVisible = false
+    },
+    // 确定操作
+    handleSureEvent() {
+      const params = { id: this.stepsId }
+      if (this.popCode === 0) {
+        // 开始操作，调整status 状态为 1
+        params.status = 1
+      } else if (this.popCode === 10) {
+        // 结束操作，调整status 状态为 2
+        params.status = 2
+      } else {
+        params[obg?.[this.popCode]?.statusKey] = 2
+      }
+      this.$emit('changebtnstatus', params)
+      this.nodePopVisible = false
+    },
+    // 回退操作
+    handleBackEvent() {
+      const beforePopCode = this.popCode - 1
+      const params = { id: this.stepsId }
+      if (beforePopCode < 0) return
+      if (beforePopCode === 0) {
+        params.status = 0
+      } else {
+        params[obg?.[beforePopCode]?.statusKey] = 0
+      }
+      this.$emit('changebtnstatus', params)
       this.nodePopVisible = false
     }
   }
@@ -696,5 +690,9 @@ $active-color: #5ef1e0;
       margin-right: 20px;
     }
   }
+}
+.btn-list {
+  display: flex;
+  justify-content: space-around;
 }
 </style>

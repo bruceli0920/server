@@ -67,7 +67,7 @@
                 </div>
                 <div class="plat">
                   <div class="platlabel">实训人员：</div>
-                  <div class="platname">{{ '--' }}</div>
+                  <div class="platname">{{ progress.account || '--' }}</div>
                 </div>
               </div>
               <div class="right">
@@ -357,7 +357,6 @@ export default {
 
     async handleRadioChange(val) {
       // console.log(val, this.radioValue);
-
       if (this.radioValue) {
         this.fetchDispatcherRoleList()
         await this.bindingRoleFunc()
@@ -376,6 +375,7 @@ export default {
       } else {
         this.stepProgressList = this.allStepProgressList
       }
+      this.fetchDispatchDetails()
     },
 
     confirmRadioValue() {
@@ -444,7 +444,8 @@ export default {
     // 步骤条详情-获取调度详情getDispatchDetails
     fetchDispatchDetails() {
       // this.guaranteeLoading = true;
-      const params = { trainingId: this.trainingId, userIds: this.checkList }
+      if (!this.radioValue) return
+      const params = { trainingId: this.trainingId, userIds: this.checkList, platform: '', dispatcherType: this.radioValue }
       if (this.checkList?.length) {
         getDispatchDetails(params)
           .then((res) => {
@@ -454,6 +455,8 @@ export default {
               // console.log(data);
               const stepProgressList = data?.infoVoList || []
               this.trainingName = data?.trainingName || '--'
+              this.teamTotal = data?.totalTarinees || 0 // 团队总数
+              this.teamCompleted = data?.endedTarinees || 0 // 已完成团队数
               this.stepProgressList = stepProgressList
               this.allStepProgressList = stepProgressList
             } else {
@@ -697,7 +700,7 @@ $steps-bg-color: #2b2d38;
   }
 
   .content {
-    height: calc(100% - 150px);
+    height: calc(100% - 140px);
     padding: 0 20px 20px;
     display: flex;
     justify-content: space-between;
