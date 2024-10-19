@@ -38,9 +38,11 @@
         </template>
         <template #buttonSlot="{ row }">
           <div class="button-group">
-            <el-button size="mini" type="text" @click="goNext(row)"
-              >进入</el-button
-            >
+            <el-button
+              size="mini"
+              type="text"
+              @click="goNext(row)"
+            >进入</el-button>
 
             <!-- <el-button
               size="mini"
@@ -73,15 +75,15 @@
 </template>
 
 <script>
-import { tableFileds } from "./data.js";
-import { Message } from "element-ui";
-import { mapGetters } from "vuex";
-import { setTaskTime, formatTimee } from "@/utils/index";
+import { tableFileds } from './data.js'
+import { Message } from 'element-ui'
+import { mapGetters } from 'vuex'
+import { setTaskTime, formatTimee } from '@/utils/index'
 
-import { getDispatchTrainingList } from "@/api/dispatchPlatform.js";
+import { getDispatchTrainingList } from '@/api/dispatchPlatform.js'
 
 export default {
-  name: "",
+  name: '',
   components: {},
   data() {
     return {
@@ -91,82 +93,81 @@ export default {
       tableFileds: tableFileds,
       tableData: [],
       columnConfig: {
-        minWidth: "180",
+        minWidth: '180'
       },
       pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50],
+        pageSizes: [10, 20, 30, 40, 50]
       },
       total: 100,
       pageInfo: {
         pageSize: 10,
-        currentPage: 1,
-      },
+        currentPage: 1
+      }
 
       // visiable: false,
       // curRow: {},
       // submitLoading: false,
       // tipMsg: "",
-    };
+    }
   },
   computed: {
     ...mapGetters([
-      "userOrgName",
-      "userName",
-      "nowRoleId",
-      "userOrgId",
-      "userId",
-    ]),
+      'userOrgName',
+      'userName',
+      'nowRoleId',
+      'userOrgId',
+      'userId'
+    ])
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   methods: {
     initData() {
-      this.getTableList();
+      this.getTableList()
     },
     getTableList() {
-      this.loading = true;
+      this.loading = true
       // this.loading = false;
       // return;
-      const { currentPage, pageSize } = this.pageInfo;
+      const { currentPage, pageSize } = this.pageInfo
 
       const params = {
         // roleId: this.nowRoleId,
         // trainingUnitCode: "" + this.userOrgId,
         pageNum: currentPage,
-        pageSize,
+        pageSize
         // status: "5",
         // flag: 3,
         // name: "",
-      };
+      }
       getDispatchTrainingList(params)
         .then((res) => {
-          const { msg, code, data } = res || {};
-          this.loading = false;
+          const { msg, code, data } = res || {}
+          this.loading = false
           if (code === 200) {
-            this.tableData = data?.list || [];
-            this.total = data.total;
+            this.tableData = data?.list || []
+            this.total = data.total
           } else {
-            Message.warning(msg);
+            Message.warning(msg)
           }
         })
         .catch(() => {
-          this.loading = false;
-        });
+          this.loading = false
+        })
     },
     handlePageChange() {
-      this.getTableList();
+      this.getTableList()
     },
     goNext(row) {
-      this.$router.push({
-        path: "/dispatchPlatform",
-        query: {
-          trainingId: row.id,
-        },
-      });
-
-      //  window.open(`/dispatchPlatform?trainingId=${row.id}`, "_blank");
-    },
+      // this.$router.push({
+      //   path: "/dispatchPlatform",
+      //   query: {
+      //     trainingId: row.id,
+      //   },
+      // });
+      window.open(`/dispatchPlatform?trainingId=${row.id}`, '_blank')
+    }
     // openEndPOP(row) {
     //   this.curRow = row
     //   // 判断是否结束 allTopicEndType 1-"已全部结束" 2-"未全部结束"
@@ -196,8 +197,8 @@ export default {
     // handleClose() {
     //   this.visiable = false;
     // },
-  },
-};
+  }
+}
 </script>
 <style lang="scss" scoped>
 .roles-management {
