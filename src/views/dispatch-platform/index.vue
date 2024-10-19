@@ -34,7 +34,7 @@
             type="primary"
             :disabled="radioValue !== 1"
             @click="handlePop"
-          >人员列表</el-button>
+          >团队列表</el-button>
           <div class="btn-desc">
             <span class="btn-desc-item">总团队数：{{ teamTotal }}</span>
             <span class="btn-desc-item">已完成团队数：{{ teamCompleted }}</span>
@@ -67,8 +67,8 @@
                   </div>
                 </div>
                 <div class="plat">
-                  <div class="platlabel">考生：</div>
-                  <div class="platname">{{ progress.account || '--' }}</div>
+                  <div class="platlabel">团队：</div>
+                  <div class="platname">{{ progress.userName || '--' }}</div>
                 </div>
               </div>
               <div class="right">
@@ -147,7 +147,7 @@
     <!-- <div class="container-footer">
       活动
     </div> -->
-    <el-dialog title="请选择人员" :visible.sync="dialogVisible" width="40%">
+    <el-dialog title="请选择团队" :visible.sync="dialogVisible" width="40%">
       <span v-loading="traineeListLoading">
         <el-checkbox-group v-model="checkList" @change="handleCheckedChange">
           <el-checkbox
