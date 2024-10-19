@@ -11,7 +11,7 @@
         :data="detailInfo"
         :fields="basicDataFields"
         title="活动基本信息"
-        :showClose="false"
+        :show-close="false"
       >
         <template #taskTime>
           {{ formatTimee(detailInfo.startTime) || "--" }} 至
@@ -94,6 +94,14 @@
                     @click="handleDele(item, el)"
                   >删除</el-button>
                 </div>
+                <div v-else>
+                  <el-button
+                    v-if="showSelectSceneBtn"
+                    type="primary"
+                    size="mini"
+                    @click="handleUpdate(item, el)"
+                  >修改</el-button>
+                </div>
               </el-checkbox>
             </el-checkbox-group>
             <!-- v-if="!(item.answerSwitch && item.answerSwitch == 2)" -->
@@ -128,6 +136,7 @@
         :dialog-visible="dialogVisible"
         :title-data="titleData"
         :item-info="itemInfo"
+        :is-injection-fault="isInjectionFault"
         @closeDialog="closeDialog"
       />
     </template>
@@ -188,12 +197,12 @@
 
 <script>
 import dayjs from 'dayjs'
-import { mapGetters } from "vuex";
+import { mapGetters } from 'vuex'
 import { setTaskTime, formatTimee } from '@/utils/index'
 import api from '@/api/topic'
 import _ from 'lodash'
 import addConfigInfo from './dialog/addConfigInfo.vue'
-import { releaseTopic } from "@/api/task/index.js";
+import { releaseTopic } from '@/api/task/index.js'
 import BasicInfo from '@/views/task/task-config/components/basic-info.vue'
 
 export default {
@@ -213,6 +222,7 @@ export default {
       selectTopic: null,
       oldValueList: [],
       dialogVisible: false,
+      isInjectionFault: 2,
       itemInfo: {},
       titleData: null,
       visibleTestInfo: {
@@ -242,11 +252,11 @@ export default {
         { prop: 'auditor', label: '审批人' },
         { prop: 'auditorTime', label: '审批时间', slotName: 'auditorTime' },
         { prop: 'describes', label: '活动介绍' }
-      ],
+      ]
     }
   },
   computed: {
-    ...mapGetters(["userName"]),
+    ...mapGetters(['userName'])
   },
   created() {},
   mounted() {
@@ -333,6 +343,7 @@ export default {
       this.$set(row, 'platformName', item?.platformName)
       this.$set(row, 'topicTypeName', item?.topicTypeName)
       this.itemInfo = row
+      this.isInjectionFault = item.isInjectionFault || 2
       this.dialogVisible = !this.dialogVisible
     },
     handleDele(item, el) {
@@ -463,21 +474,21 @@ export default {
     handleRelease(item) {
       if (item.answerSwitch == 1 && !item?.sceneIds?.length) return this.$message.warning('请选择场景')
       const params = {
-        trainingId: item.trainingId || "",
-        isLock: "1", // 1-锁定 2-解锁
-        operatoe: this.userName || "", // 操作人
+        trainingId: item.trainingId || '',
+        isLock: '1', // 1-锁定 2-解锁
+        operatoe: this.userName || '', // 操作人
         topicId: item.id,
         sceneIds: item.sceneIds,
         isInjectionFault: item.isInjectionFault
-      };
+      }
       releaseTopic(params).then((res) => {
         if (res.code === 200) {
-          this.$message.success(res.msg);
+          this.$message.success(res.msg)
           this.trainingconfigdetails(this.selectTopic.id)
         } else {
-          this.$message.error(res.msg);
+          this.$message.error(res.msg)
         }
-      });
+      })
     },
     handleSave(item) {
       const params = _.cloneDeep([item]).map((v) => {

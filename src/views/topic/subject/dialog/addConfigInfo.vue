@@ -6,32 +6,32 @@
     :before-close="closeDialog"
   >
     <el-form
+      ref="ruleForm"
       :model="form"
       :rules="rules"
-      ref="ruleForm"
       label-width="130px"
       label-position="left"
     >
       <el-form-item label="场景名称：" prop="name">
-        <el-input v-model="form.name" placeholder="请输入名称"></el-input>
+        <el-input v-model="form.name" :disabled="isInjectionFault === 1" placeholder="请输入名称" />
       </el-form-item>
       <el-form-item label="简介：" prop="introdution">
-        <el-input v-model="form.introdution" type="textarea"></el-input>
+        <el-input v-model="form.introdution" type="textarea" />
       </el-form-item>
       <el-form-item label="课题分类：" prop="topicTypeName" class="item">
-        <el-input v-model="form.topicTypeName" disabled></el-input>
+        <el-input v-model="form.topicTypeName" disabled />
       </el-form-item>
       <el-form-item label="云平台：" prop="platformName" class="item">
-        <el-input v-model="form.platformName" disabled></el-input>
+        <el-input v-model="form.platformName" disabled />
       </el-form-item>
       <el-form-item label="场景类别：" prop="categoryName" class="item">
-        <el-input v-model="form.categoryName" disabled></el-input>
+        <el-input v-model="form.categoryName" disabled />
       </el-form-item>
       <!-- <el-form-item label="建议用时：" prop="duration" class="item">
         <el-input v-model.number="form.duration"></el-input> <span>分钟</span>
       </el-form-item> -->
       <el-form-item label="备注：" prop="describes">
-        <el-input v-model="form.describes" type="textarea"></el-input> 
+        <el-input v-model="form.describes" :disabled="isInjectionFault === 1" type="textarea" />
       </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer">
@@ -42,47 +42,47 @@
 </template>
 
 <script>
-import api from "@/api/topic";
-import { mapGetters } from "vuex";
-import { number } from "echarts/core";
+import api from '@/api/topic'
+import { mapGetters } from 'vuex'
+import { number } from 'echarts/core'
 const validateInteger = (rule, value, callback) => {
-  const phoneReg = /^[1-9]\d*$/;
+  const phoneReg = /^[1-9]\d*$/
   if (!phoneReg.test(value)) {
-    callback(new Error("请输入用时且大于1的正整数！"));
+    callback(new Error('请输入用时且大于1的正整数！'))
   } else {
-    callback();
+    callback()
   }
-};
+}
 export default {
-  props: ["itemInfo", "dialogVisible", "titleData"],
+  props: ['itemInfo', 'dialogVisible', 'titleData', 'isInjectionFault'],
   computed: {
-    ...mapGetters(["userName"]),
+    ...mapGetters(['userName'])
   },
   watch: {
     userName: {
       handler() {
-        return (this.form.createName = this.userName);
+        return (this.form.createName = this.userName)
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   data() {
     return {
-      title: ["新增实验场景", "修改实验场景"],
+      title: ['新增实验场景', '修改实验场景'],
       form: {
         name: null,
         topicTypeName: null,
         platformName: null,
         categoryName: null,
-        category: null, //场景类别
-        type: null, //云平台类型
-        describes: null, //"描述"
-        topicId: null, //课题id
-        introdution: null, //"简介"
+        category: null, // 场景类别
+        type: null, // 云平台类型
+        describes: null, // "描述"
+        topicId: null, // 课题id
+        introdution: null // "简介"
         // duration: null, //用时
       },
       rules: {
-        name: [{ required: true, message: "请输入名称", trigger: "blur" }],
+        name: [{ required: true, message: '请输入名称', trigger: 'blur' }]
         // duration: [
         //   {
         //     required: true,
@@ -91,22 +91,22 @@ export default {
         //   },
         //   { validator: validateInteger, trigger: "blur" },
         // ],
-      },
-    };
+      }
+    }
   },
   mounted() {
-    this.echoData();
+    this.echoData()
   },
   methods: {
-    //新增题目
+    // 新增题目
     async addscene() {
-      const { code, msg } = await api.addscene(this.form);
+      const { code, msg } = await api.addscene(this.form)
       if (code == 200) {
-        this.$message.success(msg);
-        this.closeDialog(true);
+        this.$message.success(msg)
+        this.closeDialog(true)
         this.$emit('on-update', this.form)
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     // 编辑数据回显
@@ -114,8 +114,8 @@ export default {
       if (this.itemInfo) {
         for (const key in this.form) {
           if (Object.hasOwnProperty.call(this.itemInfo, key)) {
-            this.form[key] = this.itemInfo[key];
-            this.form.sceneId = this.itemInfo.id;
+            this.form[key] = this.itemInfo[key]
+            this.form.sceneId = this.itemInfo.id
           }
         }
       }
@@ -123,31 +123,31 @@ export default {
     confirm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.titleData == 1 ? this.updatescene() : this.addscene(); // 判断是编辑还是新增
+          this.titleData == 1 ? this.updatescene() : this.addscene() // 判断是编辑还是新增
         } else {
-          return false;
+          return false
         }
-      });
+      })
     },
 
     // 修改
     async updatescene() {
-      const { msg, code } = await api.updatescene(this.form);
+      const { msg, code } = await api.updatescene(this.form)
       if (code === 200) {
-        this.$message.success(msg);
-        this.closeDialog(true);
+        this.$message.success(msg)
+        this.closeDialog(true)
         this.$emit('on-update', this.form)
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     // 关闭弹窗
     closeDialog(flag) {
-      this.$refs["ruleForm"].resetFields();
-      this.$emit("closeDialog", flag);
-    },
-  },
-};
+      this.$refs['ruleForm'].resetFields()
+      this.$emit('closeDialog', flag)
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
