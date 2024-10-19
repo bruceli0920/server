@@ -185,15 +185,10 @@ export default {
               return { ...v, hasRight: false }
             }
           })
-          console.log('0000', nSteps, this.clickStep)
           const curClickNode = nSteps?.filter(
             (v) => v.nodeCode == this.clickStep.nodeCode
           )
-          // console.log("nSteps", curClickNode);
-
           this.curCodeStatus = curClickNode?.[0]?.nodeStatus
-          console.log('kkkkk', this.curCodeStatus)
-
           this.steps = nSteps
           if (this.status == 0) {
             this.curStep = 0

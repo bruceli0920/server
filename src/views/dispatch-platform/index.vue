@@ -125,18 +125,19 @@
         <div class="title">保障人员</div>
         <!--  v-loading="guaranteeLoading" -->
         <div class="members">
-          <div
-            v-for="(guarantee, idx) in guaranteeList"
-            :key="idx"
-            class="item"
-          >
-            <!-- <div class="label">阿里：</div> -->
-            <div class="valueWrap">
-              <div class="valueItem">
-                <div class="cuber" />
-                <div class="name">{{ guarantee.dispatchRoleName }}：</div>
-                <div class="name">{{ guarantee.userName }}</div>
-                <div class="phone">{{ guarantee.phone }}</div>
+          <div v-for="(groupItem) in guaranteeList" :key="groupItem.key" class="group-item">
+            <div
+              v-for="(guarantee) in groupItem.data"
+              :key="guarantee.userId"
+              class="item"
+            >
+              <div class="valueWrap">
+                <div class="valueItem">
+                  <div class="cuber" />
+                  <div class="name">{{ guarantee.dispatchRoleName }}：</div>
+                  <div class="name">{{ guarantee.userName }}</div>
+                  <div class="phone">{{ guarantee.phone }}</div>
+                </div>
               </div>
             </div>
           </div>
@@ -203,6 +204,7 @@ import {
 } from '@/api/dispatchPlatform.js'
 import { scaleScreen, resetScaleScreen } from '@/api/scalePlatform'
 import dayjs from 'dayjs'
+import _ from 'lodash'
 
 import { mapGetters } from 'vuex'
 // 状态码值
@@ -218,6 +220,15 @@ const weekList = [
   '星期四',
   '星期五',
   '星期六'
+]
+
+const sourceGuaranteeList = [
+  { key: 1, data: [] },
+  { key: 2, data: [] },
+  { key: 3, data: [] },
+  { key: 4, data: [] },
+  { key: 5, data: [] },
+  { key: 6, data: [] }
 ]
 export default {
   name: 'Platform',
@@ -329,7 +340,8 @@ export default {
           const { msg, code, data } = res || {}
           this.guaranteeLoading = false
           if (code === 200) {
-            this.guaranteeList = data || []
+            this.guaranteeList = this.setGroupGuaranteeList(data)
+            console.log(this.guaranteeList, 'hhhhhhhhh')
           } else {
             Message.warning(msg)
           }
@@ -337,6 +349,14 @@ export default {
         .catch(() => {
           this.guaranteeLoading = false
         })
+    },
+    setGroupGuaranteeList(data = []) {
+      const list = _.cloneDeep(sourceGuaranteeList)
+      data.forEach(v => {
+        const selectGroup = list.find(i => i.key === v.dispatchRole)
+        selectGroup && selectGroup.data?.push(v)
+      })
+      return list.filter(v => v.data?.length) || []
     },
     // 获取负责人角色列表
     fetchDispatcherList() {
@@ -834,6 +854,20 @@ $steps-bg-color: #2b2d38;
       }
       .members {
         padding: 20px;
+        .group-item {
+          margin-bottom: 12px;
+          position: relative;
+          &::before {
+            content: ' ';
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background-color: #09b28e;
+            top: 0;
+            left: 0;
+          }
+        }
         .item {
           padding: 12px 0;
           display: flex;
