@@ -569,7 +569,9 @@ export default {
         id,
         status: _status
       }
-      this.updateStepProgress(params)
+      this.$open('提示', '是否紧急停止', () => {
+        this.updateStepProgress(params)
+      })
     },
 
     // openNodePop(nodeCode) {
