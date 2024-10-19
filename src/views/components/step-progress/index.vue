@@ -13,14 +13,6 @@
         :class="step.nodeCode <= curStep ? 'step_item_right' : ''"
       >
         <template v-slot:icon>
-          <!-- <i
-            class="el-icon-check"
-            @click="
-              step.nodeCode <= curStep
-                ? handleClick(step.hasRight, step)
-                : () => {}
-            "
-          /> -->
           <i
             class="el-icon-check"
             @click="handleClick(step.hasRight, step)"
@@ -112,13 +104,11 @@ export default {
       popInfos2,
       steps: [...this.stepList],
       nodePopVisible: false,
-      nodeHandleRight: false,
       clickStep: {},
       popTitle: '',
       popCode: '',
       textType: '',
       curStep: 0,
-      inputval: '',
       curCodeStatus: 0
     }
   },
@@ -158,7 +148,7 @@ export default {
       return true
     },
     showBackBtn() {
-      if (this.clickStep.nodeCode !== 0 && this.clickStep.nodeCode !== 10) {
+      if (this.clickStep.nodeCode > 0 && this.clickStep.nodeCode < 4) {
         return true
       }
       return false
@@ -275,6 +265,10 @@ export default {
   methods: {
     initData() {},
     handleStart() {
+      if (this.status === 2) {
+        this.nodePopVisible = false
+        return
+      }
       if (this.roleId === 1 && this.curStep === 0) {
         this.textType = this.popInfos[0].type
         this.popTitle = '开始'
@@ -288,8 +282,11 @@ export default {
       }
       this.nodePopVisible = false
     },
-
     handleEnd() {
+      if (this.status === 2) {
+        this.nodePopVisible = false
+        return
+      }
       if (this.roleId === 1 && this.curStep === 10 && this.status === 1) {
         this.textType = this.popInfos[0].type
         this.popTitle = '结束'
@@ -305,100 +302,21 @@ export default {
       }
     },
     handleClick(hasRight, step) {
-      console.log('step', step, this.curStep)
-      console.log('hasRight', hasRight)
-      this.nodeHandleRight = hasRight
-      if (this.inputval) {
-        this.inputval = ''
+      if (this.status === 2) {
+        this.nodePopVisible = false
+        return
       }
       this.textType = this.popInfos[step.nodeCode].type
-      // console.log(this.textType);
       const name = this.steps?.filter((v) => v.nodeCode === step.nodeCode)?.[0]
         ?.nodeName
-      // console.log(name);
       this.popTitle = name
       this.popCode = step.nodeCode
-      // console.log(step);
       this.clickStep = step
-
-      console.log('ppp0000', this.steps, this.clickStep)
       const curClickNode = this.steps?.filter(
         (v) => v.nodeCode == this.clickStep.nodeCode
       )
       this.curCodeStatus = curClickNode?.[0]?.nodeStatus
       if (step.nodeCode === this.curStep && step.available) this.nodePopVisible = true
-    },
-    handleFirstConfirm() {
-      const popCode = this.popCode
-      const obg = {
-        0: { id: 0, statusKey: '', status: 1 },
-        1: { id: 0, statusKey: 'preInspectionStatus', status: 2 },
-        2: { id: 0, statusKey: 'prepareInjectionStatus', status: 2 },
-        3: { id: 0, statusKey: 'injectionEndStatus', status: 2 },
-        4: { id: 0, statusKey: 'startExamConfigStatus', status: 2 },
-        5: { id: 0, statusKey: 'endExamConfigStatus', status: 2 },
-        6: { id: 0, statusKey: 'examineeAdmissionStatus', status: 2 },
-        7: { id: 0, statusKey: 'examineeGooutStatus', status: 2 },
-        8: { id: 0, statusKey: 'examRecoveryCheckStatus', status: 2 },
-        9: { id: 0, statusKey: 'completeInjectionStatus', status: 2 },
-        10: { id: 0, statusKey: '', status: 2 }
-      }
-
-      const params = {
-        id: this.stepsId,
-        [obg?.[popCode]?.statusKey]: 1
-      }
-
-      this.$emit('changebtnstatus', params)
-      this.nodePopVisible = false
-    },
-    handleConfirm() {
-      const popCode = this.popCode
-      if (popCode == 3) {
-        if (!this.inputval) {
-          Message.warning('请先输入ID')
-        }
-      }
-      const obg = {
-        0: { id: 0, statusKey: '', status: 1 },
-        1: { id: 0, statusKey: 'preInspectionStatus', status: 2 },
-        2: { id: 0, statusKey: 'prepareInjectionStatus', status: 2 },
-        3: { id: 0, statusKey: 'injectionEndStatus', status: 2 },
-        4: { id: 0, statusKey: 'startExamConfigStatus', status: 2 },
-        5: { id: 0, statusKey: 'endExamConfigStatus', status: 2 },
-        6: { id: 0, statusKey: 'examineeAdmissionStatus', status: 2 },
-        7: { id: 0, statusKey: 'examineeGooutStatus', status: 2 },
-        8: { id: 0, statusKey: 'examRecoveryCheckStatus', status: 2 },
-        9: { id: 0, statusKey: 'completeInjectionStatus', status: 2 },
-        10: { id: 0, statusKey: '', status: 2 }
-      }
-
-      // 调度状态status：0-未开始；1-进行中；2-已完成；3-暂停
-      // 前置检查按钮状态：0-未开始；1-进行中；2-已完成
-
-      // console.log(popCode);
-      const params =
-        popCode == 0 || popCode == 10
-          ? {
-            id: this.stepsId,
-            status: obg?.[popCode]?.status
-          }
-          : popCode == 3 || popCode == 4
-            ? {
-              id: this.stepsId,
-              [obg?.[popCode]?.statusKey]: 2,
-              thirdDrillId: this.inputval
-            }
-            : {
-              id: this.stepsId,
-              [obg?.[popCode]?.statusKey]: 2
-            }
-
-      this.$emit('changebtnstatus', params)
-      if (popCode == 10) {
-        this.curStep = 10
-      }
-      this.nodePopVisible = false
     },
     // 确定操作
     handleSureEvent() {

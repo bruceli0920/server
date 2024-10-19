@@ -45,6 +45,7 @@
             v-for="(progress, idx) in stepProgressList"
             :key="idx"
             class="flowchart"
+            :class="[`status-${getProgressStatus(progress)}`]"
           >
             <div class="titlewrapper">
               <div class="left">
@@ -376,6 +377,7 @@ export default {
         this.stepProgressList = this.allStepProgressList
       }
       this.fetchDispatchDetails()
+      this.fetchGuaranteeList()
     },
 
     confirmRadioValue() {
@@ -534,7 +536,7 @@ export default {
 
       let _status
       if (status == 1) {
-        _status = 3
+        _status = 2
         // this.popFlag = true;
       } else if (status == 3) {
         _status = 1
@@ -557,7 +559,14 @@ export default {
       window.removeEventListener('resize', this.setScaleScreen)
       resetScaleScreen()
     },
-
+    getProgressStatus(progress) {
+      if (progress.status === 2) {
+        // 查询未完成的节点
+        const selectNode = progress.nodeVos?.find(v => !v.nodeStatus || v.nodeStatus === 0)
+        return selectNode ? 3 : progress.status
+      }
+      return progress.status
+    },
     async initData() {
       this.setCurrentTime()
       await this.bindingRoleFunc()
@@ -733,6 +742,24 @@ $steps-bg-color: #2b2d38;
         margin-bottom: 30px;
         overflow: auto;
         padding: 0 12pxs;
+        &.status-0 {
+          background: #545963;
+          border: 1px solid #909399;
+        }
+        &.status-1 {
+          background: $steps-bg-color;
+          border: 1px solid $border-color;
+        }
+        &.status-2 {
+          background: #1b2b24;
+          border: 1px solid $border-color;
+        }
+        &.status-3 {
+          // background: #261b09;
+          // border: 1px solid #E6A23C;
+          background: #2d1111;
+          border: 1px solid #ce1818;
+        }
         &:last-child {
           margin-bottom: 0px;
         }
