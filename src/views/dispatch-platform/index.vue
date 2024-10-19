@@ -297,10 +297,11 @@ export default {
       scaleScreen()
     },
     // 右上角当前时间
-    setCurrentTime() {
+    setCurrentTime(currentTime) {
+      let currentTimeDayjs = currentTime ? dayjs(currentTime) : dayjs()
       this.currentTimer = setInterval(() => {
-        this.currentime =
-          dayjs().format('YYYY-MM-DD') + `  ` + dayjs().format('HH:mm:ss')
+        this.currentime = currentTimeDayjs.format('YYYY-MM-DD') + `  ` + currentTimeDayjs.format('HH:mm:ss')
+        currentTimeDayjs = currentTimeDayjs.add(1, 's')
       }, 1000)
     },
 
@@ -456,6 +457,7 @@ export default {
             if (code === 200) {
               // console.log(data);
               const stepProgressList = data?.infoVoList || []
+              this.setCurrentTime(data.currentTime) // 设置当前时间
               this.trainingName = data?.trainingName || '--'
               this.teamTotal = data?.totalTarinees || 0 // 团队总数
               this.teamCompleted = data?.endedTarinees || 0 // 已完成团队数
@@ -568,7 +570,6 @@ export default {
       return progress.status
     },
     async initData() {
-      this.setCurrentTime()
       await this.bindingRoleFunc()
       this.fetchDispatcherList() // 负责人列表
       // this.fetchGuaranteeList(); //保障人员列表
@@ -717,7 +718,6 @@ $steps-bg-color: #2b2d38;
     .leftWrapper {
       border: 1px solid $border-color;
       width: calc(100% - 20% - 20px);
-
       display: flex;
       flex-direction: column;
       .btn {
@@ -733,6 +733,7 @@ $steps-bg-color: #2b2d38;
       }
 
       .flowwrapper {
+        flex: 1;
         padding: 0 20px 20px;
         overflow: auto;
       }
