@@ -96,7 +96,10 @@ export default {
               this.activityInfo = data
 
               this.taskInfo = data?.topicVos?.filter(
-                (v) => v.answerSwitch !== 2
+                (v, index) => {
+                  v.titleIndex = index
+                  return v.answerSwitch !== 2
+                }
               ) // 培训类不展示 0802佳明通知
             } else {
               Message.warning(msg)

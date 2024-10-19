@@ -8,9 +8,9 @@
       custom-class="creatPop"
     >
       <el-form
+        ref="exanForm"
         :model="tableForm"
         :rules="rules"
-        ref="exanForm"
         label-width="auto"
         class="demo-ruleForm"
       >
@@ -19,17 +19,21 @@
           :data="tableForm.tableData"
           style="width: 100%"
         >
-          <el-table-column label="考题" prop="name"
-            ><template slot-scope="scope">
-              <span>课题{{ numToChinese(scope.$index) }}：</span>
-              {{ scope.row.name }}
-            </template>
+          <el-table-column
+            label="考题"
+            prop="name"
+          ><template slot-scope="scope">
+            <span>课题{{ numToChinese(scope.row.titleIndex) }}：</span>
+            {{ scope.row.name }}
+          </template>
           </el-table-column>
-          <el-table-column label="课题类型" prop="name"
-            ><template slot-scope="scope">
-              <span>课题类型：</span>
-              {{ scope.row.topicTypeName }}
-            </template>
+          <el-table-column
+            label="课题类型"
+            prop="name"
+          ><template slot-scope="scope">
+            <span>课题类型：</span>
+            {{ scope.row.topicTypeName }}
+          </template>
           </el-table-column>
 
           <!-- <el-table-column width="180" label="参训人员" prop="name"
@@ -38,11 +42,14 @@
               {{ scope.row.traineesNum }}人
             </template>
           </el-table-column> -->
-          <el-table-column width="180" label="参与人员" prop="name"
-            ><template slot-scope="scope">
-              <span>参与人员：</span>
-              {{ scope.row.operatorNum }}人
-            </template>
+          <el-table-column
+            width="180"
+            label="参与人员"
+            prop="name"
+          ><template slot-scope="scope">
+            <span>参与人员：</span>
+            {{ scope.row.operatorNum }}人
+          </template>
           </el-table-column>
           <el-table-column label="" prop="time" width="400">
             <template slot-scope="scope">
@@ -58,8 +65,7 @@
                   placeholder="请选择时间"
                   format="yyyy-MM-dd HH:mm"
                   value-format="yyyy-MM-dd HH:mm:ss"
-                >
-                </el-date-picker>
+                />
 
                 <!-- valueFormat: "yyyy-MM-dd HH:mm:ss", -->
               </el-form-item>
@@ -81,25 +87,25 @@
 
 <script>
 export default {
-  name: "",
+  name: '',
   props: {
     visiable: {
-      type: Boolean,
+      type: Boolean
     },
     dataList: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
   data() {
     return {
-      title: "开始考试配置",
+      title: '开始考试配置',
       disabledBtn: true,
       tableForm: { tableData: [{ name: 1 }, { name: 2 }, { name: 2 }] },
       rules: {
-        time: [{ required: true, message: "请选择", trigger: "change" }],
-      },
-    };
+        time: [{ required: true, message: '请选择', trigger: 'change' }]
+      }
+    }
   },
 
   watch: {
@@ -107,52 +113,52 @@ export default {
       handler(nval) {
         if (nval) {
           const _data = nval?.map((v) => {
-            return { ...v, time: null };
-          });
+            return { ...v, time: null }
+          })
 
           this.$nextTick(() => {
-            this.tableForm.tableData = _data;
-          });
+            this.tableForm.tableData = _data
+          })
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
+  },
+  mounted() {
+    this.initData()
   },
 
   methods: {
     initData() {},
     numToChinese(num) {
       const chineseNumbers = [
-        "一",
-        "二",
-        "三",
-        "四",
-        "五",
-        "六",
-        "七",
-        "八",
-        "九",
-        "十",
-      ];
-      return chineseNumbers[num];
+        '一',
+        '二',
+        '三',
+        '四',
+        '五',
+        '六',
+        '七',
+        '八',
+        '九',
+        '十'
+      ]
+      return chineseNumbers[num]
     },
     handleClose() {
-      this.$emit("close", false);
+      this.$emit('close', false)
     },
 
     submit() {
       this.$refs.exanForm.validate((valid) => {
         if (valid) {
-          const data = [...this.tableForm.tableData]; //需要处理？？
-          this.$emit("submitForm", data);
+          const data = [...this.tableForm.tableData] // 需要处理？？
+          this.$emit('submitForm', data)
         }
-      });
-    },
-  },
-  mounted() {
-    this.initData();
-  },
-};
+      })
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
