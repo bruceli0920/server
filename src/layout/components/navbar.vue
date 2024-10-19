@@ -185,7 +185,7 @@
             v-model="loginForm.account"
             tabindex="1"
             placeholder="请输入账号"
-            maxlength="20"
+            maxlength="30"
             class="login-input"
             @keyup.enter.native="handleLogin"
           />
