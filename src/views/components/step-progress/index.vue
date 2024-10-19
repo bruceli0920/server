@@ -190,15 +190,16 @@ export default {
           )
           this.curCodeStatus = curClickNode?.[0]?.nodeStatus
           this.steps = nSteps
+          // 查询是否有节点未完成
+          const selectNode = nSteps.find(v => v.nodeStatus === 0)
           if (this.status == 0) {
             this.curStep = 0
             return
-          } else if (this.status == 2) {
+          } else if (this.status == 2 && !selectNode) {
             // 加个结束的类名
             this.curStep = 10
           } else {
             // 0-未开始；1-进行中；2-已完成
-
             nSteps.map((v, idx) => {
               // console.log(v);
               if (idx == 0) {

@@ -67,7 +67,7 @@
                   </div>
                 </div>
                 <div class="plat">
-                  <div class="platlabel">实训人员：</div>
+                  <div class="platlabel">考生：</div>
                   <div class="platname">{{ progress.account || '--' }}</div>
                 </div>
               </div>
