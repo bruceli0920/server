@@ -96,7 +96,7 @@
                 </div>
                 <div v-else>
                   <el-button
-                    v-if="showSelectSceneBtn"
+                    v-if="item.status == 0"
                     type="primary"
                     size="mini"
                     @click="handleUpdate(item, el)"
