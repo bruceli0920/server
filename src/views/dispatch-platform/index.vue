@@ -309,6 +309,9 @@ export default {
     },
     // 右上角当前时间
     setCurrentTime(currentTime) {
+      if (this.currentTimer) {
+        clearInterval(this.currentTimer)
+      }
       let currentTimeDayjs = currentTime ? dayjs(currentTime) : dayjs()
       this.currentTimer = setInterval(() => {
         this.currentime = currentTimeDayjs.format('YYYY-MM-DD') + `  ` + currentTimeDayjs.format('HH:mm:ss')
@@ -317,11 +320,17 @@ export default {
     },
 
     updateSteps() {
+      if (this.updateStepsTimer) {
+        clearInterval(this.updateStepsTimer)
+      }
       this.updateStepsTimer = setInterval(() => {
         this.fetchDispatchDetails()
       }, 30000)
     },
     updateGuaranteeList() {
+      if (this.BZTimer) {
+        clearInterval(this.BZTimer)
+      }
       this.BZTimer = setInterval(() => {
         if (this.BZTimerFlag) {
           this.fetchGuaranteeList()
@@ -341,7 +350,6 @@ export default {
           this.guaranteeLoading = false
           if (code === 200) {
             this.guaranteeList = this.setGroupGuaranteeList(data)
-            console.log(this.guaranteeList, 'hhhhhhhhh')
           } else {
             Message.warning(msg)
           }
@@ -469,28 +477,26 @@ export default {
       // this.guaranteeLoading = true;
       if (!this.radioValue) return
       const params = { trainingId: this.trainingId, userIds: this.checkList, platform: '', dispatcherType: this.radioValue }
-      if (this.checkList?.length) {
-        getDispatchDetails(params)
-          .then((res) => {
-            const { msg, code, data } = res || {}
-            // this.guaranteeLoading = false;
-            if (code === 200) {
-              // console.log(data);
-              const stepProgressList = data?.infoVoList || []
-              this.setCurrentTime(data.currentTime) // 设置当前时间
-              this.trainingName = data?.trainingName || '--'
-              this.teamTotal = data?.totalTarinees || 0 // 团队总数
-              this.teamCompleted = data?.endedTarinees || 0 // 已完成团队数
-              this.stepProgressList = stepProgressList
-              this.allStepProgressList = stepProgressList
-            } else {
-              Message.warning(msg)
-            }
-          })
-          .catch(() => {
-            // this.guaranteeLoading = false;
-          })
-      }
+      getDispatchDetails(params)
+        .then((res) => {
+          const { msg, code, data } = res || {}
+          // this.guaranteeLoading = false;
+          if (code === 200) {
+            // console.log(data);
+            const stepProgressList = data?.infoVoList || []
+            this.setCurrentTime(data.currentTime) // 设置当前时间
+            this.trainingName = data?.trainingName || '--'
+            this.teamTotal = data?.totalTarinees || 0 // 团队总数
+            this.teamCompleted = data?.endedTarinees || 0 // 已完成团队数
+            this.stepProgressList = stepProgressList
+            this.allStepProgressList = stepProgressList
+          } else {
+            Message.warning(msg)
+          }
+        })
+        .catch(() => {
+          // this.guaranteeLoading = false;
+        })
     },
     // 角色权限
     fetchDispatcherRoleList() {
