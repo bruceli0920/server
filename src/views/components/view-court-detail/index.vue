@@ -297,7 +297,6 @@ export default {
       }
       queryUserCourtDetail(params).then(res => {
         if (res.code == 200) {
-          // console.log(res.data, 'rrrrrrrrrrrrr')
           this.detailInfo = res.data
           // 设置基本信息
           this.detailList.push({ key: 'baseInfo', data: res.data })
@@ -377,6 +376,7 @@ export default {
               return { ...c, key: this.$uuid() }
             })
             this.detailList.push({ key: 'faultInfo', data: chartList, cardList })
+            // this.updateCardList()
           }
           // this.detailList.push({ key: 'faultInfo', data: [], cardList: [
           //     {
@@ -478,6 +478,14 @@ export default {
         return `0${time}`
       }
       return `${time}`
+    },
+    updateCardList() {
+      // 接口请求指标数据
+      this.detailList.forEach(v => {
+        if (v.key === 'faultInfo') {
+          v.cardList = []
+        }
+      })
     }
   }
 }
