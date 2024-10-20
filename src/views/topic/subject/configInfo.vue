@@ -311,22 +311,22 @@ export default {
         path: '/sxktgl/ktpzgl'
       })
       return
-      const params = _.cloneDeep(this.tableData).map((v) => {
-        if (v.answerSwitch !== 2 && !v.sceneIds.length) { return this.$message.error('请给每个课题绑定对应场景！') }
-        return {
-          topicId: v.id || '',
-          sceneIds: v.sceneIds || [],
-          isInjectionFault: v.isInjectionFault
-        }
-      })
-      api.configtopic(params).then((res) => {
-        if (res.code == 200) {
-          this.$message.success(res.msg)
-          this.trainingconfigdetails(this.selectTopic.id)
-        } else {
-          this.$message.error(res.msg)
-        }
-      })
+      // const params = _.cloneDeep(this.tableData).map((v) => {
+      //   if (v.answerSwitch !== 2 && !v.sceneIds.length) { return this.$message.error('请给每个课题绑定对应场景！') }
+      //   return {
+      //     topicId: v.id || '',
+      //     sceneIds: v.sceneIds || [],
+      //     isInjectionFault: v.isInjectionFault
+      //   }
+      // })
+      // api.configtopic(params).then((res) => {
+      //   if (res.code == 200) {
+      //     this.$message.success(res.msg)
+      //     this.trainingconfigdetails(this.selectTopic.id)
+      //   } else {
+      //     this.$message.error(res.msg)
+      //   }
+      // })
     },
     handleAdd(item) {
       this.titleData = 0
@@ -374,7 +374,8 @@ export default {
       if (flag) {
         // 新增或者修改成功
         this.setCatchInfo()
-        this.trainingconfigdetails(this.itemInfo.topicId)
+        this.handleSave(this.selectTopic, true)
+        // this.trainingconfigdetails(this.selectTopic.id)
       }
       this.search = ''
       this.itemInfo = {}
@@ -430,10 +431,10 @@ export default {
     },
     setSelectStyle(topicItem) {
       // 如果是故障注入
-      if (topicItem.topicTypeId === 1) {
-        return (this.radioSelectvalue =
-          this.visibleTestInfo?.sceneIds?.[0] || '')
-      }
+      // if (topicItem.topicTypeId === 1) {
+      //   this.radioSelectvalue = this.visibleTestInfo?.sceneIds?.[0] || ''
+      //   return
+      // }
       // 不是故障注入
       const tableNode = this.$refs?.multipleTable?.getRef()
       this.visibleTestInfo.tableData.forEach((row) => {
@@ -490,7 +491,7 @@ export default {
         }
       })
     },
-    handleSave(item) {
+    handleSave(item, flag) {
       const params = _.cloneDeep([item]).map((v) => {
         return {
           topicId: v.id || '',
@@ -500,7 +501,9 @@ export default {
       })
       api.configtopic(params).then((res) => {
         if (res.code == 200) {
-          this.$message.success(res.msg)
+          if (!flag) {
+            this.$message.success(res.msg)
+          }
           this.trainingconfigdetails(this.selectTopic.id)
         } else {
           this.$message.error(res.msg)

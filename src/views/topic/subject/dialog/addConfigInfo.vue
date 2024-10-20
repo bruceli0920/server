@@ -144,7 +144,8 @@ export default {
     // 关闭弹窗
     closeDialog(flag) {
       this.$refs['ruleForm'].resetFields()
-      this.$emit('closeDialog', flag)
+      const value = flag === true ? flag : false
+      this.$emit('closeDialog', value)
     }
   }
 }
