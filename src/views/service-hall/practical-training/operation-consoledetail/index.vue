@@ -112,6 +112,7 @@ import {
   updateExamContent,
   submitExamContent,
 } from "@/api/console/operation.js";
+import dayjs from 'dayjs';
 
 export default {
   name: "",
@@ -184,7 +185,6 @@ export default {
         this.$nextTick(() => {
           this.info = nval;
         });
-
         if (nval) {
           const {
             currentTime,
@@ -197,7 +197,14 @@ export default {
             this.info.userTopicVo?.status == 2 ||
             this.info.userTopicVo?.status == 4
           ) {
-            this.startBtnShow = false;
+            const studentStartTimeStamp = nval?.studentStartTime ? dayjs(nval?.studentStartTime).valueOf() : 0
+            const trainingStartTimeStamp = dayjs(nval?.trainingStartTime).valueOf()
+            if (studentStartTimeStamp <= trainingStartTimeStamp) {
+              // 如果已经在实训中, 延长了开始考试时间
+              this.startBtnShow = true;
+            } else {
+              this.startBtnShow = false;
+            }
             this.disabledExam = false;
             this.savedisabled = false;
             // if (this.timerForSave) {
@@ -308,11 +315,24 @@ export default {
             this.loading = false;
             if (code === 200) {
               if (!data.userTopicVo) {
+                this.startBtnShow = true;
                 this.setTimerForPage(data);
               } else {
                 this.popPgeShow = false;
                 this.loading = false;
                 this.info = data;
+                if (this.info.userTopicVo?.status == 2 || this.info.userTopicVo?.status == 4) {
+                  const studentStartTimeStamp = data?.studentStartTime ? dayjs(data?.studentStartTime).valueOf() : 0
+                  const trainingStartTimeStamp = dayjs(data?.trainingStartTime).valueOf()
+                  if (studentStartTimeStamp <= trainingStartTimeStamp) {
+                    // 如果已经在实训中, 延长了开始考试时间
+                    this.startBtnShow = true;
+                  } else {
+                    this.startBtnShow = false;
+                  }
+                } else {
+                  this.startBtnShow = true;
+                }
                 this.refreshKey = this.$uuid();
                 // if (data.status == 4) {
                 //   this.$confirm("考试已被终止", "提示", {
@@ -718,7 +738,6 @@ export default {
     },
     // 提交成功回调提示
     submitSuccessBack() {
-      debugger;
       this.$confirm("提交成功", "提示", {
         confirmButtonText: "确认",
         cancelButtonText: "取消",
