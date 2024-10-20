@@ -14,7 +14,12 @@
       >
         <template v-slot:icon>
           <i
+            v-if="step.nodeCode <= curStep"
             class="el-icon-check"
+            @click="handleClick(step.hasRight, step)"
+          />
+          <i
+            v-if="step.nodeCode <= curStep"
             @click="handleClick(step.hasRight, step)"
           />
         </template>

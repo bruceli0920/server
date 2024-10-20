@@ -30,15 +30,21 @@
     <div class="content">
       <div class="leftWrapper">
         <div class="btn">
+          <div class="btn-item">
+            <el-button
+              type="primary"
+              :disabled="radioValue !== 1"
+              @click="handlePop"
+            >团队列表</el-button>
+            <div class="btn-desc">
+              <span class="btn-desc-item">总团队数：{{ teamTotal }}</span>
+              <span class="btn-desc-item">已完成团队数：{{ teamCompleted }}</span>
+            </div>
+          </div>
           <el-button
             type="primary"
-            :disabled="radioValue !== 1"
-            @click="handlePop"
-          >团队列表</el-button>
-          <div class="btn-desc">
-            <span class="btn-desc-item">总团队数：{{ teamTotal }}</span>
-            <span class="btn-desc-item">已完成团队数：{{ teamCompleted }}</span>
-          </div>
+            @click="handleRefresh"
+          >刷 新</el-button>
         </div>
         <div class="flowwrapper">
           <div
@@ -626,6 +632,9 @@ export default {
       })
       return arr.sort((a, b) => a.sortIndex - b.sortIndex)
     },
+    handleRefresh() {
+      this.fetchDispatchDetails()
+    },
     async initData() {
       await this.bindingRoleFunc()
       this.fetchDispatcherList() // 负责人列表
@@ -778,14 +787,26 @@ $steps-bg-color: #2b2d38;
       display: flex;
       flex-direction: column;
       .btn {
-        padding: 20px 20px 10px 20px;
+        padding: 20px 24px 10px 20px;
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        .btn-item {
+          display: flex;
+          align-items: center;
+        }
         .btn-desc {
           margin-left: 20px;
           .btn-desc-item {
             margin-right: 32px;
           }
+        }
+        ::v-deep .el-button--primary.is-disabled,
+        ::v-deep .el-button--primary.is-disabled:hover,
+        ::v-deep .el-button--primary.is-disabled:focus,
+        ::v-deep .el-button--primary.is-disabled:active {
+          background-color: #C0C4CC;
+          border-color: #C0C4CC;
         }
       }
 
