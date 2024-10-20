@@ -432,9 +432,10 @@ export default {
     openDialog() {
       this.dialogVisible = true
     },
-    closeDialog(flag) {
-      console.log(flag, 'flag')
-      if (flag) {
+    closeDialog(data) {
+      if (data.account && data.password) {
+        this.onLogin(data)
+      } else if (data.account) {
         this.dialogVisible = false
         this.loginOutUser()
         if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
@@ -490,11 +491,15 @@ export default {
       })
     },
 
-    async onLogin() {
+    async onLogin(data) {
       const params = {
         account: this.loginForm?.account || '',
         // password: encrypt(this.loginForm?.password || ""), // 加密
         password: this.loginForm?.password || ''
+      }
+      if (data) {
+        params.account = data.account
+        params.password = data.password
       }
       try {
         const res = await login(params)

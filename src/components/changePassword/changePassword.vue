@@ -211,13 +211,12 @@ export default {
   methods: {
     // 关闭弹窗
     handleClose(val) {
-      if (val.account) {
-        if (this.$refs['ruleForm']) this.$refs['ruleForm'].resetFields()
-        this.$emit('closeDialog', true)
-      } else {
-        if (this.$refs['ruleForm']) this.$refs['ruleForm'].resetFields()
-        this.$emit('closeDialog', false)
+      const params = {
+        account: val.account || '',
+        password: val.newPassword || ''
       }
+      if (this.$refs['ruleForm']) this.$refs['ruleForm'].resetFields()
+      this.$emit('closeDialog', params)
     },
     // 提交数据
     submitForm() {
@@ -235,10 +234,16 @@ export default {
       // data.password = encrypt(data.password) 加密
       data.account = this.peoplePhone
       data.oldPassword = this.oldPassword
+      debugger
       const { code, msg } = await updatePwd(data)
       if (code === 200) {
         this.$message.success('密码修改成功')
-        this.handleClose(this.ruleForm)
+        console.log(this.ruleForm, '密码修改成功')
+        const params = {
+          account: this.peoplePhone,
+          newPassword: this.ruleForm.newPassword
+        }
+        this.handleClose(params)
       } else {
         this.$message.error(msg)
       }
