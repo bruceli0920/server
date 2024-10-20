@@ -140,7 +140,7 @@
               <div class="valueWrap">
                 <div class="valueItem">
                   <div class="cuber" />
-                  <div class="name">{{ guarantee.dispatchRoleName }}：</div>
+                  <div class="titleName">{{ guarantee.dispatchRoleName }}：</div>
                   <div class="name">{{ guarantee.userName }}</div>
                   <div class="phone">{{ guarantee.phone }}</div>
                 </div>
@@ -331,7 +331,7 @@ export default {
       }
       this.updateStepsTimer = setInterval(() => {
         this.fetchDispatchDetails()
-      }, 30000)
+      }, 5000)
     },
     updateGuaranteeList() {
       if (this.BZTimer) {
@@ -343,7 +343,7 @@ export default {
         } else {
           // this.bindingRoleFunc();
         }
-      }, 30000)
+      }, 5000)
     },
 
     // 获取保障人员列表getGuaranteeList
@@ -783,7 +783,7 @@ $steps-bg-color: #2b2d38;
     position: relative;
     .leftWrapper {
       border: 1px solid $border-color;
-      width: calc(100% - 20% - 20px);
+      width: calc(100% - 22% - 20px);
       display: flex;
       flex-direction: column;
       .btn {
@@ -902,7 +902,7 @@ $steps-bg-color: #2b2d38;
     }
     .rightWrapper {
       border: 1px solid $border-color;
-      width: 20%;
+      width: 22%;
       min-width: 320px;
       .title {
         padding: 16px 20px;
@@ -938,6 +938,7 @@ $steps-bg-color: #2b2d38;
             // margin-right: 12px;
           }
           .valueWrap {
+            width: 100%;
             .valueItem {
               display: flex;
               align-items: center;
@@ -948,8 +949,20 @@ $steps-bg-color: #2b2d38;
                 background: #09b28e;
                 margin-right: 8px;
               }
+              .titleName {
+                margin-right: 12px;
+                width: 32%;
+                white-space: nowrap;
+              }
               .name {
                 margin-right: 12px;
+                width: 32%;
+                white-space: nowrap;
+                text-align: center;
+              }
+              .phone {
+                width: 30%;
+                white-space: nowrap;
               }
             }
           }
