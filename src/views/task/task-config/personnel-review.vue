@@ -41,7 +41,7 @@
           :column-config="columnConfig"
           :table-fileds="tableFileds"
           :data="tableData"
-          height="400px"
+          height="100%"
           @selection-change="handleSelectChange"
         >
           <template #isJudge="scoped">
@@ -575,14 +575,19 @@ export default {
 .container {
   height: 100%;
   padding: 0 24px;
-  overflow: auto;
+  overflow: hidden;
 }
 .personnel-review {
-  // height: 100%;
-  // overflow: hidden;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   .personnel-review-content {
     border-top: 1px solid #666666;
     flex: 1;
+    ::v-deep .ex-table {
+      height: calc(100% - 80px);
+    }
     ::v-deep .el-table {
       max-height: none !important;
     }
