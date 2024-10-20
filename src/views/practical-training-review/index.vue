@@ -595,18 +595,18 @@ $background-main-color: #0f837a;
                         width: 28px;
                         height: 28px;
                         border-radius: 50%;
-                        color: #09B28E;
-                        border: 1px solid #09B28E;
+                        border: 1px solid #cec7c7;
+                        color: #cec7c7;
                         font-size: 12px;
                         cursor: pointer;
                         &:hover {
-                            border: 1px solid #ffffff;
-                            color: #ffffff;
-                            transform: calc(1.1);
+                          color: #09B28E;
+                          border: 1px solid #09B28E;
+                          transform: calc(1.1);
                         }
                         &.is-actived {
-                            border: 1px solid #ffffff;
-                            color: #ffffff;
+                          color: #09B28E;
+                          border: 1px solid #09B28E;
                         }
                     }
                     .item-spacing {
