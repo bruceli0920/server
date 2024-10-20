@@ -405,6 +405,7 @@ export default {
       } else {
         this.stepProgressList = this.allStepProgressList
       }
+      this.stepProgressList = this.sortList(this.stepProgressList)
       this.fetchDispatchDetails()
       this.fetchGuaranteeList()
     },
@@ -489,6 +490,7 @@ export default {
             this.teamTotal = data?.totalTarinees || 0 // 团队总数
             this.teamCompleted = data?.endedTarinees || 0 // 已完成团队数
             this.stepProgressList = stepProgressList
+            this.stepProgressList = this.sortList(this.stepProgressList)
             this.allStepProgressList = stepProgressList
           } else {
             Message.warning(msg)
@@ -596,6 +598,33 @@ export default {
         return selectNode ? 3 : progress.status
       }
       return progress.status
+    },
+    sortList(list) {
+      const arr = list.map(v => {
+        let sortIndex = 9
+        // 进行中
+        if (v.status === 1) {
+          sortIndex = 1
+        }
+        // 待开始
+        if (v.status === 0) {
+          sortIndex = 2
+        }
+        if (v.status === 2) {
+          const selectNode = v.nodeVos?.find(v => v.nodeStatus === 0)
+          if (selectNode) {
+            // 紧急停止的
+            sortIndex = 3
+          } else {
+            sortIndex = 4
+          }
+        }
+        if (v.status === 3) {
+          sortIndex = 9
+        }
+        return { ...v, sortIndex }
+      })
+      return arr.sort((a, b) => a.sortIndex - b.sortIndex)
     },
     async initData() {
       await this.bindingRoleFunc()
