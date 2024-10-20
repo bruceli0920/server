@@ -627,6 +627,8 @@ export default {
       if (this.nowRoleId == 16) return this.$router.push('/sxfwdt/wdsx/sxczt')
       // 观摩人员
       if (this.nowRoleId == 17) return this.$router.push('/sxfwdt/gst')
+      // 调度员角色
+      if (this.nowRoleId == 18) return this.$router.push('/sxfwdt/wdsx/dispatchplatformList')
       if (isLogin) {
         this.$router.push('/')
       } else {
