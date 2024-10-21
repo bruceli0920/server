@@ -23,9 +23,11 @@
         </template>
         <template #buttonSlot="{ row }">
           <div class="button-group">
-            <el-button size="mini" type="text" @click="goNext(row)"
-              >进入</el-button
-            >
+            <el-button
+              size="mini"
+              type="text"
+              @click="goNext(row)"
+            >进入</el-button>
           </div>
         </template>
       </ex-table>
@@ -34,19 +36,19 @@
 </template>
 
 <script>
-import { tableFileds } from "./data.js";
-import { Message } from "element-ui";
-import { mapGetters } from "vuex";
-import { formatTimee } from "@/utils/index";
+import { tableFileds } from './data.js'
+import { Message } from 'element-ui'
+import { mapGetters } from 'vuex'
+import { formatTimee } from '@/utils/index'
 
 import {
   getScoringtables,
   getOperateConsoleList,
-  getOperateConsoleDetail,
-} from "@/api/console/scores.js";
+  getOperateConsoleDetail
+} from '@/api/console/scores.js'
 
 export default {
-  name: "",
+  name: '',
   components: {},
   data() {
     return {
@@ -55,80 +57,80 @@ export default {
       tableFileds: tableFileds,
       tableData: [],
       columnConfig: {
-        minWidth: "180",
+        minWidth: '180'
       },
       pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50],
+        pageSizes: [10, 20, 30, 40, 50]
       },
-      total: 100,
+      total: 0,
       pageInfo: {
         pageSize: 10,
-        currentPage: 1,
+        currentPage: 1
       },
       creatVisible: false,
-      popType: "",
+      popType: '',
       submitLoading: false,
-      curRow: {},
-    };
+      curRow: {}
+    }
   },
   computed: {
     ...mapGetters([
-      "userOrgName",
-      "userName",
-      "nowRoleId",
-      "userOrgId",
-      "userId",
-    ]),
+      'userOrgName',
+      'userName',
+      'nowRoleId',
+      'userOrgId',
+      'userId'
+    ])
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   methods: {
     initData() {
-      this.getTableList();
+      this.getTableList()
     },
     getTableList() {
-      this.loading = true;
+      this.loading = true
       // this.loading = false;
       // return;
-      const { currentPage, pageSize } = this.pageInfo;
+      const { currentPage, pageSize } = this.pageInfo
       getScoringtables({
         userId: this.userId,
         roleId: this.nowRoleId,
         pageSize,
-        pageNum: currentPage,
+        pageNum: currentPage
       })
         .then((res) => {
-          const { msg, code, data } = res || {};
-          this.loading = false;
+          const { msg, code, data } = res || {}
+          this.loading = false
           if (code === 200) {
-            this.tableData = data?.list || [];
-            this.total = data.total;
+            this.tableData = data?.list || []
+            this.total = data.total
           } else {
-            Message.warning(msg);
+            Message.warning(msg)
           }
         })
         .catch((err) => {
-          this.loading = false;
-        });
+          this.loading = false
+        })
     },
     handlePageChange() {
-      this.getTableList();
+      this.getTableList()
     },
     goNext(row) {
       this.$router.push({
-        path: "/sxfwdt/wdsx/sxpft",
+        path: '/sxfwdt/wdsx/sxpft',
         query: {
           topicIds:
             row.topicIds?.length >= 1
-              ? row.topicIds.join(",")
+              ? row.topicIds.join(',')
               : row.topicIds?.[0],
-          trainingId: row.id,
-        },
-      });
-    },
-  },
-};
+          trainingId: row.id
+        }
+      })
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .roles-management {

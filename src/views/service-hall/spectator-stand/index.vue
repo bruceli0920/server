@@ -59,8 +59,8 @@ import api from '@/api/console/index.js'
 
 import { getActivitiesList } from '@/api/activityAudit.js'
 import {
-  queryPracticeStatus,
-} from "@/api/console/operation.js";
+  queryPracticeStatus
+} from '@/api/console/operation.js'
 
 export default {
   name: '',
@@ -78,7 +78,7 @@ export default {
       pageConfig: {
         pageSizes: [10, 20, 30, 40, 50]
       },
-      total: 100,
+      total: 0,
       pageInfo: {
         pageSize: 10,
         currentPage: 1
@@ -141,16 +141,16 @@ export default {
     },
     // 进入观赛大屏
     async goSpectatorStand(row) {
-        const params = {
-            trainingId: row.id,
-        };
-        const res = await queryPracticeStatus(params);
-        if (res.code == 200) {
-            window.open(`/sxgst?trainingId=${row.id}`, "_blank");
-        } else {
-            Message.warning(res.msg);
-        }
-    },
+      const params = {
+        trainingId: row.id
+      }
+      const res = await queryPracticeStatus(params)
+      if (res.code == 200) {
+        window.open(`/sxgst?trainingId=${row.id}`, '_blank')
+      } else {
+        Message.warning(res.msg)
+      }
+    }
   }
 }
 </script>

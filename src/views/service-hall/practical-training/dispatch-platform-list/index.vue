@@ -98,7 +98,7 @@ export default {
       pageConfig: {
         pageSizes: [10, 20, 30, 40, 50]
       },
-      total: 100,
+      total: 0,
       pageInfo: {
         pageSize: 10,
         currentPage: 1
