@@ -488,9 +488,66 @@ export default {
       this.intervalTimeCount = setInterval(() => {
         queryIndexApi().then(res => {
           if (res.code === 200) {
-            this.detailList.forEach(v => {
-              if (v.key === 'faultInfo') {
-                v.cardList = res.data
+            this.detailList.forEach(t => {
+              if (t.key === 'sceneInfo') {
+                t.data = res.data?.sceneList
+              }
+              if (t.key === 'faultInfo') {
+                t.cardList = (res.data?.stateCards || []).map(c => {
+                  return { ...c, key: this.$uuid() }
+                })
+                t.data = res.data?.lineCharts.map(v => {
+                  const chartOptions = _.cloneDeep(this.chartOptions)
+                  chartOptions.key = this.$uuid()
+                  chartOptions.title.text = v.title
+                  //   platform 1-阿里 2-华为
+                  if (res.data?.platform == 2) {
+                    // 华为返回图图表数据
+                    chartOptions.xAxis.data = []
+                    chartOptions.series = []
+                    chartOptions.legend.data = []
+                    v.data.forEach(d => {
+                      const formatTime = d.datetime ? dayjs(d.datetime).format('HH:mm') : '00:00'
+                      chartOptions.xAxis.data.push(formatTime)
+                      d.charts?.forEach((v, index) => {
+                        if (chartOptions.series[index]) {
+                          chartOptions.series[index].data.push(v.value)
+                        } else {
+                          const seriesItem = _.cloneDeep(this.chartOptions.series[0]) // 指标数据设置
+                          // 设置图例
+                          const legendItem = {
+                            name: v.key,
+                            icon: 'circle',
+                            textStyle: {
+                              color: lineColor[index],
+                              fontSize: '10px'
+                            },
+                            itemHeight: 1
+                          }
+                          chartOptions.legend.data.push(legendItem)
+                          seriesItem.name = v.key
+                          // 设置折线数据
+                          seriesItem.data.push(v.value)
+                          // 设置折线颜色
+                          seriesItem.itemStyle.color = lineColor[index]
+                          // 设置折线区域颜色
+                          seriesItem.areaStyle.color = lineColor[index]
+                          // 设置折线颜色
+                          seriesItem.lineStyle.color = lineColor[index]
+                          chartOptions.series.push(seriesItem)
+                        }
+                      })
+                    })
+                  } else {
+                    // 阿里返回图表数据
+                    chartOptions.xAxis.data = v.data.map(d => {
+                      const formatTime = d.datetime ? dayjs(d.datetime).format('HH:mm') : '00:00'
+                      return formatTime
+                    })
+                    chartOptions.series[0].data = v.data.map(d => d.value)
+                  }
+                  return chartOptions
+                })
               }
             })
           }
