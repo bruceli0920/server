@@ -126,7 +126,7 @@
 </template>
 
 <script>
-import { queryUserCourtDetail } from '@/api/task'
+import { queryUserCourtDetail, queryIndexApi } from '@/api/task'
 import LineChart from '@/components/line-chart'
 import dayjs from 'dayjs'
 import _ from 'lodash'
@@ -260,7 +260,8 @@ export default {
         }
       },
       setIntervalNum: null,
-      currentTotalTime: '00:00:00'
+      currentTotalTime: '00:00:00',
+      intervalTimeCount: null
     }
   },
   computed: {
@@ -282,6 +283,9 @@ export default {
   beforeDestroy() {
     if (this.setIntervalNum) {
       clearInterval(this.setIntervalNum)
+    }
+    if (this.intervalTimeCount) {
+      clearInterval(this.intervalTimeCount)
     }
   },
   methods: {
@@ -481,11 +485,17 @@ export default {
     },
     updateCardList() {
       // 接口请求指标数据
-      this.detailList.forEach(v => {
-        if (v.key === 'faultInfo') {
-          v.cardList = []
-        }
-      })
+      this.intervalTimeCount = setInterval(() => {
+        queryIndexApi().then(res => {
+          if (res.code === 200) {
+            this.detailList.forEach(v => {
+              if (v.key === 'faultInfo') {
+                v.cardList = res.data
+              }
+            })
+          }
+        })
+      }, 30000)
     }
   }
 }

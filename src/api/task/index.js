@@ -41,7 +41,6 @@ export function releaseTopic(data) {
   })
 }
 
-
 // 活动人员配置
 export function traineesStaffing(params) {
   return request({
@@ -191,7 +190,7 @@ export function batchAddActivityPersonnel(data) {
   return request({
     url: `/trainees/importTrainees`,
     method: 'post',
-    data,
+    data
   })
 }
 
@@ -200,7 +199,7 @@ export function removeActivityPersonnel(params) {
   return request({
     url: `/trainingSupport/removeSupports`,
     method: 'get',
-    params,
+    params
   })
 }
 
@@ -209,7 +208,7 @@ export function topicconfigsubmit(data) {
   return request({
     url: `/topic/topicconfigsubmit`,
     method: 'post',
-    data,
+    data
   })
 }
 // 模糊查询人员-单位和姓名
@@ -217,7 +216,7 @@ export function selectTraineesFormUser(params) {
   return request({
     url: `/trainees/selectTraineesFormUser`,
     method: 'get',
-    params,
+    params
   })
 }
 
@@ -234,7 +233,7 @@ export function importQuestions(data) {
   return request({
     url: `/questions/importQuestions `,
     method: 'post',
-    data,
+    data
   })
 }
 
@@ -244,7 +243,7 @@ export function exportTrainingSupport(params) {
     url: `/trainingSupport/exportTrainingSupport`,
     method: 'get',
     params,
-    responseType: 'blob',
+    responseType: 'blob'
   })
 }
 
@@ -253,7 +252,7 @@ export function importTraineesSupport(data) {
   return request({
     url: `/trainingSupport/importTraineesSupport `,
     method: 'post',
-    data,
+    data
   })
 }
 
@@ -262,11 +261,11 @@ export function selectSuppoutUsers(params) {
   return request({
     url: `/trainingSupport/selectSuppoutUsers`,
     method: 'get',
-    params,
+    params
   })
 }
 
-// 培训资料上传 data = { 
+// 培训资料上传 data = {
 //   df:C:\Users\4621223471\Downloads\考试答案[79, 80].pdf （pdf路径）
 //   trainingId:1   （活动id  int类型）
 //   topicId:1   （课题id  int类型）
@@ -276,7 +275,7 @@ export function uploadTrainFiles(data) {
   return request({
     url: `/file/upload`,
     method: 'post',
-    data,
+    data
   })
 }
 
@@ -300,6 +299,14 @@ export function deleteTrainFiles(data) {
   return request({
     url: `/file/deleteFiles `,
     method: 'post',
-    data,
+    data
+  })
+}
+// 大屏指标详情查询
+export function queryIndexApi(data) {
+  return request({
+    url: `/file/deleteFiles `,
+    method: 'post',
+    data
   })
 }
