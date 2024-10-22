@@ -30,7 +30,7 @@
       <div class="main-right">
         <!-- 基本信息 -->
         <template v-for="item,index in detailList">
-          <div v-if="item.key === 'baseInfo'" :key="index" class="item-info" :class="[`item-info-${rightInfoLength}`, `basic-info-${rightInfoLength}`]">
+          <div v-if="item.key === 'baseInfo'" :key="item.refreshKey" class="item-info" :class="[`item-info-${rightInfoLength}`, `basic-info-${rightInfoLength}`]">
             <div class="info-title">人员信息</div>
             <div class="info-content">
               <el-row class="list-item-row">
@@ -74,7 +74,7 @@
             </div>
           </div>
           <!-- 场景信息 -->
-          <div v-else-if="item.key === 'sceneInfo'" :key="index" class="item-info" :class="[`item-info-${rightInfoLength}`, `scene-info-${rightInfoLength}`]">
+          <div v-else-if="item.key === 'sceneInfo'" :key="item.refreshKey" class="item-info" :class="[`item-info-${rightInfoLength}`, `scene-info-${rightInfoLength}`]">
             <div class="info-title">运营场景</div>
             <div class="info-content">
               <!-- sceneStatusCode 0-未开始 1-进行中 2-已完成 -->
@@ -85,7 +85,7 @@
             </div>
           </div>
           <!-- 故障信息 -->
-          <div v-else-if="item.key === 'faultInfo'" :key="index" class="item-info" :class="[`item-info-${rightInfoLength}`, `fault-info-${rightInfoLength}`]">
+          <div v-else-if="item.key === 'faultInfo'" :key="item.refreshKey" class="item-info" :class="[`item-info-${rightInfoLength}`, `fault-info-${rightInfoLength}`]">
             <div class="info-title">故障场景</div>
             <div class="info-content">
               <template v-for="card in item.cardList">
@@ -261,7 +261,8 @@ export default {
       },
       setIntervalNum: null,
       currentTotalTime: '00:00:00',
-      intervalTimeCount: null
+      intervalTimeCount: null,
+      tiemOutNum: null
     }
   },
   computed: {
@@ -287,6 +288,9 @@ export default {
     if (this.intervalTimeCount) {
       clearInterval(this.intervalTimeCount)
     }
+    if (this.tiemOutNum) {
+      clearTimeout(this.tiemOutNum)
+    }
   },
   methods: {
     initData() {
@@ -303,10 +307,10 @@ export default {
         if (res.code == 200) {
           this.detailInfo = res.data
           // 设置基本信息
-          this.detailList.push({ key: 'baseInfo', data: res.data })
+          this.detailList.push({ key: 'baseInfo', data: res.data, refreshKey: this.$uuid() })
           // 设置场景信息
           if (res.data?.sceneList && res.data?.sceneList.length) {
-            this.detailList.push({ key: 'sceneInfo', data: res.data?.sceneList })
+            this.detailList.push({ key: 'sceneInfo', data: res.data?.sceneList, refreshKey: this.$uuid() })
           }
           // 设置折线图
           if (res.data?.lineCharts && res.data?.lineCharts?.length) {
@@ -379,8 +383,13 @@ export default {
             const cardList = (res.data?.stateCards || []).map(c => {
               return { ...c, key: this.$uuid() }
             })
-            this.detailList.push({ key: 'faultInfo', data: chartList, cardList })
-            // this.updateCardList()
+            this.detailList.push({ key: 'faultInfo', data: chartList, cardList, refreshKey: this.$uuid() })
+            // 过30秒开始定时刷新指标
+            if (this.tiemOutNum) clearTimeout(this.this.tiemOutNum)
+            this.tiemOutNum = setTimeout(() => {
+              this.updateCardList()
+              clearTimeout(this.tiemOutNum)
+            }, 30000)
           }
           // this.detailList.push({ key: 'faultInfo', data: [], cardList: [
           //     {
@@ -484,13 +493,21 @@ export default {
       return `${time}`
     },
     updateCardList() {
+      const { data } = this
+      const params = {
+        trainingId: data.trainingId || '',
+        topicId: data.topicId || '',
+        userId: data.userId || ''
+      }
+      if (this.intervalTimeCount) clearInterval(this.intervalTimeCount)
       // 接口请求指标数据
       this.intervalTimeCount = setInterval(() => {
-        queryIndexApi().then(res => {
+        queryIndexApi(params).then(res => {
           if (res.code === 200) {
             this.detailList.forEach(t => {
               if (t.key === 'sceneInfo') {
                 t.data = res.data?.sceneList
+                t.refreshKey = this.$uuid()
               }
               if (t.key === 'faultInfo') {
                 t.cardList = (res.data?.stateCards || []).map(c => {
@@ -548,6 +565,7 @@ export default {
                   }
                   return chartOptions
                 })
+                t.refreshKey = this.$uuid()
               }
             })
           }

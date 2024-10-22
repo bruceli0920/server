@@ -303,10 +303,10 @@ export function deleteTrainFiles(data) {
   })
 }
 // 大屏指标详情查询
-export function queryIndexApi(data) {
+export function queryIndexApi(params) {
   return request({
-    url: `/file/deleteFiles `,
-    method: 'post',
-    data
+    url: `/observation/queryIndexData`,
+    method: 'get',
+    params
   })
 }
