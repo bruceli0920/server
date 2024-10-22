@@ -30,17 +30,22 @@
           <!-- 场景基本信息 -->
           <div class="basic-info">
             <div class="basic-info-left">
-              <el-row class="basic-item">
-                实验场景名称：{{ data.name || '' }}
+              <el-row class="basic-item row-one">
+                <div class="item-info">实验场景名称：{{ data.name || '' }}</div>
+                <div>
+                  <el-button type="primary" @click="handleBatchAddQuestion">批量导入</el-button>
+                  <el-button type="primary" @click="handleAddQuestion">新增题目</el-button>
+                </div>
               </el-row>
-              <el-row class="basic-item">
-                实验场景介绍：{{ data.introdution || '' }}
+              <el-row class="basic-item row-two">
+                <span>实验场景介绍：</span>
+                <span class="item-info-value">{{ data.introdution || '' }}</span>
               </el-row>
             </div>
-            <div class="basic-info-right">
+            <!-- <div class="basic-info-right">
               <el-button type="primary" @click="handleBatchAddQuestion">批量导入</el-button>
               <el-button type="primary" @click="handleAddQuestion">新增题目</el-button>
-            </div>
+            </div> -->
           </div>
           <!-- 题目内容 -->
           <div v-if="shortAnswerList.length" class="question-content">
@@ -367,9 +372,30 @@ export default {
             .basic-info-left {
                 flex: 1;
                 .basic-item {
-                    height: 32px;
                     line-height: 32px;
                     font-size: 16px;
+                    .item-info {
+                      width: calc(100% - 210px);
+                      overflow: hidden;
+                      white-space: nowrap;
+                      text-overflow: ellipsis;
+                    }
+                    .item-info-value {
+                      flex: 1;
+                      font-size: 16px;
+                      line-height: 24px;
+                    }
+                }
+                .row-one {
+                  height: 36px;
+                  display: flex;
+                  justify-content: space-between;
+                }
+                .row-two {
+                  min-height: 36px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: baseline;
                 }
             }
             .basic-info-right {

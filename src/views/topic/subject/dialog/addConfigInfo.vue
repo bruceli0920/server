@@ -15,8 +15,8 @@
       <el-form-item label="场景名称：" prop="name">
         <el-input v-model="form.name" :disabled="isInjectionFault === 1" placeholder="请输入名称" />
       </el-form-item>
-      <el-form-item label="简介：" prop="introdution">
-        <el-input v-model="form.introdution" type="textarea" />
+      <el-form-item label="场景简介：" prop="introdution">
+        <el-input v-model="form.introdution" type="textarea" maxlength="500" show-word-limit :autosize="{ minRows: 4, maxRows: 6 }" />
       </el-form-item>
       <el-form-item label="课题分类：" prop="topicTypeName" class="item">
         <el-input v-model="form.topicTypeName" disabled />
