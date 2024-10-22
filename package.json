@@ -24,16 +24,20 @@
     "gm-crypt": "0.0.2",
     "js-cookie": "2.2.0",
     "lodash": "^4.17.21",
+    "mux.js": "^6.3.0",
     "normalize.css": "7.0.0",
     "nprogress": "0.2.0",
     "path-to-regexp": "2.4.0",
     "screenfull": "^5.1.0",
     "uuid": "^9.0.1",
+    "video.js": "^8.18.1",
+    "videojs-contrib-hls": "^5.15.0",
+    "videojs-flash": "^2.2.1",
     "vue": "2.6.10",
+    "vue-drag-resize": "^1.5.4",
     "vue-router": "3.0.6",
     "vuex": "3.1.0",
-    "wangeditor": "^4.7.15",
-    "vue-drag-resize": "^1.5.4"
+    "wangeditor": "^4.7.15"
   },
   "devDependencies": {
     "@vue/cli-plugin-babel": "4.4.4",
