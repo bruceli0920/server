@@ -281,7 +281,7 @@ export default {
           }
         })
         this.currentCollapseId = id || this.tableData?.[0]?.id || ''
-        this.handleCollapseChange(this.currentCollapseId)
+        this.handleCollapseChange(this.currentCollapseId, true)
       }
     },
     initData() {
@@ -290,7 +290,11 @@ export default {
     handleBack() {
       this.$router.go(-1)
     },
-    handleCollapseChange(arg) {
+    handleCollapseChange(arg, flag) {
+      if (flag) {
+        this.selectTopic = this.tableData.find((v) => v.id === arg)
+        return
+      }
       this.tableData.forEach((s) => {
         const cacheTopic = this.cacheTableData.find((v) => v.id === s.id)
         if (cacheTopic) {
@@ -369,13 +373,17 @@ export default {
         })
       })
     },
-    closeDialog(flag) {
+    closeDialog(data) {
       this.dialogVisible = !this.dialogVisible
-      if (flag) {
+      if (data.type === 'update') {
         // 新增或者修改成功
         this.setCatchInfo()
         this.handleSave(this.selectTopic, true)
         // this.trainingconfigdetails(this.selectTopic.id)
+      } else if (data.type === 'add') {
+        // 新增或者修改成功
+        this.setCatchInfo()
+        this.trainingconfigdetails(this.selectTopic.id)
       }
       this.search = ''
       this.itemInfo = {}

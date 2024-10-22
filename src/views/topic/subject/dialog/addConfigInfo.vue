@@ -103,7 +103,7 @@ export default {
       const { code, msg } = await api.addscene(this.form)
       if (code == 200) {
         this.$message.success(msg)
-        this.closeDialog(true)
+        this.closeDialog('add')
         this.$emit('on-update', this.form)
       } else {
         this.$message.error(msg)
@@ -135,17 +135,20 @@ export default {
       const { msg, code } = await api.updatescene(this.form)
       if (code === 200) {
         this.$message.success(msg)
-        this.closeDialog(true)
+        this.closeDialog('update')
         this.$emit('on-update', this.form)
       } else {
         this.$message.error(msg)
       }
     },
     // 关闭弹窗
-    closeDialog(flag) {
+    closeDialog(data) {
       this.$refs['ruleForm'].resetFields()
-      const value = flag === true ? flag : false
-      this.$emit('closeDialog', value)
+      if (typeof data === 'function') {
+        this.$emit('closeDialog', { type: 'close' })
+      } else {
+        this.$emit('closeDialog', { type: data || 'close' })
+      }
     }
   }
 }
