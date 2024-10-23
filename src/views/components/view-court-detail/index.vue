@@ -11,9 +11,10 @@
     <div class="main">
       <div class="main-left">
         <div class="main-left-header">
-          <div>视屏操作按钮</div>
+          <el-button class="btn-item" :class="{actived: selectBtnType === 1}" @click="selectBtnType = 1">堡垒机</el-button>
+          <el-button class="btn-item" :class="{actived: selectBtnType === 2}" @click="selectBtnType = 2">操作桌面</el-button>
         </div>
-        <div class="main-left-content">
+        <div v-if="selectBtnType === 1" class="main-left-content">
           <iframe
             v-if="detailInfo.url"
             class="content-iframe"
@@ -22,6 +23,28 @@
             webkitallowfullscreen
             mozallowfullscreen
           />
+          <div v-else class="content-empty">
+            暂无视频
+          </div>
+        </div>
+        <div v-if="selectBtnType === 2" class="main-left-content">
+          <div v-if="isPlayerError" class="player-error" @click="handleReload">取流失败，请稍后再试</div>
+          <MediaPlayer
+            v-if="detailInfo.desktopUrl"
+            id="videoPlayer"
+            ref="MediaPlayerRef"
+            :config="{controls: true}"
+            :src="detailInfo.desktopUrl"
+            @on-error="handlePlayerError"
+          />
+          <!-- <MediaPlayer
+            v-if="true"
+            id="videoPlayer"
+            ref="MediaPlayerRef"
+            :config="{fluid: true}"
+            src="/live/al-tuandui-001/index.m3u8"
+            @on-error="handlePlayerError"
+          /> -->
           <div v-else class="content-empty">
             暂无视频
           </div>
@@ -128,6 +151,7 @@
 <script>
 import { queryUserCourtDetail, queryIndexApi } from '@/api/task'
 import LineChart from '@/components/line-chart'
+import MediaPlayer from '@/views/components/media-player'
 import dayjs from 'dayjs'
 import _ from 'lodash'
 
@@ -143,7 +167,7 @@ const lineColor = [
 ]
 export default {
   name: 'ViewCourtDetail',
-  components: { LineChart },
+  components: { LineChart, MediaPlayer },
   props: {
     value: {
       type: Boolean,
@@ -262,7 +286,9 @@ export default {
       setIntervalNum: null,
       currentTotalTime: '00:00:00',
       intervalTimeCount: null,
-      tiemOutNum: null
+      tiemOutNum: null,
+      selectBtnType: 1,
+      isPlayerError: false
     }
   },
   computed: {
@@ -571,6 +597,14 @@ export default {
           }
         })
       }, 30000)
+    },
+    handlePlayerError(data) {
+      this.isPlayerError = true
+    },
+    // 重新加载
+    handleReload() {
+      this.isPlayerError = false
+      this.$refs?.MediaPlayerRef?.reloadVideo(this.detailInfo.desktopUrl || '')
     }
   }
 }
@@ -620,9 +654,21 @@ export default {
             height: 44px;
             display: flex;
             align-items: center;
+            .btn-item {
+              margin-right: 12px;
+              padding: 2px 24px;
+              height: 28px;
+              &.actived {
+                background-color: #09B28E;
+                border-color: #09B28E;
+                color: #FFFFFF;
+              }
+            }
         }
         .main-left-content {
-            flex: 1;
+            position: relative;
+            height: calc(100% - 50px);
+            // flex: 1;
             // border: 1px solid #09B28E;
             .content-iframe {
                 width: 100%;
@@ -634,6 +680,20 @@ export default {
                 display: flex;
                 justify-content: center;
                 align-items: center;
+            }
+            .player-error {
+              position: absolute;
+              height: 36px;
+              width: 200px;
+              top: calc(50% - 18px);
+              left: calc(50% - 100px);
+              font-size: 14px;
+              color: #ffffff;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              cursor: pointer;
+              z-index: 999;
             }
         }
     }

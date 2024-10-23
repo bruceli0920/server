@@ -61,6 +61,13 @@ module.exports = {
         pathRewrite: {
           ['^' + process.env.VUE_APP_BASE_API]: '/cloud'
         }
+      },
+      '/live': {
+        changeOrigin: true,
+        target: `http://10.13.63.28:18080/`, // taplink 线上
+        pathRewrite: {
+          ['^' + '/live']: '/live'
+        }
       }
     }
     // after: require('./mock/mock-server.js')

@@ -41,8 +41,11 @@ export default {
         autoplay: true, // 设置自动播放
         muted: true, // 设置了它为true，才可实现自动播放,同时视频也被静音 （Chrome66及以上版本，禁止音视频的自动播放）
         preload: 'auto', // 预加载
-        controls: true // 显示播放的控件
-      }
+        controls: true, // 显示播放的控件
+        // fluid: true,
+        techOrder: ['html5']
+      },
+      setIntervalNum: null
     }
   },
   computed: {
@@ -57,7 +60,9 @@ export default {
   beforeDestroy() {
     if (this.player) {
       this.player.dispose()
-      console.log('销毁播放器..')
+    }
+    if (this.setIntervalNum) {
+      clearInterval(this.setIntervalNum)
     }
   },
   methods: {
@@ -73,7 +78,80 @@ export default {
       ])
     },
     onPlayerReady() {
-      console.log(this.player, '当前播放器')
+      this.player.on('loadedmetadata', () => {
+        // 判断视频是否卡住，卡主30s重新load视频
+        let reloadTimes = 0
+        if (this.setIntervalNum) {
+          clearInterval(this.setIntervalNum)
+        }
+        this.setIntervalNum = setInterval(() => {
+          // 获取当前播放时间
+          const curr = this.player.currentTime()
+          // 直播流缓存的最新帧
+          const buffer = this.player.buffered().end(0)
+          // 计算延迟
+          const delayTime = buffer - curr
+          console.log('延迟时间为：', buffer, curr, delayTime)
+          if (buffer === 0 || delayTime < 10) {
+            // 重试加载直播流
+            this.player.currentTime(Math.floor(curr) + 10000000)
+            this.player.play()
+            reloadTimes++
+            console.log('重新加载：', reloadTimes)
+            if (reloadTimes >= 10) {
+              // 重新加载
+              this.reloadVideo(this.src)
+            }
+          } else {
+            reloadTimes = 0
+          }
+        }, 30000)
+      })
+      let seekingTimes = 0
+      let waitingTimes = 0
+      // 直播卡顿加载loading时候触发seeking
+      this.player.on('seeking', () => {
+        // 正在去拿视频流的路上
+        seekingTimes++
+        console.log('seeking', ++seekingTimes)
+        if (seekingTimes >= 20) {
+          this.reloadVideo(this.src)
+        }
+      })
+      // 直播拿到视频流重新播放时出发seeked
+      this.player.on('seeked', () => {
+        seekingTimes = 0
+        waitingTimes = 0
+        // 已经拿到视频流,可以播放
+        console.log('seeked')
+      })
+
+      // 每次卡顿都会出发waiting
+      this.player.on('waiting', () => {
+        waitingTimes++
+        console.log('waiting', waitingTimes++)
+      })
+      // 处理错误事件
+      this.player.on('error', (error) => {
+        this.player.errorDisplay.close()
+        // this.player.error('取流失败,请稍后再试！')
+        this.$emit('on-error', { error, player: this.player })
+      })
+    },
+    // 重新加载视频
+    reloadVideo(nowPlayVideoUrl) {
+      // 首先，停止当前视频的播放并清除播放列表
+      this.player.pause()
+      // this.player.clearTech()
+      // 然后，更新视频源并重新加载播放器
+      this.player.src({
+        src: nowPlayVideoUrl,
+        type: 'application/x-mpegURL'
+        // provider: 'video'
+      })
+      // 最后，播放新的视频
+      this.player.load()
+      this.player.play()
     }
   }
 }
