@@ -88,12 +88,13 @@
                     @click="handleUpdate(item, el)"
                   >修改</el-button>
                   <el-button
-                    v-if="showSelectSceneBtn(item)"
+                    v-if="item.status == 0 && item.id === el.topicId"
                     type="primary"
                     size="mini"
                     @click="handleDele(item, el)"
                   >删除</el-button>
                 </div>
+                <!-- 故障注入 -->
                 <div v-else>
                   <el-button
                     v-if="item.status == 0"
@@ -101,6 +102,12 @@
                     size="mini"
                     @click="handleUpdate(item, el)"
                   >修改</el-button>
+                  <el-button
+                    v-if="item.status == 0 && item.id === el.topicId"
+                    type="primary"
+                    size="mini"
+                    @click="handleDele(item, el)"
+                  >删除</el-button>
                 </div>
               </el-checkbox>
             </el-checkbox-group>
@@ -459,7 +466,8 @@ export default {
       // 是否发布 0-待发布 1-配置中 2-配置完成
       const isRelease = item.status || item.status == 1 || item.status == 2
       // 如果是故障注入或者培训类型课题或者课题已发布，就不需要添加场景
-      if (isInjectionFault || isTrain || isRelease) return false
+      // if (isInjectionFault || isTrain || isRelease) return false
+      if (isTrain || isRelease) return false
       return true
     },
     showSelectSceneBtn(item) {
