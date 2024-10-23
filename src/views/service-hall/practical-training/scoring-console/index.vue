@@ -62,7 +62,7 @@
           </template>
         </el-table-column>
         <!-- 平台管理员 或者 实训管理员 显示平局分 -->
-        <el-table-column v-if="isAdmin" label="平均分数" width="180">
+        <el-table-column v-if="isAdmin" label="得分" width="180">
           <template slot-scope="scope">{{
             scope.row.studentScore || scope.row.studentScore === 0
               ? scope.row.studentScore
