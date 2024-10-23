@@ -11,8 +11,8 @@
     <div class="main">
       <div class="main-left">
         <div class="main-left-header">
-          <el-button class="btn-item" :class="{actived: selectBtnType === 1}" @click="selectBtnType = 1">堡垒机</el-button>
-          <el-button class="btn-item" :class="{actived: selectBtnType === 2}" @click="selectBtnType = 2">操作桌面</el-button>
+          <!-- <el-button class="btn-item" :class="{actived: selectBtnType === 1}" @click="selectBtnType = 1">堡垒机</el-button>
+          <el-button class="btn-item" :class="{actived: selectBtnType === 2}" @click="selectBtnType = 2">操作桌面</el-button> -->
         </div>
         <div v-if="selectBtnType === 1" class="main-left-content">
           <iframe
