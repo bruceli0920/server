@@ -299,7 +299,8 @@ export default {
     handleConfigSubmit(fileList) {
       const formData = new FormData()
       formData.append('userId', this.userId || '')
-      formData.append('sceneId', this.data?.id || '');
+      formData.append('sceneId', this.data?.id || '')
+      formData.append('trainingId', this.data?.trainingId || '');
       (fileList || []).forEach((item) => {
         formData.append('excel', item.raw)
       })

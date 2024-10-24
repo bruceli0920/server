@@ -549,6 +549,7 @@ export default {
     handleQuestionConfig(item, sceneItem) {
       this.currentTopic = item
       this.currentScene = sceneItem
+      this.currentScene.trainingId = item.trainingId || ''
       this.visibleQuestionConfig = true
     },
     // 处理试卷预览按钮
