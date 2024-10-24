@@ -12,8 +12,9 @@
       label-width="130px"
       label-position="left"
     >
+      <!-- titleData ==1 修改信息 titleData ==0 新增信息-->
       <el-form-item label="场景名称：" prop="name">
-        <el-input v-model="form.name" :disabled="isInjectionFault === 1" placeholder="请输入名称" />
+        <el-input v-model="form.name" :disabled="titleData ==1 && isInjectionFault === 1" placeholder="请输入名称" />
       </el-form-item>
       <el-form-item label="场景简介：" prop="introdution">
         <el-input v-model="form.introdution" type="textarea" maxlength="500" show-word-limit :autosize="{ minRows: 4, maxRows: 6 }" />
@@ -31,7 +32,7 @@
         <el-input v-model.number="form.duration"></el-input> <span>分钟</span>
       </el-form-item> -->
       <el-form-item label="备注：" prop="describes">
-        <el-input v-model="form.describes" :disabled="isInjectionFault === 1" type="textarea" />
+        <el-input v-model="form.describes" :disabled="titleData ==1 && isInjectionFault === 1" type="textarea" />
       </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer">
