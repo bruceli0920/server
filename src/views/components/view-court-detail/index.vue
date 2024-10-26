@@ -13,6 +13,7 @@
         <div class="main-left-header">
           <!-- <el-button class="btn-item" :class="{actived: selectBtnType === 1}" @click="selectBtnType = 1">堡垒机</el-button>
           <el-button class="btn-item" :class="{actived: selectBtnType === 2}" @click="selectBtnType = 2">操作桌面</el-button> -->
+          <el-button class="btn-item" type="primary" @click="handleRefresh">刷新</el-button>
         </div>
         <div v-if="selectBtnType === 1" class="main-left-content">
           <iframe
@@ -320,6 +321,7 @@ export default {
   },
   methods: {
     initData() {
+      this.detailList = []
       const { data } = this
       const params = {
         trainingId: data.trainingId || '',
@@ -605,6 +607,10 @@ export default {
     handleReload() {
       this.isPlayerError = false
       this.$refs?.MediaPlayerRef?.reloadVideo(this.detailInfo.desktopUrl || '')
+    },
+    // 刷新页面
+    handleRefresh() {
+      this.initData()
     }
   }
 }
@@ -654,6 +660,7 @@ export default {
             height: 44px;
             display: flex;
             align-items: center;
+            justify-content: flex-end;
             .btn-item {
               margin-right: 12px;
               padding: 2px 24px;
