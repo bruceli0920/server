@@ -223,7 +223,6 @@ export default {
         // this.topicId = [res.data[0].id] // 默认查询的课题
         // 设置当前时间
         let currentTimeStamp = res.data.nowTime || dayjs().valueOf()
-        console.log(currentTimeStamp, dayjs(currentTimeStamp), 'yyyy')
         this.currentDateTimeNum = setInterval(() => {
           const currentDate = dayjs(currentTimeStamp).format('MM月DD日')
           const week = weekList[Number(dayjs(currentTimeStamp).day())]
@@ -311,6 +310,7 @@ export default {
       }
     },
     handleCloseView() {
+      this.getTableList()
       // 关闭定时任务
       if (this.setIntervalNum) clearInterval(this.setIntervalNum)
       this.setIntervalNum = setInterval(this.setNextPage, 1000 * 60 * 1)
