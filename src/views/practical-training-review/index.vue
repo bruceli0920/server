@@ -221,15 +221,6 @@ export default {
       getCourtTopics({ trainingId }).then(res => {
         this.topicList = res.data || []
         // this.topicId = [res.data[0].id] // 默认查询的课题
-        // 设置当前时间
-        let currentTimeStamp = res.data.nowTime || dayjs().valueOf()
-        this.currentDateTimeNum = setInterval(() => {
-          const currentDate = dayjs(currentTimeStamp).format('MM月DD日')
-          const week = weekList[Number(dayjs(currentTimeStamp).day())]
-          this.currentDate = `${currentDate} ${week}`
-          this.currentTime = dayjs(currentTimeStamp).format('HH:mm:ss')
-          currentTimeStamp = currentTimeStamp + 1000
-        }, 1000)
         this.getTableList()
       })
     },
@@ -247,6 +238,15 @@ export default {
       }
       getCourtList(params).then(res => {
         if (res.code == 200) {
+          // 设置当前时间
+          let currentTimeStamp = res.data.nowTime || dayjs().valueOf()
+          this.currentDateTimeNum = setInterval(() => {
+            const currentDate = dayjs(currentTimeStamp).format('MM月DD日')
+            const week = weekList[Number(dayjs(currentTimeStamp).day())]
+            this.currentDate = `${currentDate} ${week}`
+            this.currentTime = dayjs(currentTimeStamp).format('HH:mm:ss')
+            currentTimeStamp = currentTimeStamp + 1000
+          }, 1000)
           this.tableData = (res.data?.practiceDtos?.list || []).map(v => {
             return { ...v }
           })
@@ -312,8 +312,8 @@ export default {
     handleCloseView() {
       this.getTableList()
       // 关闭定时任务
-      if (this.setIntervalNum) clearInterval(this.setIntervalNum)
-      this.setIntervalNum = setInterval(this.setNextPage, 1000 * 60 * 1)
+      // if (this.setIntervalNum) clearInterval(this.setIntervalNum)
+      // this.setIntervalNum = setInterval(this.setNextPage, 1000 * 60 * 1)
     },
     setUsedTime(listItem) {
       // status 0-已生成 1-已启动 2-实训中 3-已结束 4-已终止
