@@ -238,15 +238,8 @@ export default {
       }
       getCourtList(params).then(res => {
         if (res.code == 200) {
-          // 设置当前时间
-          let currentTimeStamp = res.data.nowTime || dayjs().valueOf()
-          this.currentDateTimeNum = setInterval(() => {
-            const currentDate = dayjs(currentTimeStamp).format('MM月DD日')
-            const week = weekList[Number(dayjs(currentTimeStamp).day())]
-            this.currentDate = `${currentDate} ${week}`
-            this.currentTime = dayjs(currentTimeStamp).format('HH:mm:ss')
-            currentTimeStamp = currentTimeStamp + 1000
-          }, 1000)
+          // 设置当前日期时间
+          this.setCurrentDateTime(res.data)
           this.tableData = (res.data?.practiceDtos?.list || []).map(v => {
             return { ...v }
           })
@@ -275,6 +268,17 @@ export default {
         // 开启定时任务
         this.setIntervalNum = setInterval(this.setNextPage, 1000 * 60 * 1)
       })
+    },
+    setCurrentDateTime(data) {
+      let currentTimeStamp = data.nowTime || dayjs().valueOf()
+      if (this.currentDateTimeNum) clearInterval(this.currentDateTimeNum)
+      this.currentDateTimeNum = setInterval(() => {
+        const currentDate = dayjs(currentTimeStamp).format('MM月DD日')
+        const week = weekList[Number(dayjs(currentTimeStamp).day())]
+        this.currentDate = `${currentDate} ${week}`
+        this.currentTime = dayjs(currentTimeStamp).format('HH:mm:ss')
+        currentTimeStamp = currentTimeStamp + 1000
+      }, 1000)
     },
     setNextPage() {
       const { pageInfo } = this
