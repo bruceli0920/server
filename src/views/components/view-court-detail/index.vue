@@ -92,7 +92,7 @@
                   text-color="#ffffff"
                   stroke-linecap="square"
                   style="width:100%;"
-                  :format="(percentage) => `实训进度：${percentage}%`"
+                  :format="(percentage) => `答题进度：${percentage}%`"
                 />
               </el-row>
             </div>
