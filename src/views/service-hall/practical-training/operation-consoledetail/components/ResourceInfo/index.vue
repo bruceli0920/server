@@ -2,7 +2,10 @@
   <div class="resourceInfo">
     <CardTitle title="账号信息" />
     <div class="container">
-      <div v-if="activeName">
+      <div v-if="activeName" class="container-main">
+        <div class="container-main-btn">
+          <el-button type="primary" @click="handleOpenUrl">打开</el-button>
+        </div>
         <el-tabs
           v-model="activeName"
           style="height: 154px"
@@ -89,7 +92,14 @@ export default {
   },
 
   methods: {
-    handleClick() {}
+    handleClick() {},
+    handleOpenUrl() {
+      const selectTab = this.topicResourcsVoList.find(v => v.id == this.activeName)
+      console.log(selectTab, 'yyy', this.activeName, this.topicResourcsVoList)
+      if (selectTab && selectTab?.resoursVo?.address) {
+        window.open(`${selectTab.resoursVo.address}`, '_blank')
+      }
+    }
   }
 }
 </script>
@@ -106,6 +116,18 @@ export default {
     color: #606266;
     padding: 12px 20px;
     padding-right: 0;
+    .container-main {
+      position: relative;
+      .container-main-btn {
+        position: absolute;
+        top: 44px;
+        right: 8px;
+        z-index: 10;
+        ::v-deep .el-button {
+          height: 28px;
+        }
+      }
+    }
     .innercon {
       display: flex;
       line-height: 24px;
