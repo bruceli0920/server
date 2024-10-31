@@ -1,23 +1,23 @@
 <template>
   <div class="resourceInfo">
-    <CardTitle title="账号信息"></CardTitle>
+    <CardTitle title="账号信息" />
     <div class="container">
       <div v-if="activeName">
         <el-tabs
           v-model="activeName"
-          @tab-click="handleClick"
           style="height: 154px"
+          @tab-click="handleClick"
         >
           <el-tab-pane
             v-for="ele in topicResourcsVoList"
             :key="ele.id"
             :name="`${ele.id}`"
-            :label="ele.categoryName"
+            :label="ele.resoursVo.systemName"
           >
             <div
-              class="innercon"
               v-for="(item, idx) in basicInfo"
               :key="`${idx}`"
+              class="innercon"
             >
               <!-- <span class="cuber"></span> -->
               <span class="label">{{ item.label }}:</span>
@@ -31,7 +31,7 @@
                 :key="idx"
                 class="left"
               >
-                <div class="innerleft" v-if="item.name">
+                <div v-if="item.name" class="innerleft">
                   <!-- <span class="cuber"></span> -->
                   <span class="label">{{ item.name }}:</span>
                   <span class="text">{{ item.value || "-" }}</span>
@@ -51,47 +51,47 @@
 </template>
 
 <script>
-import CardTitle from "../CardTitle.vue";
-import { BASICINFO } from "./data";
+import CardTitle from '../CardTitle.vue'
+import { BASICINFO } from './data'
 
 export default {
-  name: "",
+  name: '',
   components: { CardTitle },
   props: {
-    infos: {},
+    infos: {}
   },
   data() {
     return {
       basicInfo: BASICINFO,
-      activeName: this.infos.topicResoursVoList?.[0]?.id + "",
-    };
+      activeName: this.infos.topicResoursVoList?.[0]?.id + ''
+    }
+  },
+  computed: {
+    topicResourcsVoList() {
+      // console.log("1", this.infos.topicResoursVoList?.[0]?.id);
+      this.activeName = this.infos.topicResoursVoList?.[0]?.id + ''
+      return this.infos.topicResoursVoList || []
+    }
   },
   watch: {
     infos: {
       handler(nval) {
         // console.log(nval.topicResoursVoList?.[0]?.id + "");
-        this.activeName = nval.topicResoursVoList?.[0]?.id + "";
+        this.activeName = nval.topicResoursVoList?.[0]?.id + ''
       },
       immediate: true,
-      deep: true,
-    },
-  },
-  computed: {
-    topicResourcsVoList() {
-      // console.log("1", this.infos.topicResoursVoList?.[0]?.id);
-      this.activeName = this.infos.topicResoursVoList?.[0]?.id + "";
-      return this.infos.topicResoursVoList || [];
-    },
-  },
-
-  methods: {
-    handleClick() {},
+      deep: true
+    }
   },
   mounted() {
     // console.log("0", this.infos.topicResoursVoList?.[0]?.id);
-    this.activeName = this.infos.topicResoursVoList?.[0]?.id + "";
+    this.activeName = this.infos.topicResoursVoList?.[0]?.id + ''
   },
-};
+
+  methods: {
+    handleClick() {}
+  }
+}
 </script>
 
 <style lang="scss" scoped>
