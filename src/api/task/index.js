@@ -310,3 +310,10 @@ export function queryIndexApi(params) {
     params
   })
 }
+// 获取服务器当前时间
+export function getServerCurrentTime() {
+  return request({
+    url: `/trainingconsole/getCurrentTime`,
+    method: 'get'
+  })
+}

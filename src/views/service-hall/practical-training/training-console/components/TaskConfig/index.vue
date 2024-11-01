@@ -184,6 +184,7 @@
     </div>
 
     <ExamConfig
+      v-if="visiable"
       :data-list="selectionRows"
       :visiable="visiable"
       @close="closePop"

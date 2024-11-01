@@ -65,6 +65,7 @@
                   placeholder="请选择时间"
                   format="yyyy-MM-dd HH:mm"
                   value-format="yyyy-MM-dd HH:mm:ss"
+                  popper-class="no-atTheMoment"
                 />
 
                 <!-- valueFormat: "yyyy-MM-dd HH:mm:ss", -->
@@ -86,6 +87,7 @@
 </template>
 
 <script>
+import { getServerCurrentTime } from '@/api/task/index'
 export default {
   name: '',
   props: {
@@ -124,12 +126,18 @@ export default {
       immediate: true
     }
   },
-  mounted() {
+  created() {
     this.initData()
   },
 
   methods: {
-    initData() {},
+    initData() {
+      getServerCurrentTime().then(res => {
+        this.tableForm.tableData.forEach(v => {
+          v.time = res?.data?.currentTime || ''
+        })
+      })
+    },
     numToChinese(num) {
       const chineseNumbers = [
         '一',
@@ -189,4 +197,18 @@ export default {
     padding-top: 10px;
   }
 }
+
 </style>
+<style lang="scss">
+.no-atTheMoment {
+  .el-picker-panel__footer {
+    color: red;
+    .el-button--mini {
+      &:first-child {
+        display: none;
+      }
+    }
+  }
+}
+</style>
+
