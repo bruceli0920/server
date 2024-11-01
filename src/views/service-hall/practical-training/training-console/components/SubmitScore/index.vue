@@ -21,7 +21,7 @@
               type="index"
               label="序号"
               width="80"
-            ></el-table-column>
+            />
             <el-table-column label="课题名称">
               <template slot-scope="scope">{{
                 scope.row.topicName || "--"
@@ -29,7 +29,7 @@
             </el-table-column>
             <el-table-column label="实训人员">
               <template slot-scope="scope">{{
-                scope.row.userName || "--"
+                scope.row.account || "--"
               }}</template>
             </el-table-column>
             <el-table-column label="评分状态" width="140">
@@ -51,13 +51,12 @@
                   <!--  NO_PUBLIC_RATED(0,"未发布评分"),
     IS_PUBLIC_RATED(1, "已发布评分"); -->
                   <el-button
-                    size="mini"
                     v-if="scope.row.isPublicRating"
+                    size="mini"
                     :disabled="scope.row.isPublicRating != 1"
                     type="text"
                     @click="setBack(scope.row)"
-                    >撤回</el-button
-                  >
+                  >撤回</el-button>
                   <!-- :disabled="scope.row.ratingStatus != 2" -->
                   <el-button
                     v-if="!scope.row.isPublicRating"
@@ -65,16 +64,14 @@
                     :disabled="!scope.row.allhasScore"
                     type="text"
                     @click="submitScore(scope.row)"
-                    >发布评分</el-button
-                  >
+                  >发布评分</el-button>
                   <!-- ratingStatus ：0 未开始评分、1、待评分 2、已评分-->
                   <el-button
                     :disabled="!scope.row.allhasScore"
                     size="mini"
                     type="text"
                     @click="exportScore(scope.row)"
-                    >导出评分</el-button
-                  >
+                  >导出评分</el-button>
                 </div>
               </template>
             </el-table-column>
@@ -86,77 +83,80 @@
 </template>
 
 <script>
-import { Message } from "element-ui";
-import api from "@/api/score/index.js";
-import consoleApi from "@/api/console/index";
-import { puclicDownloadExcel } from "@/api/public";
-import { mapGetters } from "vuex";
+import { Message } from 'element-ui'
+import api from '@/api/score/index.js'
+import consoleApi from '@/api/console/index'
+import { puclicDownloadExcel } from '@/api/public'
+import { mapGetters } from 'vuex'
 export default {
-  name: "",
+  name: '',
   components: {},
   props: {
     visiable: { type: Boolean, default: false },
     selectionRows: {
       type: Array,
-      default: () => [],
+      default: () => []
     },
     trainingId: {
-      type: Number,
-    },
+      type: Number
+    }
   },
 
   computed: {
     id() {
-      return this.$route.query.id;
+      return this.$route.query.id
     },
 
     ...mapGetters([
-      "userOrgName",
-      "userName",
-      "nowRoleId",
-      "userOrgId",
-      "userId",
-    ]),
+      'userOrgName',
+      'userName',
+      'nowRoleId',
+      'userOrgId',
+      'userId'
+    ])
   },
   data() {
     return {
-      title: "发布分数",
+      title: '发布分数',
       loading: false,
-      tableDataList: [],
-    };
+      tableDataList: []
+    }
   },
 
   watch: {},
+  mounted() {
+    this.fetchActivityInfoById()
+  },
 
   methods: {
     handleClose() {
-      this.$emit("close");
+      this.$emit('close')
     },
 
     fetchActivityInfoById() {
-      this.loading = true;
-      const ids = this.selectionRows?.map((v) => v.id);
+      this.loading = true
+      const ids = this.selectionRows?.map((v) => v.id)
 
       if (this.trainingId) {
         const trainingInfo = {
-          topicIds: ids?.length > 1 ? ids.join(",") : ids?.[0],
+          topicIds: ids?.length > 1 ? ids.join(',') : ids?.[0]
           // trainingId: this.trainingId,
           // roleId: this.nowRoleId,
           // userId: this.userId,
           // isPublicRating:1,//区别入口
-        };
+        }
         api
           .publicScoringDetail(trainingInfo, true)
           .then((res) => {
-            const { msg, code, data } = res || {};
-            this.loading = false;
+            const { msg, code, data } = res || {}
+            this.loading = false
             if (code === 200) {
-              this.activityInfo = data;
-              this.tableDataList = [];
+              this.activityInfo = data
+              this.tableDataList = []
               data.topicPracticeVos?.forEach((ele) => {
                 const allhasScore = ele.traineesExamVoList?.every(
                   (v) => v.ratingStatus == 2
-                );
+                )
 
                 ele.traineesExamVoList?.forEach((e) => {
                   if (ele.topicId === e.topicId) {
@@ -172,36 +172,37 @@ export default {
                       studentScore: e.studentScore,
                       userId: e.userId,
                       userName: e.userName,
-                      judges: e.judges ? e.judges.join("、") : "--",
-                    });
+                      account: e.account,
+                      judges: e.judges ? e.judges.join('、') : '--'
+                    })
                   }
-                });
-              });
+                })
+              })
               // console.log(this.tableDataList);
-              this.getRowArray(this.tableDataList);
+              this.getRowArray(this.tableDataList)
             } else {
-              Message.warning(msg);
+              Message.warning(msg)
             }
           })
           .catch((err) => {
-            this.loading = false;
-          });
+            this.loading = false
+          })
       }
     },
 
     getRowArray(data) {
-      this.rowArray = [];
+      this.rowArray = []
       for (let i = 0; i < data.length; i++) {
         if (i == 0) {
-          this.rowArray.push(1);
-          this.pos = 0;
+          this.rowArray.push(1)
+          this.pos = 0
         } else {
           if (data[i].topicId === data[i - 1].topicId && data[i].topicId) {
-            this.rowArray[this.pos] += 1;
-            this.rowArray.push(0);
+            this.rowArray[this.pos] += 1
+            this.rowArray.push(0)
           } else {
-            this.rowArray.push(1);
-            this.pos = i;
+            this.rowArray.push(1)
+            this.pos = i
           }
         }
       }
@@ -210,51 +211,51 @@ export default {
     },
     ObjectSpanMethod({ row, column, rowIndex, columnIndex }) {
       if (columnIndex == 1 || columnIndex == 5) {
-        const _row = this.rowArray[rowIndex];
-        const _col = _row ? 1 : 0;
+        const _row = this.rowArray[rowIndex]
+        const _col = _row ? 1 : 0
         return {
           rowspan: _row,
-          colspan: _col,
-        };
+          colspan: _col
+        }
       }
     },
 
     setBack(row) {
       // console.log(row);
-      this.changeScoreStatus(row.topicId, 0);
+      this.changeScoreStatus(row.topicId, 0)
     },
     submitScore(row) {
-      this.$open("发布评分确认", "是否确认发布评分？", () => {
-        this.changeScoreStatus(row.topicId, 1);
-      });
+      this.$open('发布评分确认', '是否确认发布评分？', () => {
+        this.changeScoreStatus(row.topicId, 1)
+      })
     },
     // isPublic (1是发布评分  0是撤回发布)  传参topicId和isPublic
     changeScoreStatus(topicId, isPublic) {
       const params = {
         topicId,
-        isPublic,
-      };
-      const text = isPublic ? "发布评分" : "撤回发布";
+        isPublic
+      }
+      const text = isPublic ? '发布评分' : '撤回发布'
       consoleApi
         .changeScorePublicStatus(params)
         .then((res) => {
-          const { msg, code, data } = res || {};
+          const { msg, code, data } = res || {}
           // this.loading = false;
           if (code === 200) {
-            this.fetchActivityInfoById();
-            Message.success(msg || `${text}成功`);
+            this.fetchActivityInfoById()
+            Message.success(msg || `${text}成功`)
           } else {
-            Message.warning(msg || `系统异常`);
+            Message.warning(msg || `系统异常`)
           }
         })
         .catch((err) => {
-          Message.error(msg || `系统异常`);
-        });
+          Message.error(msg || `系统异常`)
+        })
     },
     exportScore(row) {
       // trainingId  活动id
       // topicId 课题id
-      const params = { trainingId: this.trainingId, topicId: row.topicId };
+      const params = { trainingId: this.trainingId, topicId: row.topicId }
       // const params = { trainingId: 44, topicId: 54 };
       consoleApi
         .exportSocre(params)
@@ -264,36 +265,32 @@ export default {
           //   Message.warning(msg || "系统异常");
           //   return;
           // }
-          const { data, fileName } = res;
-          if (data.type === "application/json")
-            return this.$message.error("文件导出异常，请联系管理员");
-          puclicDownloadExcel(data, fileName);
+          const { data, fileName } = res
+          if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+          puclicDownloadExcel(data, fileName)
         })
         .catch((err) => {
-          Message.error(err || `系统异常`);
-        });
+          Message.error(err || `系统异常`)
+        })
     },
 
     numToChinese(num) {
       const chineseNumbers = [
-        "一",
-        "二",
-        "三",
-        "四",
-        "五",
-        "六",
-        "七",
-        "八",
-        "九",
-        "十",
-      ];
-      return chineseNumbers[num];
-    },
-  },
-  mounted() {
-    this.fetchActivityInfoById();
-  },
-};
+        '一',
+        '二',
+        '三',
+        '四',
+        '五',
+        '六',
+        '七',
+        '八',
+        '九',
+        '十'
+      ]
+      return chineseNumbers[num]
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
