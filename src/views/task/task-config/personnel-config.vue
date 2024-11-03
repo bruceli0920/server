@@ -173,7 +173,7 @@
                         <div :key="inx" class="topic-info-duration">
                           <div class="duration-item">
                             <span class="duration-item-label">场景介绍：</span>
-                            <span class="duration-item-value">{{ sceneItem.duration || '' }}</span>
+                            <span class="duration-item-value">{{ sceneItem.introdution || '' }}</span>
                           </div>
                         </div>
                         <ex-table
