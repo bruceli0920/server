@@ -170,6 +170,12 @@
                             @click="handleQuestionConfig(item, sceneItem)"
                           >题目配置</el-button>
                         </div>
+                        <div :key="inx" class="topic-info-duration">
+                          <div class="duration-item">
+                            <span class="duration-item-label">场景介绍：</span>
+                            <span class="duration-item-value">{{ sceneItem.duration || '' }}</span>
+                          </div>
+                        </div>
                         <ex-table
                           :key="sceneItem.id"
                           :display-paping="false"
@@ -921,6 +927,20 @@ export default {
       color: #09b28e;
       ::v-deep .el-button {
         padding: 0 16px;
+      }
+    }
+    .topic-info-duration {
+      padding: 0 16px 8px 16px;
+      .duration-item {
+        display: flex;
+        align-items: baseline;
+        .duration-item-label {
+          white-space: nowrap;
+        }
+        .duration-item-value {
+          word-break: break-all;
+          line-height: 16px;
+        }
       }
     }
   }
