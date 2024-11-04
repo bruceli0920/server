@@ -434,6 +434,7 @@ export default {
     },
     closeDialog(data) {
       if (data.account && data.password) {
+        this.dialogVisible = false
         this.onLogin(data)
       } else if (data.account) {
         this.dialogVisible = false
@@ -446,6 +447,7 @@ export default {
     },
     updatePassword() {
       this.dialogVisible = true
+      this.peoplePhone = this.account
       this.changeInfo.changeType = '修改密码'
     },
     openLogoutDialog() {
