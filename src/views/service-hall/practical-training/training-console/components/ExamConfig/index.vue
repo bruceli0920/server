@@ -134,7 +134,7 @@ export default {
     initData() {
       getServerCurrentTime().then(res => {
         this.tableForm.tableData.forEach(v => {
-          v.time = res?.data?.currentTime || ''
+          v.time = res?.data?.currentTime ? `${res?.data?.currentTime}:00` : ''
         })
       })
     },
