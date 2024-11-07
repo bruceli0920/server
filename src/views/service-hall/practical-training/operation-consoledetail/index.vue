@@ -43,7 +43,7 @@
             <div class="left">
               <div class="times">
                 <div class="timeItem" v-if="!startBtnShow">
-                  {{ ssss }}<span>已用时长</span> ：{{ pastTime }}
+                  <span>已用时长</span> ：{{ pastTime }}
                 </div>
                 <div class="timeItem" v-if="!popPgeShow">
                   <span></span>
@@ -153,7 +153,6 @@ export default {
       showConfirm: false,
       currentScrollTop: 0,
       startTiming: false, // 是否开始计时
-      ssss: 0
     };
   },
   computed: {
@@ -308,7 +307,6 @@ export default {
         const { msg, code, data } = res || {};
         if (code === 200) {
           const nval = data || {};
-          this.ssss++
           const { currentTime, trainingStartTime, trainingEndTime, studentStartTime } = nval;
           if (this.startTiming) {
               const ssTime = studentStartTime && +new Date(studentStartTime).getTime(); //同学开始答题时间
