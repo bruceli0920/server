@@ -310,8 +310,7 @@ export default {
           const nval = data || {};
           this.ssss++
           const { currentTime, trainingStartTime, trainingEndTime, studentStartTime } = nval;
-          if (!this.startTiming) {
-              this.startTiming = true;
+          if (this.startTiming) {
               const ssTime = studentStartTime && +new Date(studentStartTime).getTime(); //同学开始答题时间
               const cTime = currentTime && +new Date(currentTime).getTime(); //系统当前时间
               const sTime = trainingStartTime && +new Date(trainingStartTime).getTime(); // 考试开始时间
