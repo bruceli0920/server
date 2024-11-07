@@ -315,9 +315,12 @@ export default {
               const eTime = trainingEndTime && +new Date(trainingEndTime).getTime(); // 考试结束时间
               let restTimeRange = (eTime - cTime) / 1000; // 考试结束时间-当前时间
               let testRangeTime = (eTime - sTime) / 1000; //考试时长
-              this.restTime = restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0"; // 考试剩余时间
+              this.restTime = restTimeRange > 0 ? this.showtime(restTimeRange) : "00:00:00"; // 考试剩余时间
               let pastTimeRange;
               pastTimeRange = (cTime - sTime) / 1000;
+              if (pastTimeRange < 0) {
+                return location.reload()
+              }
               // 考试使用时间
               this.pastTime = pastTimeRange >= testRangeTime ? this.showtime(testRangeTime) : this.showtime(pastTimeRange);
               if (this.timerForRest) {
@@ -326,7 +329,7 @@ export default {
               this.timerForRest = setInterval(() => {
                 if (restTimeRange > 0) {
                   restTimeRange -= 1;
-                  this.restTime = restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0";
+                  this.restTime = restTimeRange > 0 ? this.showtime(restTimeRange) : "00:00:00";
                   pastTimeRange += 1;
                   this.pastTime = pastTimeRange >= testRangeTime ? this.showtime(testRangeTime) : this.showtime(pastTimeRange);
                 }
@@ -353,7 +356,7 @@ export default {
                     });
                 }
               }, 1000);
-            }
+          }
         }
       })
     },
