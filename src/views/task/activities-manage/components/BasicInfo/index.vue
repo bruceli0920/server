@@ -1,6 +1,6 @@
 <template>
   <div class="basicInfo">
-    <CardTitle title="活动基本信息"></CardTitle>
+    <CardTitle title="活动基本信息" />
     <!-- <div class="errorReason">审批失败原因:</div> -->
     <el-descriptions title="">
       <el-descriptions-item label="活动名称">{{
@@ -52,44 +52,44 @@
 </template>
 
 <script>
-import CardTitle from "../CardTitle.vue";
-import dayjs from "dayjs";
-import EditorVue from "@/views/operation/list/editor.vue";
+import CardTitle from '../CardTitle.vue'
+import dayjs from 'dayjs'
+import EditorVue from '@/views/operation/list/editor.vue'
 export default {
-  name: "",
+  name: '',
   components: { CardTitle, EditorVue },
   props: {
     curRow: {},
-    title: "",
+    title: ''
   },
   data() {
-    return { richText: "张aaa" };
+    return { richText: '张aaa' }
   },
-  watch: {},
   computed: {
     isTop() {
-      return this.curRow.isTopping == 2 ? "否" : "是";
-    },
+      return this.curRow.isTopping == 2 ? '否' : '是'
+    }
   },
+  watch: {},
+  mounted() {},
 
   methods: {
     formatTime(time) {
-      const _time = time ? dayjs(time).format("YYYY-MM-DD HH:mm") : "-";
-      return _time;
+      const _time = time ? dayjs(time).format('YYYY-MM-DD HH:mm') : '-'
+      return _time
     },
     setTaskTime(rowInfo) {
-      const { row } = rowInfo;
+      const { row } = rowInfo
       const startTime = row.startTime
-        ? dayjs(row.startTime).format("YYYY-MM-DD HH:mm")
-        : "";
+        ? dayjs(row.startTime).format('YYYY-MM-DD HH:mm')
+        : ''
       const endTime = row.endTime
-        ? dayjs(row.endTime).format("YYYY-MM-DD HH:mm")
-        : "";
-      return `${startTime} 至 ${endTime}`;
-    },
-  },
-  mounted() {},
-};
+        ? dayjs(row.endTime).format('YYYY-MM-DD HH:mm')
+        : ''
+      return `${startTime} 至 ${endTime}`
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -146,6 +146,13 @@ export default {
     //     }
     //   }
     // }
+  }
+  ::v-deep .el-descriptions-item__container {
+    align-items: baseline;
+  }
+  ::v-deep .el-descriptions-item__content {
+    white-space: break-spaces;
+    line-height: 20px;
   }
 }
 
