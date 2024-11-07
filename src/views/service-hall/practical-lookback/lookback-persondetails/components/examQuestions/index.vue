@@ -1,20 +1,20 @@
 <template>
   <div class="examInfo">
     <div class="header">
-      <CardTitle :bgColor="bgcolor" title="题目"></CardTitle>
+      <CardTitle :bg-color="bgcolor" title="题目" />
     </div>
     <div class="wrapper">
       <div class="radios">
         <div
-            v-for="(item, index) in infos.sceneList"
-            :key="index"
-            :name="item.id"
-            class="scene-list"
+          v-for="(item, index) in infos.sceneList"
+          :key="index"
+          :name="item.id"
+          class="scene-list"
         >
           <div class="scene-title">
-            <span class="cube"></span>
+            <span class="cube" />
             {{ item ? item.name : "" }}
-            <span class="scene-score">({{ item && item.questionsVos ? item.questionsVos.reduce((sum, item) => sum + item.score, 0) : ""}}分)</span>
+            <span class="scene-score">({{ item && item.questionsVos ? item.questionsVos.reduce((sum, item) => sum + item.score, 0) : "" }}分)</span>
           </div>
           <div class="scene-desc">
             【场景介绍】：{{ item.introdution }}
@@ -54,16 +54,15 @@
               </div>
 
               <div class="right" :class="{ 'show-answer': showAnswer }">
-                <span @click="handleFullScreen"
-                  ><i class="el-icon-full-screen"></i
-                ></span>
+                <span
+                  @click="handleFullScreen"
+                ><i class="el-icon-full-screen" /></span>
                 <el-button
                   v-if="showAnswer"
                   :disabled="disabledExam"
                   type="primary"
                   @click="handleShowAnswer(currentQuestion)"
-                  >参考答案</el-button
-                >
+                >参考答案</el-button>
               </div>
             </div>
             <div class="editorCon">
@@ -71,10 +70,10 @@
                 v-if="!dialogVisible"
                 :key="currentQuestion.questionsId"
                 ref="editorVue"
-                class="editor"
                 v-model="currentQuestion.studentAnswer"
+                class="editor"
                 :readonly="disabledExam"
-              ></EditorVue>
+              />
             </div>
           </el-form-item>
         </el-form>
@@ -88,7 +87,7 @@
       :fullscreen="true"
       :show-close="false"
     >
-      <CardTitle :bgColor="bgcolor" title="题目"></CardTitle>
+      <CardTitle :bg-color="bgcolor" title="题目" />
 
       <div class="wrapper">
         <div class="questions">
@@ -112,26 +111,25 @@
                 </div>
 
                 <div class="right" :class="{ 'show-answer': showAnswer }">
-                  <span @click="closeFullScreen"
-                    ><i class="el-icon-full-screen"></i
-                  ></span>
+                  <span
+                    @click="closeFullScreen"
+                  ><i class="el-icon-full-screen" /></span>
                   <el-button
                     v-if="showAnswer"
                     type="primary"
                     :disabled="disabledExam"
                     @click="handleShowAnswer(currentQuestion)"
-                    >参考答案</el-button
-                  >
+                  >参考答案</el-button>
                 </div>
               </div>
               <div class="editorCon">
                 <EditorVue
                   :key="currentQuestion.questionsId"
                   ref="editorVue"
-                  class="editor"
                   v-model="currentQuestion.studentAnswer"
+                  class="editor"
                   :readonly="disabledExam"
-                ></EditorVue>
+                />
               </div>
             </el-form-item>
           </el-form>
@@ -142,30 +140,30 @@
     <ReferenceAnswer
       v-if="visibleAnswer"
       :data="showAnswerQuestion"
-      answerField="answerStr"
-      @on-close="handleVisibleAnswer"
+      answer-field="answerStr"
       :z="99999"
+      @on-close="handleVisibleAnswer"
     />
   </div>
 </template>
 
 <script>
-import CardTitle from "../CardTitle.vue";
-import EditorVue from "@/views/operation/list/editor.vue";
-import ReferenceAnswer from "@/views/components/reference-answer";
-import { tableFileds } from "./data.js";
-import _ from "lodash";
+import CardTitle from '../CardTitle.vue'
+import EditorVue from '@/views/operation/list/editor.vue'
+import ReferenceAnswer from '@/views/components/reference-answer'
+import { tableFileds } from './data.js'
+import _ from 'lodash'
 
 export default {
-  name: "",
+  name: '',
   components: { CardTitle, EditorVue, ReferenceAnswer },
   props: {
-    infos: {}, //userQuestionsVoList
-    disabledExam: { type: Boolean, default: true },
+    infos: {}, // userQuestionsVoList
+    disabledExam: { type: Boolean, default: true }
   },
   data() {
     return {
-      bgcolor: "#4fc1b0",
+      bgcolor: '#4fc1b0',
       tableFiled: tableFileds,
       curRow: null,
       soloSaveLoading: false,
@@ -175,12 +173,12 @@ export default {
       showAnswerQuestion: null,
       visibleAnswer: false,
       currentQuestionId: '', // 当前选中的题目id
-      currentQuestion: {}, // 当前选中的题目
-    };
+      currentQuestion: {} // 当前选中的题目
+    }
   },
   computed: {
     showAnswer() {
-      return this.infos?.userTopicVo?.answerSwitch == 2;
+      return this.infos?.userTopicVo?.answerSwitch == 2
     },
     titleString() {
       if (this.infos?.userTopicVo?.isInjectionFault == 1) {
@@ -195,25 +193,25 @@ export default {
   methods: {
     initData() {
       (this.infos?.sceneList || []).forEach((s, sIndex) => {
-        (s.questionsVos || []).forEach((q, qIndex) =>{
+        (s.questionsVos || []).forEach((q, qIndex) => {
           q.orderNum = qIndex + 1
-          if(sIndex == 0 && qIndex == 0) {
+          if (sIndex == 0 && qIndex == 0) {
             this.currentQuestion = q
             this.currentQuestionId = q.questionsId
           }
-        });
+        })
         if (sIndex == 0) {
           this.curRow = s
         }
-      });
+      })
     },
     handleClickQuestion(question, scene) {
       // 关闭参考答案窗口
-      this.visibleAnswer = false;
+      this.visibleAnswer = false
       // 备份切换题目之前的场景和题目
-      const beforScene = _.cloneDeep(this.curRow);
-      const beforQuestion = _.cloneDeep(this.currentQuestion);
-      const beforQuestionId = beforQuestion.questionsId;
+      const beforScene = _.cloneDeep(this.curRow)
+      const beforQuestion = _.cloneDeep(this.currentQuestion)
+      const beforQuestionId = beforQuestion.questionsId
       // 设置切换后当前的题目和场景
       this.curRow = scene
       this.currentQuestionId = question.questionsId
@@ -221,63 +219,64 @@ export default {
       // 切换场景
       if (beforScene.id !== this.curRow.id) {
         if (this.infos?.userTopicVo?.status == 2 || !this.disabledExam) {
-          this.$emit("toggleScene", {
+          this.$emit('toggleScene', {
             currentAnswer: beforQuestion.studentAnswer || '',
             sceneId: beforScene.id,
             questionId: beforQuestionId,
-            nextQuestionId: this.currentQuestionId || "",
-            nextSceneId: this.curRow.id || '',
-          });
+            nextQuestionId: this.currentQuestionId || '',
+            nextSceneId: this.curRow.id || ''
+          })
         }
         return
       }
       // 只切换了题目
       if (beforQuestionId !== this.currentQuestionId) {
-        this.onQuestionSave(beforQuestion, 2, this.currentQuestion);
+        this.onQuestionSave(beforQuestion, 2, this.currentQuestion)
       }
     },
     // 打开全屏
     handleFullScreen() {
-      this.visibleAnswer = false; // 关闭参考答案窗口
-      this.dialogVisible = true; // 打开全屏答题窗口
+      this.visibleAnswer = false // 关闭参考答案窗口
+      this.dialogVisible = true // 打开全屏答题窗口
     },
     // 关闭全屏
     closeFullScreen() {
-      this.visibleAnswer = false; // 关闭参考答案窗口
-      this.dialogVisible = false; // 关闭全屏答题窗口
+      this.visibleAnswer = false // 关闭参考答案窗口
+      this.dialogVisible = false // 关闭全屏答题窗口
     },
     onQuestionSave(question, submitType, nextQuestion) {
-      this.soloSaveLoading = true;
+      this.soloSaveLoading = true
       const answerList = {
         questionId: question.questionsId || '',
-        answer: question.studentAnswer || "",
-      };
+        answer: question.studentAnswer || ''
+      }
       const params = {
-        sceneId: this.curRow?.id || "",
+        sceneId: this.curRow?.id || '',
         questionId: question.questionsId || '',
-        nextQuestionId: submitType === 4 ? "" : nextQuestion.questionsId,
-      };
-      this.$emit("onQuestionSave", { answerList, submitType, params });
+        nextQuestionId: submitType === 4 ? '' : nextQuestion.questionsId
+      }
+      this.$emit('onQuestionSave', { answerList, submitType, params })
     },
     // 打开参考答案
     handleShowAnswer(question) {
-      this.showAnswerQuestion = question;
-      this.visibleAnswer = !this.visibleAnswer;
+      this.showAnswerQuestion = question
+      this.visibleAnswer = !this.visibleAnswer
     },
     // 关闭参考答案
     handleVisibleAnswer() {
-      this.visibleAnswer = false;
+      this.visibleAnswer = false
     },
     questionTitle(item, i) {
       const isInjectionFault = this.infos?.userTopicVo?.isInjectionFault
       // 如果是故障注入
       if (isInjectionFault && isInjectionFault == 1) {
-        return `步骤${i + 1}：${item.title}(${item.score}分)`
+        // return `步骤${i + 1}：${item.title}(${item.score}分)`
+        return `步骤${i + 1}`
       }
       return `题目${i + 1}`
     }
-  },
-};
+  }
+}
 </script>
 
 <style lang="scss" scoped>

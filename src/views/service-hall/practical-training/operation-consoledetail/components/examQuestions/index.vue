@@ -293,7 +293,8 @@ export default {
       const isInjectionFault = this.infos?.userTopicVo?.isInjectionFault
       // 如果是故障注入
       if (isInjectionFault && isInjectionFault == 1) {
-        return `步骤${i + 1}：${item.title}(${item.score}分)`
+        // return `步骤${i + 1}：${item.title}(${item.score}分)`
+        return `步骤${i + 1}`
       }
       return `题目${i + 1}`
     }
