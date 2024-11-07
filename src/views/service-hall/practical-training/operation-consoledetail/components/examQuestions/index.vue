@@ -188,7 +188,7 @@ export default {
       showAnswerQuestion: null,
       visibleAnswer: false,
       currentQuestionId: '', // 当前选中的题目id
-      currentQuestion: null // 当前选中的题目
+      currentQuestion: {} // 当前选中的题目
     }
   },
   computed: {
