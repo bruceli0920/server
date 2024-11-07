@@ -1,5 +1,5 @@
 <template>
-  <div class="activities-management" v-loading="loading">
+  <div v-loading="loading" class="activities-management">
     <div class="header">
       <div class="title">评分详情</div>
       <div class="title-button" @click="handleBack">
@@ -17,10 +17,10 @@
           <span>建议用时:</span>{{ activityInfo.totalTime }}分钟
         </div>
         <div class="left">
-          <span>实际用时:</span
-          ><span class="red" style="color: red"
-            >{{ activityInfo.actualTime }}分钟</span
-          >
+          <span>实际用时:</span><span
+            class="red"
+            style="color: red"
+          >{{ activityInfo.actualTime }}分钟</span>
         </div>
       </div>
       <div class="third">
@@ -43,7 +43,7 @@
             <template slot="title">
               <div class="title-header">
                 <div>
-                  <span class="cube"></span>
+                  <span class="cube" />
                   {{
                     converNumber(index + 1) == "十十"
                       ? converNumber(index + 1).substring(1, 0)
@@ -54,9 +54,9 @@
             </template>
             <div class="scene">【场景介绍】：{{ item.introdution }}</div>
             <div
-              class="task-list"
               v-for="(el, i) in item.questionsScoringVos"
               :key="i"
+              class="task-list"
             >
               <div class="title">
                 <div class="elScore">
@@ -72,16 +72,16 @@
                       size="small"
                     >
                       <el-button slot="reference" class="tipbtn">
-                        评分标准<i class="el-icon-info"></i>
+                        评分标准<i class="el-icon-info" />
                       </el-button>
                     </el-popover>
                   </div>
                   <div class="score">
                     评分：<el-input
-                      placeholder="请输入分值"
                       v-model="el.studentScore"
+                      placeholder="请输入分值"
                       @input="handleInput(el)"
-                    ></el-input>
+                    />
                   </div>
 
                   <!-- <el-input
@@ -101,7 +101,7 @@
               <div class="result">
                 <div class="result-label">答案：</div>
                 <!-- <div class="text" v-html="el.studentAnswer"></div> -->
-                <editor-vue ref="editorVue" class="text" v-model="el.studentAnswer" :readonly="true"/>
+                <editor-vue ref="editorVue" v-model="el.studentAnswer" class="text" :readonly="true" />
               </div>
             </div>
           </el-collapse-item>
@@ -128,86 +128,86 @@
 </template>
 
 <script>
-import { Message } from "element-ui";
+import { Message } from 'element-ui'
 import EditorVue from '@/views/operation/list/editor.vue'
-import api from "@/api/score/index.js";
-import { mapGetters } from "vuex";
+import api from '@/api/score/index.js'
+import { mapGetters } from 'vuex'
 
 export default {
-  name: "",
+  name: '',
   components: { EditorVue },
   data() {
     return {
       loading: false,
       activityInfo: {},
       tableData: [],
-      dialogVisible: false,
-    };
+      dialogVisible: false
+    }
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   computed: {
     id() {
-      return this.$route.query.id;
+      return this.$route.query.id
     },
     ...mapGetters([
-      "userOrgName",
-      "userName",
-      "nowRoleId",
-      "userOrgId",
-      "userId",
-    ]),
+      'userOrgName',
+      'userName',
+      'nowRoleId',
+      'userOrgId',
+      'userId'
+    ])
   },
   methods: {
     initData() {
-      this.fetchActivityInfoById();
+      this.fetchActivityInfoById()
     },
     handleClose() {
-      this.dialogVisible = false;
+      this.dialogVisible = false
     },
     converNumber(num) {
-      const units = ["", "十", "百", "千"];
+      const units = ['', '十', '百', '千']
       const numbers = [
-        "零",
-        "一",
-        "二",
-        "三",
-        "四",
-        "五",
-        "六",
-        "七",
-        "八",
-        "九",
-      ];
-      let str = "";
-      num = num.toString();
+        '零',
+        '一',
+        '二',
+        '三',
+        '四',
+        '五',
+        '六',
+        '七',
+        '八',
+        '九'
+      ]
+      let str = ''
+      num = num.toString()
       for (let i = 0; i < num.length; i++) {
-        str += numbers[num[i]] + units[num.length - i - 1];
+        str += numbers[num[i]] + units[num.length - i - 1]
       }
-      return str.replace(/零+/g, "十").replace(/^一十/, "十");
+      return str.replace(/零+/g, '十').replace(/^一十/, '十')
     },
     handleScore(el) {
-      el.isShow = !el.isShow;
+      el.isShow = !el.isShow
     },
     handleInput(el) {
-      el.studentScore = this.validateScore(el.studentScore);
+      el.studentScore = this.validateScore(el.studentScore)
     },
     validateScore(val) {
-      let valueStr = String(val);
-      let validValue = valueStr.replace(/[^\d.-]/g, "");
-      if (validValue.includes("-")) {
-        return null;
+      const valueStr = String(val)
+      let validValue = valueStr.replace(/[^\d.-]/g, '')
+      if (validValue.includes('-')) {
+        return null
       }
-      const decimalCount = (validValue.match(/\./g) || []).length;
+      const decimalCount = (validValue.match(/\./g) || []).length
       if (decimalCount > 1) {
-        validValue = validValue.slice(0, -1);
+        validValue = validValue.slice(0, -1)
       }
-      let num = parseFloat(validValue);
+      const num = parseFloat(validValue)
       if (isNaN(num) || num < 0 || num > 100) {
-        return null;
+        return null
       } else {
-        return num.toString();
+        return num.toString()
       }
 
       // const regex = /^(100(\.0{1,2})?|(\d{1,2})(\.\d{1,2})?)$/;
@@ -223,94 +223,94 @@ export default {
       // }
     },
     fetchActivityInfoById() {
-      this.loading = true;
-      this.loading = false;
+      this.loading = true
+      this.loading = false
       if (this.id) {
         const params = {
           trainingTopicPracticeId: this.id,
           roleId: this.nowRoleId,
-          userId: this.userId,
-        };
+          userId: this.userId
+        }
         api
           .traineesscore(params)
           .then((res) => {
-            const { msg, code, data } = res || {};
-            this.loading = false;
+            const { msg, code, data } = res || {}
+            this.loading = false
             if (code === 200) {
-              this.activityInfo = data;
-              this.tableData = data.topicSceneScoringVos;
+              this.activityInfo = data
+              this.tableData = data.topicSceneScoringVos
               this.tableData.forEach((el) => {
                 el.questionsScoringVos.forEach((e) => {
-                  this.$set(e, "isShow", false);
-                });
-              });
+                  this.$set(e, 'isShow', false)
+                })
+              })
             } else {
-              Message.warning(msg);
+              Message.warning(msg)
             }
           })
           .catch((err) => {
-            this.loading = false;
-          });
+            this.loading = false
+          })
       }
     },
     handleBack() {
       this.$router.push({
-        path: "/sxfwdt/wdsx/sxpft",
-        query: { trainingId: this.activityInfo.trainingId },
-      });
+        path: '/sxfwdt/wdsx/sxpft',
+        query: { trainingId: this.activityInfo.trainingId }
+      })
     },
     async submit() {
-      let flag;
+      let flag
       this.tableData.forEach((ele) => {
         ele?.questionsScoringVos?.forEach((v) => {
           if (!v.studentScore) {
-            flag = true;
+            flag = true
           }
-        });
-      });
+        })
+      })
       if (flag) {
-        this.dialogVisible = true;
-        return;
+        this.dialogVisible = true
+        return
       }
-      this.confirmSubmit();
+      this.confirmSubmit()
     },
 
     async confirmSubmit() {
       const questionInfo = {
-        trainingId: this.activityInfo.trainingId, //活动id
-        examId: this.activityInfo.examId, //试卷id
-        traineesId: this.activityInfo.traineesId, //实训人员id
-        ratingPersonId: Number(this.userId), //评分人id
-        ratingPersonName: this.userName, //评分人名称
-        roleId: Number(this.nowRoleId), //当前用户角色id
-        scoringQuestionsParams: [],
-      };
+        trainingId: this.activityInfo.trainingId, // 活动id
+        examId: this.activityInfo.examId, // 试卷id
+        traineesId: this.activityInfo.traineesId, // 实训人员id
+        ratingPersonId: Number(this.userId), // 评分人id
+        ratingPersonName: this.userName, // 评分人名称
+        roleId: Number(this.nowRoleId), // 当前用户角色id
+        scoringQuestionsParams: []
+      }
 
-      questionInfo.scoringQuestionsParams = [];
+      questionInfo.scoringQuestionsParams = []
       this.tableData.forEach((ele) => {
         ele.questionsScoringVos?.forEach((v) => {
           questionInfo.scoringQuestionsParams.push({
             questionsId: v.questionsId,
-            score: Number(v.studentScore),
-          });
-        });
-      });
-      const { code, msg } = await api.scoringsubmit(questionInfo);
+            score: Number(v.studentScore)
+          })
+        })
+      })
+      const { code, msg } = await api.scoringsubmit(questionInfo)
       if (code == 200) {
-        Message.success(msg);
+        Message.success(msg)
         this.$router.push({
-          path: "/sxfwdt/wdsx/sxpft",
+          path: '/sxfwdt/wdsx/sxpft',
           query: {
             trainingId: this.activityInfo.trainingId,
-            topicIds: this.activityInfo.topicIds.length>=1?this.activityInfo.topicIds.join(","):this.activityInfo.topicIds?.[0],
-          },
-        });
+            topicIds: this.activityInfo.topicIds.length >= 1 ? this.activityInfo.topicIds.join(',') : this.activityInfo.topicIds?.[0]
+          }
+        })
       } else {
-        Message.warning(msg);
+        Message.warning(msg)
       }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .activities-management {
@@ -431,6 +431,7 @@ export default {
       .task-list {
         padding-left: 30px;
         // padding-right: 200px;
+        white-space: break-spaces;
       }
 
       .scene {

@@ -416,6 +416,7 @@ export default {
         .scene-desc {
           margin-left: 16px;
           margin-bottom: 10px;
+          white-space: break-spaces;
         }
       }
       .question-list {
