@@ -799,7 +799,7 @@ export default {
   margin: 0 20px;
   padding: 8px 24px;
   background: #fff;
-
+  min-height: 100%;
   ::v-deep .basicInfo {
     padding-left: 16px;
   }
