@@ -43,7 +43,7 @@
             <div class="left">
               <div class="times">
                 <div class="timeItem" v-if="!startBtnShow">
-                  <span>已用时长</span> ：{{ pastTime }}
+                  {{ ssss }}<span>已用时长</span> ：{{ pastTime }}
                 </div>
                 <div class="timeItem" v-if="!popPgeShow">
                   <span></span>
@@ -111,6 +111,7 @@ import {
   changeExamStatus,
   updateExamContent,
   submitExamContent,
+  getExamTimeApi
 } from "@/api/console/operation.js";
 import dayjs from 'dayjs';
 
@@ -152,6 +153,7 @@ export default {
       showConfirm: false,
       currentScrollTop: 0,
       startTiming: false, // 是否开始计时
+      ssss: 0
     };
   },
   computed: {
@@ -291,8 +293,8 @@ export default {
         // 显示窗口
         // console.log(target.visibilityState, 'nnnnnnnnnnnnnnnn')
         // console.dir(target)
-        this.fetchOperateConsoleDetail(true);
-        // this.refreshTime()
+        // this.fetchOperateConsoleDetail(true);
+        this.refreshTime()
       } else if (target.visibilityState === "hidden") {
         // 隐藏窗口
         // console.log(target.visibilityState, 'mmmmmmmmmmmmmmm')
@@ -301,117 +303,64 @@ export default {
     },
     refreshTime() {
       const { trainingId, topicId } = this.$route.query;
-      if (topicId) {
-        getOperateConsoleDetail({
-          topicId,
-          userId: this.userId,
-          trainingId,
-        })
-          .then((res) => {
-            const { msg, code, data } = res || {};
-            if (code === 200) {
-              if (!data.userTopicVo) {
-                this.startBtnShow = true;
-                this.setTimerForPage(data);
-              } else {
-                this.popPgeShow = false;
-                this.loading = false;
-                const nval = data;
-                if (nval) {
-                  const {
-                    currentTime,
-                    trainingStartTime,
-                    trainingEndTime,
-                    studentStartTime,
-                  } = nval;
-                  if (
-                    nval.userTopicVo?.status == 2 ||
-                    nval.userTopicVo?.status == 4
-                  ) {
-                    const studentStartTimeStamp = nval?.studentStartTime ? dayjs(nval?.studentStartTime).valueOf() : 0
-                    const trainingStartTimeStamp = dayjs(nval?.trainingStartTime).valueOf()
-                    if (studentStartTimeStamp <= trainingStartTimeStamp) {
-                      // 如果已经在实训中, 延长了开始考试时间
-                      this.startBtnShow = true;
-                    } else {
-                      this.startBtnShow = false;
-                    }
-                    this.disabledExam = false;
-                    this.savedisabled = false;
-                    if (!this.startTiming) {
-                      this.startTiming = true;
-                      const ssTime =
-                        studentStartTime && +new Date(studentStartTime).getTime(); //同学开始答题时间
-                      const cTime = currentTime && +new Date(currentTime).getTime(); //系统当前时间
-                      const sTime =
-                        trainingStartTime && +new Date(trainingStartTime).getTime(); // 考试开始时间
-                      const eTime =
-                        trainingEndTime && +new Date(trainingEndTime).getTime(); // 考试结束时间
-                      let restTimeRange = (eTime - cTime) / 1000; // 考试结束时间-当前时间
-                      let testRangeTime = (eTime - sTime) / 1000; //考试时长
-                      this.restTime =
-                        restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0"; // 考试剩余时间
-                      let pastTimeRange;
-                      pastTimeRange = (cTime - sTime) / 1000;
-                      this.pastTime =
-                        pastTimeRange >= testRangeTime
-                          ? this.showtime(testRangeTime)
-                          : this.showtime(pastTimeRange);
-                      if (this.timerForRest) {
-                        clearInterval(this.timerForRest);
-                      }
-                      this.timerForRest = setInterval(() => {
-                        if (restTimeRange > 0) {
-                          restTimeRange -= 1;
-                          this.restTime =
-                            restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0";
-                          pastTimeRange += 1;
-                          this.pastTime =
-                            pastTimeRange >= testRangeTime
-                              ? this.showtime(testRangeTime)
-                              : this.showtime(pastTimeRange);
-                        }
-                        if (restTimeRange <= 0 && !this.showConfirm) {
-                          this.showConfirm = true;
-                          clearInterval(this.timerForRest);
-                          this.$confirm("考试时间到", "提示", {
-                            confirmButtonText: "确认提交",
-                            cancelButtonText: "取消",
-                            showCancelButton: false, //不显示取消按钮
-                            showClose: false,
-                            closeOnClickModal: false,
-                            type: "warning",
-                          })
-                            .then(() => {
-                              this.savedisabled = true;
-                              this.handleSubmit();
-                            })
-                            .catch(() => {
-                              clearInterval(this.timerForSave);
-                            })
-                            .finally(() => {
-                              this.showConfirm = false;
-                            });
-                        }
-                      }, 1000);
-                    }
-                  }
+      // getOperateConsoleDetail getExamTimeApi
+      getExamTimeApi({ topicId, userId: this.userId, trainingId,}).then((res) => {
+        const { msg, code, data } = res || {};
+        if (code === 200) {
+          const nval = data || {};
+          this.ssss++
+          const { currentTime, trainingStartTime, trainingEndTime, studentStartTime } = nval;
+          if (!this.startTiming) {
+              this.startTiming = true;
+              const ssTime = studentStartTime && +new Date(studentStartTime).getTime(); //同学开始答题时间
+              const cTime = currentTime && +new Date(currentTime).getTime(); //系统当前时间
+              const sTime = trainingStartTime && +new Date(trainingStartTime).getTime(); // 考试开始时间
+              const eTime = trainingEndTime && +new Date(trainingEndTime).getTime(); // 考试结束时间
+              let restTimeRange = (eTime - cTime) / 1000; // 考试结束时间-当前时间
+              let testRangeTime = (eTime - sTime) / 1000; //考试时长
+              this.restTime = restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0"; // 考试剩余时间
+              let pastTimeRange;
+              pastTimeRange = (cTime - sTime) / 1000;
+              // 考试使用时间
+              this.pastTime = pastTimeRange >= testRangeTime ? this.showtime(testRangeTime) : this.showtime(pastTimeRange);
+              if (this.timerForRest) {
+                clearInterval(this.timerForRest);
+              }
+              this.timerForRest = setInterval(() => {
+                if (restTimeRange > 0) {
+                  restTimeRange -= 1;
+                  this.restTime = restTimeRange > 0 ? this.showtime(restTimeRange) : "0:0:0";
+                  pastTimeRange += 1;
+                  this.pastTime = pastTimeRange >= testRangeTime ? this.showtime(testRangeTime) : this.showtime(pastTimeRange);
                 }
-
-              }
-            } else {
-              if (msg == "试卷已提交") {
-                this.examEnd = true;
-              }
-              Message.warning(msg);
+                if (restTimeRange <= 0 && !this.showConfirm) {
+                  this.showConfirm = true;
+                  clearInterval(this.timerForRest);
+                  this.$confirm("考试时间到", "提示", {
+                    confirmButtonText: "确认提交",
+                    cancelButtonText: "取消",
+                    showCancelButton: false, //不显示取消按钮
+                    showClose: false,
+                    closeOnClickModal: false,
+                    type: "warning",
+                  })
+                    .then(() => {
+                      this.savedisabled = true;
+                      this.handleSubmit();
+                    })
+                    .catch(() => {
+                      clearInterval(this.timerForSave);
+                    })
+                    .finally(() => {
+                      this.showConfirm = false;
+                    });
+                }
+              }, 1000);
             }
-          })
-          .catch((err) => {
-            this.loading = false;
-          });
-      }
+        }
+      })
     },
-    fetchOperateConsoleDetail(flag) {
+    fetchOperateConsoleDetail() {
       this.examEnd = false;
       this.loading = true;
       // this.loading = false;
@@ -446,9 +395,7 @@ export default {
                 } else {
                   this.startBtnShow = true;
                 }
-                if (!flag) {
-                  this.refreshKey = this.$uuid();
-                }
+                this.refreshKey = this.$uuid();
                 // if (data.status == 4) {
                 //   this.$confirm("考试已被终止", "提示", {
                 //     confirmButtonText: "确认提交",

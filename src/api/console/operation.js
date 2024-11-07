@@ -140,3 +140,10 @@ export function getTestStatus(params) {
   })
 }
 
+// 获取课题时间信息
+export function getExamTimeApi(params) {
+  return request({
+    url: `/operationConsole/${params.trainingId || ''}/${params.topicId || ''}/${params.userId || ''}/getExamTime`,
+    method: 'get'
+  })
+}
