@@ -697,7 +697,9 @@ export default {
   font-weight: 600;
   color: #606266;
   padding-bottom: 48px;
-
+  ::v-deep .el-table {
+    max-height: unset !important;
+  }
   .innertable {
     width: calc(100% - 112px);
     margin-left: 112px;
