@@ -328,7 +328,7 @@ export default {
           userId: row.userId,
         },
       ];
-      this.loading = true;
+      // this.loading = true;
       api
         .exportStudentAnswers(params)
         .then((res) => {
@@ -360,7 +360,7 @@ export default {
           userId: v.userId,
         });
       });
-      this.loading = true;
+      // this.loading = true;
       api
         .exportStudentAnswers(params)
         .then((res) => {
@@ -387,7 +387,7 @@ export default {
         trainingId: this.id,
         topicIds: topicIdList.join(","),
       };
-      this.loading = true;
+      // this.loading = true;
       api
         .exportAnswers(params)
         .then((res) => {
@@ -402,7 +402,6 @@ export default {
     },
     // 导出评分
     handleExportScore(row, singleFlag) {
-      console.log(row);
       let userScoreByJudgeList = [];
       if (!singleFlag) {
         if (!this.selectionRows.length)
@@ -422,7 +421,7 @@ export default {
         userScoreByJudgeList = [{ topicId: row.topicId, userId: row.userId }];
       }
 
-      this.loading = true;
+      // this.loading = true;
 
       const params = {
         trainingId: Number(this.id),
