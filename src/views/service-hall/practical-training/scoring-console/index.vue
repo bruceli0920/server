@@ -116,7 +116,7 @@ import BasicInfo from "./components/BasicInfo/index.vue";
 import { Message } from "element-ui";
 import { mapGetters } from "vuex";
 import api from "@/api/score/index.js";
-import { puclicDownloadExcel } from "@/api/public";
+import { puclicDownloadExcel, puclicDownloadUrl } from "@/api/public";
 import { formatTimee } from "@/utils/index";
 export default {
   name: "",
@@ -319,18 +319,16 @@ export default {
         };
       }
     },
-    // 导出学生答案
+    // 单个导出学生答案
     handleExportTest(row) {
-      const params = [
-        {
-          trainingId: Number(this.id),
-          topicId: row.topicId,
-          userId: row.userId,
-        },
-      ];
+      const params = {
+        trainingId: Number(this.id),
+        topicId: row.topicId,
+        userId: row.userId,
+      }
       // this.loading = true;
       api
-        .exportStudentAnswers(params)
+        .exportStudentAnswer(params)
         .then((res) => {
           const { data, fileName } = res;
           if (data.type === "application/json")
@@ -361,13 +359,29 @@ export default {
         });
       });
       // this.loading = true;
+      // api
+      //   .exportStudentAnswers(params)
+      //   .then((res) => {
+      //     console.log(res, 'uuuuuuu')
+      //     const { data, fileName } = res;
+      //     if (data.type === "application/json")
+      //       return this.$message.error("文件导出异常，请联系管理员");
+      //     puclicDownloadExcel(data, fileName);
+      //   })
+      //   .finally(() => {
+      //     this.loading = false;
+      //   });
       api
-        .exportStudentAnswers(params)
+        .exportStudentAnswersNew(params)
         .then((res) => {
           const { data, fileName } = res;
-          if (data.type === "application/json")
-            return this.$message.error("文件导出异常，请联系管理员");
-          puclicDownloadExcel(data, fileName);
+          const filePath = data.replace(/\\/g, '\/')
+          puclicDownloadUrl({ 
+            url: '/down/downloadZip', 
+            dir: '/cloud',
+            params: `filePath=${filePath}`
+          })
+          // window.open(`${window.location.protocol}//${window.location.host}/cloud/down/downloadZip?filePath=${filePath}`, '_blank')
         })
         .finally(() => {
           this.loading = false;
