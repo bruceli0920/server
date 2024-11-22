@@ -326,7 +326,7 @@ export default {
         topicId: row.topicId,
         userId: row.userId,
       }
-      // this.loading = true;
+      this.loading = true;
       api
         .exportStudentAnswer(params)
         .then((res) => {
@@ -358,7 +358,7 @@ export default {
           userId: v.userId,
         });
       });
-      // this.loading = true;
+      this.loading = true;
       // api
       //   .exportStudentAnswers(params)
       //   .then((res) => {
@@ -374,6 +374,7 @@ export default {
       api
         .exportStudentAnswersNew(params)
         .then((res) => {
+          // this.loading = false;
           const { data, fileName } = res;
           const filePath = data.replace(/\\/g, '\/')
           puclicDownloadUrl({ 
@@ -401,7 +402,7 @@ export default {
         trainingId: this.id,
         topicIds: topicIdList.join(","),
       };
-      // this.loading = true;
+      this.loading = true;
       api
         .exportAnswers(params)
         .then((res) => {
