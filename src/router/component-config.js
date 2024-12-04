@@ -38,6 +38,9 @@ import PracticalTrainingReview from "@/views/practical-training-review/index.vue
 import TrainingConsoleList from "@/views/service-hall/practical-training/training-console-list/index.vue"; // 控制台列表
 import Experiment from "@/views/topic/experiment/index.vue"; // 实训实验
 import ScoringConsoleList from "@/views/service-hall/practical-training/taskscore-console/index.vue"; // 实训评分台-新
+import MaintenanceHistory from "@/views/maintenance/index.vue"; // 检修历史记录
+import MaintenanceType from "@/views/maintenance/maintenancetype.vue"; // 检修验证类型
+
 
 import TaskRecordNew from "@/views/service-hall/practical-lookback/lookback-list/index.vue"; // 实训任务回顾
 import LookBackPersonDetails from "@/views/service-hall/practical-lookback/lookback-persondetails/index.vue"; // 实训任务回顾-详情
@@ -96,5 +99,7 @@ export const pages = {
   TaskAnalysis,
   DispatchPlatform,
   PracticalTrainingReviewList,
-  DispatchPlatformList
+  DispatchPlatformList,
+  MaintenanceHistory,
+  MaintenanceType
 };

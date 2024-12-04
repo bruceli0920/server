@@ -11,6 +11,7 @@ import taskRoutes from '@/router/modules/task.js' // 实训任务管理路由
 import topicRoutes from '@/router/modules/topic.js' // 实训课题管理路由
 import statRoutes from '@/router/modules/stat.js' // 实训统计分析路由
 import systemRoutes from '@/router/modules/system.js' // 实训统计分析路由
+import maintenanceRoutes from '@/router/modules/maintenance.js' // 检修验证路由
 import backendRoutes from '@/router/modules/backend.js' // 有菜单的管理后台页面路由
 import noMenuBackendRoutes from '@/router/modules/no-menu-backend.js' // 无菜单的管理后台页面路由
 
