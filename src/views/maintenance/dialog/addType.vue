@@ -53,14 +53,14 @@
         label="关联云组件"
         :rules="{
           required: 'true',
-          message: '请选择先关',
+          message: '请选择相关云组件',
           trigger: 'change',
         }"
         prop="platform"
       >
         <el-select
           :disabled="titleData == 2"
-          v-model="form.platform"
+          v-model="form.cloude"
           placeholder="请选择"
           :popper-append-to-body="false"
         >
@@ -127,6 +127,10 @@ export default {
       cloudPlatformList: [
         { id: 1, name: "国网云(阿里)" },
         { id: 2, name: "国网云(华为)" },
+      ],
+      cloude: [
+        { id: 1, name: "vpc" },
+        { id: 2, name: "数据库" },
       ],
       rules: {
         name: [{ required: true, message: "请输入名称", trigger: "blur" }],

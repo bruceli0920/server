@@ -1,6 +1,6 @@
 import router from '@/router'
 import store from './store'
-import { Message } from 'element-ui'
+import { MessageBox, Message } from 'element-ui'
 import NProgress from 'nprogress' // progress bar
 import 'nprogress/nprogress.css' // progress bar style
 import { getToken } from '@/utils/auth' // get token from cookie
@@ -54,13 +54,21 @@ router.beforeEach(async(to, from, next) => {
   } else {
     // 未登录，不在白名单的都跳转到首页
     // next()
-    await store.dispatch('user/resetToken')
-    localStorage.clear()
-    if (whiteList.findIndex(v => v === to.path) !== -1) {
-      next()
-    } else {
-      location.href = '/home'
-    }
+    // 登录过期处理
+    MessageBox.confirm('登陆已过期，请重新登陆', '', {
+      confirmButtonText: '确 定',
+      cancelButtonText: '取 消',
+      type: 'warning'
+    }).finally(async() => {
+      await store.dispatch('user/resetToken')
+      localStorage.clear()
+      if (whiteList.findIndex(v => v === to.path) !== -1) {
+        next()
+      } else {
+        location.href = '/home'
+      }
+    })
+
   }
 })
 
