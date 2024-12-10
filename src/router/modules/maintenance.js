@@ -22,6 +22,18 @@ const routeItems = [
         name: "maintenanceHistory",
         meta: { title: "检修历史记录", icon: "home" },
       },
+      {
+        path: "maintenanceTask",
+        component: () => import("@/views/maintenance/maintenancetask"),
+        name: "maintenanceTask",
+        meta: { title: "检修验证任务", icon: "home" },
+      },
+      // {
+      //   path: "maintenanceQuestion",
+      //   component: () => import("@/views/maintenance/question/index"),
+      //   name: "maintenanceQuestion",
+      //   meta: { title: "检修验证问题", icon: "home" },
+      // },
     ],
   },
 ];

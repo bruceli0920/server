@@ -51,6 +51,13 @@ const routeItems = [
             meta: { title: '评分页面', icon: 'assets' },
             hidden: true
           },
+          {
+            path: 'maintenanceQuestion',
+            name: 'maintenanceQuestion',
+            component: () => import('@/views/maintenance/question/index.vue'),
+            meta: { title: '检修任务页面', icon: 'assets' },
+            hidden: true
+          },
         ]
     },
 ]
