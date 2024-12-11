@@ -42,7 +42,7 @@ import MaintenanceHistory from "@/views/maintenance/index.vue"; // 检修历史�
 import MaintenanceType from "@/views/maintenance/maintenancetype.vue"; // 检修验证类型
 import MaintenanceTask from "@/views/maintenance/maintenancetask"; // 检修验证任务
 import MaintenanceQuestion from "@/views/maintenance/question/index.vue"; // 检修验证问题
-
+import MaintenanceProgress from "@/views/maintenance/progress/index.vue"; // 检修验证进展
 
 import TaskRecordNew from "@/views/service-hall/practical-lookback/lookback-list/index.vue"; // 实训任务回顾
 import LookBackPersonDetails from "@/views/service-hall/practical-lookback/lookback-persondetails/index.vue"; // 实训任务回顾-详情
@@ -105,5 +105,6 @@ export const pages = {
   MaintenanceHistory,
   MaintenanceType,
   MaintenanceTask,
-  MaintenanceQuestion
+  MaintenanceQuestion,
+  MaintenanceProgress
 };

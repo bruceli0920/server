@@ -46,11 +46,14 @@
             <el-button size="mini" type="text " @click="handleDelete(data.row)"
               >删除</el-button
             >
-            <el-button size="mini" type="text " @click="handleDelete(data.row)"
+            <el-button size="mini" type="text " @click="handleProgress(data.row)"
               >进展</el-button
             >
             <el-button size="mini" type="text " @click="handlequestion(data.row)"
               >问题</el-button
+            >
+            <el-button v-if="data.row.status==='已结束'" size="mini" type="text " @click="handlequestion(data.row)"
+              >下载</el-button
             >
           </div>
         </template>
@@ -85,6 +88,7 @@ export default {
         { prop: "name", label: "检修名称", type: "input", columnConfig: {} },
         { prop: "describes", label: "描述", type: "input", columnConfig: {} },
         { prop: "type", label: "检修类型", type: "input", columnConfig: {} },
+        { prop: "status", label: "检修状态", type: "input", columnConfig: {} },
         {
           prop: "createName",
           label: "检修人",
@@ -117,7 +121,8 @@ export default {
           name: "12月5号ECS检修",
           updateName: null,
           updateTime: null,
-          type:"组件升级"
+          type:"组件升级",
+          status:"检修中"
         },
         {
           createName: "admin",
@@ -128,7 +133,8 @@ export default {
           name: "12月4号SLB升级",
           updateName: null,
           updateTime: null,
-          type:"组件升级"
+          type:"组件升级",
+          status:"已结束"
         },
       ],
       total: null,
@@ -207,6 +213,15 @@ export default {
     handlequestion(row){
       return this.$router.push({
           path: "/nomenubackend/maintenanceQuestion",
+          query: {
+            trainingId: row.id,
+          },
+        });
+        return;
+    },
+    handleProgress(row){
+      return this.$router.push({
+          path: "/nomenubackend/maintenanceProgress",
           query: {
             trainingId: row.id,
           },
