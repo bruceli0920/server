@@ -44,6 +44,9 @@ import MaintenanceTask from "@/views/maintenance/maintenancetask"; // 检修验�
 import MaintenanceQuestion from "@/views/maintenance/question/index.vue"; // 检修验证问题
 import MaintenanceProgress from "@/views/maintenance/progress/index.vue"; // 检修验证进展
 
+import TaskRecordNew from '@/views/service-hall/practical-lookback/lookback-list/index.vue' // 实训任务回顾
+import LookBackPersonDetails from '@/views/service-hall/practical-lookback/lookback-persondetails/index.vue' // 实训任务回顾-详情
+
 import TrainDetail from '@/views/service-hall/practical-training/training-detail/index.vue' // 培训详情
 import TaskAnalysis from '@/views/analysis/task-analysis/index.vue' // 培训详情
 
