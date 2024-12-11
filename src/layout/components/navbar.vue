@@ -586,7 +586,7 @@ export default {
           //   userName: res.data.userName,
           //   phone: res.data.phone,
           //   nickName: "",
-          //   roles: res.data.roleIds,
+          //   roles: res.data.roleList,
           //   userOrgName: res.data.userOrgName,
           //   userOrgId: res.data.userOrgId,
           //   nowRoleId: res.data.nowRoleId,
