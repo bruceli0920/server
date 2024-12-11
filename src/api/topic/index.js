@@ -175,17 +175,18 @@ export default {
       params
     })
   },
-  findSupportsName(params) {
-    return request({
-      url: `supportsSystem/findSupportsName`,
-      method: 'GET',
-      params
-    })
-  },
+  // findSupportsName(params) {
+  //   return request({
+  //     url: `supportsSystem/findSupportsName`,
+  //     method: 'GET',
+  //     params
+  //   })
+  // },
   // 实训试验--列表查询
   scenepagelist(data) {
     return request({
-      url: `scene/scenepagelist`,
+      // url: `scene/scenepagelist`,
+      url: `scene/scenePageListKy`,
       method: 'post',
       data
     })
@@ -255,6 +256,14 @@ export default {
       url: `topic/resetTopic`,
       method: 'get',
       params
+    })
+  },
+  // 实训实验上架下架接口
+  onOrOffScene(data) {
+    return request({
+      url: `scene/onOrOffScene`,
+      method: 'post',
+      data
     })
   }
 }

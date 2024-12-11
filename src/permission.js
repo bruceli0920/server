@@ -68,10 +68,6 @@ router.beforeEach(async(to, from, next) => {
         location.href = '/home'
       }
     })
-<<<<<<< HEAD
-
-=======
->>>>>>> develop
   }
 })
 
