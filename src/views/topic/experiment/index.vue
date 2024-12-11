@@ -104,6 +104,33 @@
           />
         </div>
       </template>
+      <template v-else-if="dialogInfo.type === 'tag'">
+        <div v-loading="dialogInfo.loading" class="form-info">
+          <el-row class="tag-item tag-item-flex">
+            <span class="tag-item-label">场景名称：</span>
+            <span class="tag-item-value">{{ tagInfo.sceneName || '--' }}</span>
+          </el-row>
+          <el-row class="tag-item">
+            <div class="tag-item-title">
+              <span class="tag-item-title">标签列表</span>
+              <el-checkbox v-model="checkAll" :indeterminate="indeterminate" @change="changeCheckAll">全选</el-checkbox><span><span class="num">{{ tagInfo.list.length }}</span>/{{ allTagList.length }}</span>
+            </div>
+            <div class="tag-item-content">
+              <el-checkbox-group v-model="tagInfo.list" @change="handleItemChange">
+                <el-checkbox v-for="item in allTagList" :key="item" :label="item">{{ item || '--' }}</el-checkbox>
+              </el-checkbox-group>
+            </div>
+          </el-row>
+          <el-row class="tag-item">
+            <div class="tag-item-title">难易程度</div>
+            <div class="tag-item-content">
+              <el-radio-group v-model="tagInfo.difficulty">
+                <el-radio v-for="item in difficultyList" :key="item.id" :label="item.id">{{ item.name }}</el-radio>
+              </el-radio-group>
+            </div>
+          </el-row>
+        </div>
+      </template>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogInfo.dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="handleConfirm">确 定</el-button>
@@ -132,6 +159,12 @@ const categoryList = [
   { id: 1, name: '运营类' },
   { id: 2, name: '运维类' }
 ]
+// 难易程度
+const difficultyList = [
+  { id: 1, name: '简单' },
+  { id: 2, name: '一般' },
+  { id: 3, name: '困难' }
+]
 
 const validateInteger = (rule, value, callback) => {
   const phoneReg = /^[1-9]\d*$/
@@ -149,6 +182,7 @@ export default {
   data() {
     return {
       typeList,
+      difficultyList,
       currentType: '1',
       searchFields: [
         {
@@ -194,7 +228,8 @@ export default {
         dialogType: 'add', // 可选 add delete update
         dialogWidth: '50%',
         data: null,
-        dialogTop: '8vh'
+        dialogTop: '8vh',
+        loading: false
       },
       viewDetail: {
         basicFields: [],
@@ -242,7 +277,16 @@ export default {
           { validator: validateInteger, trigger: 'blur' }
         ]
       },
-      refreshKey: this.$uuid()
+      refreshKey: this.$uuid(),
+      allTagList: [], // 全量标签数据
+      checkAll: false,
+      indeterminate: false,
+      tagInfo: {
+        sceneName: '',
+        list: [], // 标签数据
+        difficulty: [], // 难易程度 1简单 2一般 3困难
+        sceneId: '' // 场景id
+      }
     }
   },
   mounted() {
@@ -298,6 +342,11 @@ export default {
             v.options = res.data || []
           }
         })
+      })
+      api.sceneLabelList().then(res => {
+        if (res.code == 200) {
+          this.allTagList = res.data
+        }
       })
     },
     initData() {
@@ -421,6 +470,7 @@ export default {
         if (type === 'add') return this.addRow()
         if (type === 'update') return this.updateRow()
         if (type === 'delete') return this.deleteRow()
+        if (type === 'tag') return this.updateTagInfo()
       }
     },
     addRow() {
@@ -484,6 +534,51 @@ export default {
           }
         })
       })
+    },
+    showTag(row) {
+      console.log(row)
+      this.dialogInfo.title = '标签管理'
+      this.dialogInfo.type = 'tag'
+      this.dialogInfo.data = _.cloneDeep(row)
+      this.dialogInfo.dialogWidth = '840px'
+      this.dialogInfo.dialogTop = '8vh'
+      this.dialogInfo.dialogVisible = true
+      this.dialogInfo.loading = true
+      this.tagInfo.list = []
+      this.tagInfo.difficulty = ''
+      this.tagInfo.sceneId = row.id
+      this.tagInfo.sceneName = row.name
+      api.sceneLabel({ id: row.id }).then(res => {
+        if (res.code == 200) {
+          this.tagInfo.list = res?.data?.list || []
+          this.tagInfo.difficulty = res?.data?.difficulty || ''
+        }
+      }).finally(() => {
+        this.dialogInfo.loading = false
+      })
+    },
+    changeCheckAll(val) {
+      this.tagInfo.list = val ? this.allTagList.map(v => v || '--') : []
+      this.indeterminate = false
+    },
+    handleItemChange(value) {
+      this.indeterminate = value.length > 0 && value.length < this.allTagList.length
+      this.checkAll = value.length === this.allTagList.length
+    },
+    updateTagInfo() {
+      api.updateSceneLabel({
+        list: this.tagInfo.list,
+        difficulty: this.tagInfo.difficulty,
+        sceneId: this.tagInfo.sceneId
+      })
+        .then(res => {
+          if (res.code == 200) {
+            this.$message.success(res.msg)
+            this.dialogInfo.dialogVisible = false
+          } else {
+            this.$message.error(res.msg)
+          }
+        })
     }
   }
 }
@@ -523,6 +618,35 @@ export default {
         font-size: 16px;
         font-weight: 600;
         margin-bottom: 8px;
+    }
+    .tag-item {
+        margin-bottom: 24px;
+        .tag-item-label {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .tag-item-title {
+            margin-bottom: 12px;
+            margin-right: 36px;
+        }
+        .tag-item-content {
+            border: 1px solid rgb(228, 228, 228);
+            flex: 1;
+            padding: 16px;
+            min-height: 100px;
+            max-height: 200px;
+            overflow: auto;
+            ::v-deep .el-checkbox {
+                margin-bottom: 16px;
+            }
+            .num{
+                color: #09b28e;
+            }
+        }
+    }
+    .tag-item-flex {
+        display: flex;
+        align-items: baseline;
     }
 }
 </style>

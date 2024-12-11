@@ -265,5 +265,27 @@ export default {
       method: 'post',
       data
     })
+  },
+  // 场景全量标签列表查询
+  sceneLabelList() {
+    return request({
+      url: `scene/sceneLabelList`,
+      method: 'get'
+    })
+  },
+  // 场景使用标签列表查询
+  sceneLabel(data) {
+    return request({
+      url: `scene/${data.id}/sceneLabel`,
+      method: 'get'
+    })
+  },
+  // 更新场景标签信息
+  updateSceneLabel(data) {
+    return request({
+      url: `scene/updateSceneLabel`,
+      method: 'post',
+      data
+    })
   }
 }
