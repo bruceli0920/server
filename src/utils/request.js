@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { MessageBox, Message } from 'element-ui'
 import store from '@/store'
+import { removeToken } from '@/utils/auth'
 // console.log(process.env.VUE_APP_BASE_API, 'yyyyyyy')
 // create an axios instance
 const service = axios.create({
@@ -60,10 +61,27 @@ service.interceptors.response.use(
         code: 200
       }
     }
-    // console.log(response, '响应拦截......')
+    // console.log(response, '响应拦截......response')
     return response.data
   },
   (error) => {
+    // console.log(error, '响应拦截......error')
+    const { status, data } = error.response
+    const { msg, code } = data
+    if (status === 401) {
+      // 登录过期处理
+      MessageBox.confirm(msg, '', {
+        confirmButtonText: '确 定',
+        cancelButtonText: '取 消',
+        type: 'warning'
+      }).finally(async() => {
+        await store.dispatch('user/resetToken')
+        localStorage.clear()
+        removeToken()
+        window.location.href = `${window.location.origin}/home`
+      })
+      return Promise.reject(error)
+    }
     // 对响应错误做点什么
     // if (!time) {
     //   time = setTimeout(() => {

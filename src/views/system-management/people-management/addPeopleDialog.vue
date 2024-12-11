@@ -178,7 +178,7 @@ export default {
           this.form[key] = this.detailInfo[key]
         })
         this.form.id = this.detailInfo.id
-        this.form.roleId = this.detailInfo.roleIds?.map((v) => v.id)
+        this.form.roleId = this.detailInfo.roleList?.map((v) => v.id)
       }
     },
     confirm(formName) {

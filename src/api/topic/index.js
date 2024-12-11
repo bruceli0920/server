@@ -175,17 +175,18 @@ export default {
       params
     })
   },
-  findSupportsName(params) {
-    return request({
-      url: `supportsSystem/findSupportsName`,
-      method: 'GET',
-      params
-    })
-  },
+  // findSupportsName(params) {
+  //   return request({
+  //     url: `supportsSystem/findSupportsName`,
+  //     method: 'GET',
+  //     params
+  //   })
+  // },
   // 实训试验--列表查询
   scenepagelist(data) {
     return request({
-      url: `scene/scenepagelist`,
+      // url: `scene/scenepagelist`,
+      url: `scene/scenePageListKy`,
       method: 'post',
       data
     })
@@ -255,6 +256,36 @@ export default {
       url: `topic/resetTopic`,
       method: 'get',
       params
+    })
+  },
+  // 实训实验上架下架接口
+  onOrOffScene(data) {
+    return request({
+      url: `scene/onOrOffScene`,
+      method: 'post',
+      data
+    })
+  },
+  // 场景全量标签列表查询
+  sceneLabelList() {
+    return request({
+      url: `scene/sceneLabelList`,
+      method: 'get'
+    })
+  },
+  // 场景使用标签列表查询
+  sceneLabel(data) {
+    return request({
+      url: `scene/${data.id}/sceneLabel`,
+      method: 'get'
+    })
+  },
+  // 更新场景标签信息
+  updateSceneLabel(data) {
+    return request({
+      url: `scene/updateSceneLabel`,
+      method: 'post',
+      data
     })
   }
 }

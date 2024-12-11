@@ -44,16 +44,14 @@ import MaintenanceTask from "@/views/maintenance/maintenancetask"; // 检修验�
 import MaintenanceQuestion from "@/views/maintenance/question/index.vue"; // 检修验证问题
 import MaintenanceProgress from "@/views/maintenance/progress/index.vue"; // 检修验证进展
 
-import TaskRecordNew from "@/views/service-hall/practical-lookback/lookback-list/index.vue"; // 实训任务回顾
-import LookBackPersonDetails from "@/views/service-hall/practical-lookback/lookback-persondetails/index.vue"; // 实训任务回顾-详情
+import TrainDetail from '@/views/service-hall/practical-training/training-detail/index.vue' // 培训详情
+import TaskAnalysis from '@/views/analysis/task-analysis/index.vue' // 培训详情
 
-import TrainDetail from "@/views/service-hall/practical-training/training-detail/index.vue"; // 培训详情
-import TaskAnalysis from "@/views/analysis/task-analysis/index.vue"; // 培训详情
+import DispatchPlatform from '@/views/dispatch-platform/index.vue' // 调度平台
+import PracticalTrainingReviewList from '@/views/service-hall/spectator-stand/index.vue' // 观赛台-列表（观摩人员）
 
-import DispatchPlatform from "@/views/dispatch-platform/index.vue"; // 调度平台
-import PracticalTrainingReviewList from "@/views/service-hall/spectator-stand/index.vue"; // 观赛台-列表（观摩人员）
-
-import DispatchPlatformList from "@/views/service-hall/practical-training/dispatch-platform-list/index.vue"; // 控制台列表
+import DispatchPlatformList from '@/views/service-hall/practical-training/dispatch-platform-list/index.vue' // 控制台列表
+import OperationHome from '@/views/topic/operationHome/index.vue' // 实操主页
 export const pages = {
   Layout,
   LayoutNo,
@@ -106,5 +104,6 @@ export const pages = {
   MaintenanceType,
   MaintenanceTask,
   MaintenanceQuestion,
-  MaintenanceProgress
+  MaintenanceProgress,
+  OperationHome
 };
