@@ -152,7 +152,7 @@ export default {
         type: this.searchData?.platform || '',
         pageSize: this.pageInfo.pageSize || 10,
         pageNum: this.pageInfo.currentPage || 1,
-        flag: '1'
+        flag: '0'
       }
       api.scenepagelist(params).then(res => {
         this.tableData = res.data?.list || []
