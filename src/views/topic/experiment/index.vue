@@ -651,4 +651,7 @@ export default {
         align-items: baseline;
     }
 }
+::v-deep .el-dialog__body {
+  padding: 0 20px;
+}
 </style>
