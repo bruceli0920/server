@@ -58,6 +58,14 @@ const routeItems = [
             meta: { title: '检修任务页面', icon: 'assets' },
             hidden: true
           },
+          {
+            path: 'maintenanceProgress',
+            name: 'maintenanceProgress',
+            component: () => import('@/views/maintenance/progress/index.vue'),
+            meta: { title: '检修任务进展', icon: 'assets' },
+            hidden: true
+          },
+          
         ]
     },
 ]
