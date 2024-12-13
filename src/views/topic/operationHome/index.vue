@@ -1,9 +1,18 @@
 <template>
   <div class="operation-home">
     <div class="operation-home-header">
-      <div class="title">科目推荐：</div>
+      <div class="search">
+        <ex-form
+          ref="systemForm"
+          :fields="searchFields"
+          :model="searchData"
+          label-suffix="："
+          label-width="100px"
+        />
+      </div>
     </div>
     <div class="operation-home-main">
+      <div class="label">科目推荐：</div>
       <div class="list">
         <div v-for="item in tableData" :key="item.id" class="list-item">
           <div class="list-item-title">
@@ -100,7 +109,38 @@ export default {
       columnConfig: {
         minWidth: '200px'
       },
-      currentType: '1'
+      currentType: '1',
+      searchFields: [
+        {
+          prop: 'difficulty',
+          label: '难易程度',
+          minWidth: '180',
+          type: 'radio-button',
+          options: [
+            { value: '', label: '全部' },
+            { value: 1, label: '简单' },
+            { value: 2, label: '一般' },
+            { value: 3, label: '困难' }
+          ],
+          config: { size: 'mini' },
+          eventConfig: { input: this.difficultyChange },
+          span: 8
+        },
+        {
+          prop: 'list',
+          label: '云产品组件',
+          type: 'checkbox',
+          options: [],
+          optionConfig: { value: 'id', label: 'name' },
+          config: { size: 'mini' },
+          eventConfig: { change: this.listChange },
+          span: 16
+        }
+      ],
+      searchData: {
+        list: [],
+        difficulty: ''
+      }
     }
   },
   computed: {
@@ -143,7 +183,19 @@ export default {
     this.initData()
   },
   methods: {
+    getOptions() {
+      // 获取标签列表
+      api.sceneLabelList().then(res => {
+        if (res.code == 200) {
+          this.searchFields[1].options = (res.data || []).map(v => {
+            return { id: v, name: v }
+          })
+          console.log(this.searchFields)
+        }
+      })
+    },
     initData() {
+      this.getOptions()
       this.getTableList()
     },
     getTableList() {
@@ -152,7 +204,9 @@ export default {
         type: this.searchData?.platform || '',
         pageSize: this.pageInfo.pageSize || 10,
         pageNum: this.pageInfo.currentPage || 1,
-        flag: '0'
+        flag: '0',
+        // flag: '2',
+        ...this.searchData
       }
       api.scenepagelist(params).then(res => {
         this.tableData = res.data?.list || []
@@ -182,6 +236,14 @@ export default {
       }).finally(() => {
         this.dialogInfo.loading = false
       })
+    },
+    listChange(value) {
+      console.log(value, 'listChange')
+      this.getTableList()
+    },
+    difficultyChange(value) {
+      console.log(value, 'difficultyChange')
+      this.getTableList()
     }
   }
 }
@@ -195,20 +257,23 @@ export default {
   flex-direction: column;
   .operation-home-header {
     margin-bottom: 16px;
-    .title {
-      font-weight: 500;
+    .search {
+      min-width: 1000px;
     }
   }
   .operation-home-main {
     flex: 1;
     overflow: hidden;
+    display: flex;
     .list {
+      flex: 1;
       height: 100%;
       overflow: auto;
       .list-item {
         display: inline-block;
         height: 340px;
-        width: 265px;
+        width: calc((100% - 32px) * 1/5 - 12px);
+        min-width: 265px;
         border: 1px solid #dcdfe6;
         margin: 0 12px 12px 0;
         overflow: auto;
@@ -265,6 +330,10 @@ export default {
   .operation-home-footer {
     margin-top: 8px;
     text-align: center;
+  }
+  .label {
+    font-weight: 500;
+    margin-right: 10px;
   }
 }
 .form-info {
