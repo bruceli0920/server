@@ -167,7 +167,7 @@ export default {
     },
     // 查看数据
     handleViewRow(row) {
-      this.currentType = String(row.flag || 1)
+      this.currentType = String(row.flagId || 1)
       this.dialogInfo.title = '实验详情'
       this.dialogInfo.type = 'detail'
       this.dialogInfo.data = _.cloneDeep(row)
