@@ -344,6 +344,6 @@ export default {
   }
 }
 ::v-deep .el-dialog__body {
-  padding: 0 20px;
+  padding: 8px 20px;
 }
 </style>
