@@ -74,12 +74,12 @@
 
 <script>
 import api from "@/api/topic";
-import AddType from "./dialog/addType.vue";
+import AddTask from "./dialog/addTask.vue";
 import dayjs from "dayjs";
 export default {
   name: "addtype",
   components: {
-      AddType,
+      AddTask,
   },
   data() {
     return {
@@ -200,7 +200,7 @@ export default {
       this.dialogVisible = !this.dialogVisible;
     },
     handleDelete(row) {
-      this.$open("删除确认", "是否确认删除当前检修类型", async () => {
+      this.$open("删除确认", "是否确认删除当前检修任务", async () => {
         const { msg, code } = await api.deleteTopic({ id: row.id });
         if (code == 200) {
           this.$message.success(msg);
