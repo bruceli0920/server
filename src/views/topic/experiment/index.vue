@@ -548,10 +548,12 @@ export default {
       this.tagInfo.difficulty = ''
       this.tagInfo.sceneId = row.id
       this.tagInfo.sceneName = row.name
+      this.indeterminate = false
       api.sceneLabel({ id: row.id }).then(res => {
         if (res.code == 200) {
           this.tagInfo.list = res?.data?.list || []
           this.tagInfo.difficulty = res?.data?.difficulty || ''
+          this.indeterminate = this.tagInfo.list.length > 0 && this.tagInfo.list.length < this.allTagList.length
         }
       }).finally(() => {
         this.dialogInfo.loading = false
@@ -648,5 +650,8 @@ export default {
         display: flex;
         align-items: baseline;
     }
+}
+::v-deep .el-dialog__body {
+  padding: 0 20px;
 }
 </style>

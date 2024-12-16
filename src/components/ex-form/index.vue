@@ -56,20 +56,19 @@
                   :key="radio.label"
                   v-model="$attrs.model[`${ele.prop}`]"
                   :label="radio.value"
-                  >{{ radio.label }}</el-radio
-                >
+                >{{ radio.label }}</el-radio>
               </template>
               <template v-else-if="ele.type === 'radio-button'">
                 <el-radio-group
                   v-model="$attrs.model[`${ele.prop}`]"
                   v-bind="ele.config"
+                  v-on="ele.eventConfig"
                 >
                   <el-radio-button
                     v-for="radio in ele.options"
                     :key="radio.label"
                     :label="radio.value"
-                    >{{ radio.label }}</el-radio-button
-                  >
+                  >{{ radio.label }}</el-radio-button>
                 </el-radio-group>
               </template>
               <template v-else-if="ele.type === 'date'">
@@ -183,6 +182,27 @@
                   v-bind="ele.config"
                 />
               </template>
+              <template v-else-if="ele.type === 'checkbox'">
+                <el-checkbox-group v-model="$attrs.model[`${ele.prop}`]" v-bind="ele.config" v-on="ele.eventConfig">
+                  <el-checkbox-button
+                    v-for="item in ele.options"
+                    :key="
+                      ele.optionConfig && ele.optionConfig.key
+                        ? item[ele.optionConfig.key]
+                        : item.value
+                    "
+                    :label="
+                      ele.optionConfig && ele.optionConfig.value
+                        ? item[ele.optionConfig.value]
+                        : item.value
+                    "
+                  >
+                    {{ ele.optionConfig && ele.optionConfig.label
+                      ? item[ele.optionConfig.label]
+                      : item.label }}
+                  </el-checkbox-button>
+                </el-checkbox-group>
+              </template>
             </el-form-item>
           </el-col>
           <template>
@@ -195,15 +215,13 @@
                   icon="el-icon-refresh-left"
                   size="mini"
                   @click="reset"
-                  >重置</el-button
-                >
+                >重置</el-button>
                 <el-button
                   type="primary"
                   icon="el-icon-search"
                   size="mini"
                   @click="search"
-                  >搜索</el-button
-                >
+                >搜索</el-button>
               </div>
             </div>
             <slot name="search" />
@@ -224,56 +242,56 @@
 </template>
 <script>
 export default {
-  name: "ExForm",
+  name: 'ExForm',
   components: {},
   inheritAttrs: true,
   props: {
     fields: {
       type: Array,
-      default: () => [],
+      default: () => []
     },
     labelWidth: {
       type: [String, Number],
-      default: "80px",
+      default: '80px'
     },
     // 表单类型，search--是搜索类型
     formType: {
       type: String,
-      default: "",
+      default: ''
     },
     span: {
       type: Number,
-      default: 24,
-    },
+      default: 24
+    }
   },
 
   methods: {
     getRef() {
-      return this.$refs.form;
+      return this.$refs.form
     },
     search() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          this.$emit("on-search");
+          this.$emit('on-search')
         }
-      });
+      })
     },
     reset() {
-      this.resetFields();
-      this.$emit("on-reset");
+      this.resetFields()
+      this.$emit('on-reset')
     },
     resetFields() {
-      const { fields, $attrs, $refs } = this;
+      const { fields, $attrs, $refs } = this
       fields.forEach((v) => {
-        this.$set($attrs.model, v.prop, "");
-      });
-      $refs["form"].resetFields();
+        this.$set($attrs.model, v.prop, '')
+      })
+      $refs['form'].resetFields()
     },
     clearValidate(params) {
-      this.$refs.form.clearValidate(params);
-    },
-  },
-};
+      this.$refs.form.clearValidate(params)
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .ex-form {
