@@ -6,27 +6,36 @@
     :before-close="closeDialog"
   >
     <el-form
+      ref="ruleForm"
       :model="form"
       :rules="rules"
-      ref="ruleForm"
       label-width="130px"
       label-position="left"
     >
-      <el-form-item label="检修分类名称：" prop="name">
+      <el-form-item label="检修分类名称：" prop="typeName">
         <el-input
-          v-model="form.name"
+          v-model="form.typeName"
           placeholder="请输入名称"
           :disabled="titleData == 2"
-        ></el-input>
+        />
       </el-form-item>
-      <el-form-item label="创建人：" prop="people">
+      <el-form-item label="创建人：" prop="createUser">
         <el-input
-          v-model="form.people"
+          v-model="form.createUser"
+          placeholder="请输入名称"
+          :disabled="true"
+        />
+      </el-form-item>
+      <el-form-item label="描述：" prop="typeDesc">
+        <el-input
+          v-model="form.typeDesc"
           placeholder="请输入名称"
           :disabled="titleData == 2"
-        ></el-input>
+          type="textarea"
+          :autosize="{ minRows: 2, maxRows: 6 }"
+        />
       </el-form-item>
-      <el-form-item
+      <!-- <el-form-item
         label="云平台类型"
         :rules="{
           required: 'true',
@@ -36,8 +45,8 @@
         prop="platform"
       >
         <el-select
-          :disabled="titleData == 2"
           v-model="form.platform"
+          :disabled="titleData == 2"
           placeholder="请选择"
           :popper-append-to-body="false"
         >
@@ -46,9 +55,9 @@
             :key="item.id"
             :label="item.name"
             :value="item.id"
-          ></el-option>
+          />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <!-- <el-form-item
         label="关联云组件"
         :rules="{
@@ -81,75 +90,86 @@
 </template>
 
 <script>
-import api from "@/api/topic";
-import { mapGetters } from "vuex";
+import api from '@/api/maintenance'
+import { mapGetters } from 'vuex'
 export default {
-  props: ["detailData", "dialogVisible", "titleData"],
+  props: {
+    detailData: {
+      type: Object,
+      default: () => {}
+    },
+    dialogVisible: {
+      type: Boolean,
+      default: false
+    },
+    titleData: {
+      type: Number,
+      default: 0
+    }
+  },
   computed: {
-    ...mapGetters(["userName"]),
+    ...mapGetters(['userName'])
   },
   watch: {
     userName: {
       handler() {
-        return (this.form.createName = this.userName);
+        return (this.form.createName = this.userName)
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   data() {
     return {
       durationList: [
-        { id: 1, name: "90分钟" },
-        { id: 2, name: "60分钟" },
+        { id: 1, name: '90分钟' },
+        { id: 2, name: '60分钟' }
       ],
-      title: ["新增检修分类", "修改检修分类", "查看检修分类"],
+      title: ['新增检修分类', '修改检修分类', '查看检修分类'],
       form: {
-        name: null,
-        createTime: null,
-        updateTime: null,
-        createName: null,
-        updateName: null,
-        platform: null,
-        people: null,
+        typeName: '', // 检修分类名称
+        // typeCode: '', // 检修分类码值
+        typeDesc: '', // 检修分类描述
+        createUser: '',
+        createTime: '',
+        platform: '' // 云平台类型
       },
       tableData: [
         {
-          name: "", // 名称
-          topicTypeId: "", // 课题类型
-          platform: "", // 运平台类型
-          category: "", // 实验类型
-          type: "", // 考试类型
-          answerSwitch: "", // 课题用途
-          duration: "", // 课题用途
-          nsystemList: [],
-        },
+          name: '', // 名称
+          topicTypeId: '', // 课题类型
+          platform: '', // 运平台类型
+          category: '', // 实验类型
+          type: '', // 考试类型
+          answerSwitch: '', // 课题用途
+          duration: '', // 课题用途
+          nsystemList: []
+        }
       ],
       cloudPlatformList: [
-        { id: 1, name: "国网云(阿里)" },
-        { id: 2, name: "国网云(华为)" },
+        { id: 1, name: '国网云(阿里)' },
+        { id: 2, name: '国网云(华为)' }
       ],
       cloude: [
-        { id: 1, name: "vpc" },
-        { id: 2, name: "数据库" },
+        { id: 1, name: 'vpc' },
+        { id: 2, name: '数据库' }
       ],
       rules: {
-        name: [{ required: true, message: "请输入名称", trigger: "blur" }],
-        people: [{ required: true, message: "请输入名称", trigger: "blur" }],
-      },
-    };
+        typeName: [{ required: true, message: '请输入名称', trigger: 'blur' }]
+      }
+    }
   },
   mounted() {
-    this.echoData();
+    this.echoData()
   },
   methods: {
-    //新增题目
+    // 新增题目
     async insertTopic() {
-      const { code, msg } = await api.insertTopicType(this.form);
+      const { code, msg } = await api.addMaintenanceType(this.form)
       if (code == 200) {
-        this.$message.success(msg);
-        this.closeDialog();
+        this.$message.success(msg)
+        this.closeDialog()
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     // 编辑数据回显
@@ -157,40 +177,45 @@ export default {
       if (this.detailData) {
         for (const key in this.form) {
           if (Object.hasOwnProperty.call(this.detailData, key)) {
-            this.form[key] = this.detailData[key];
-            this.form.id = this.detailData.id;
+            this.form[key] = this.detailData[key]
+            this.form.id = this.detailData.id
           }
         }
+      } else {
+        this.form.createUser = this.userName
       }
     },
     confirm(formName) {
-      // this.$refs[formName].validate((valid) => {
-      //   if (valid) {
-      //     this.detailData ? this.updateTopic() : this.insertTopic(); // 判断是编辑还是新增
-      //   } else {
-      //     return false;
-      //   }
-      // });
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          this.detailData ? this.updateTopic() : this.insertTopic() // 判断是编辑还是新增
+        } else {
+          return false
+        }
+      })
     },
 
     // 修改
     async updateTopic() {
-      this.form.updateName = this.form.createName;
-      const { msg, code } = await api.updateTopicType(this.form);
+      const params = {
+        ...this.form,
+        id: this.detailData?.id
+      }
+      const { msg, code } = await api.updateMaintenanceType(params)
       if (code === 200) {
-        this.$message.success(msg);
-        this.closeDialog();
+        this.$message.success(msg)
+        this.closeDialog()
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     // 关闭弹窗
     closeDialog() {
-      this.$refs["ruleForm"].resetFields();
-      this.$emit("closeDialog", false);
-    },
-  },
-};
+      this.$refs['ruleForm'].resetFields()
+      this.$emit('closeDialog', false)
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
