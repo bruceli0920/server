@@ -2,13 +2,18 @@
   <div class="sx-experiment">
     <!-- 类型切换 -->
     <div class="sx-experiment-header">
-      <el-radio-group v-model="currentType" @input="handleRadioChange">
+      <el-radio-group v-model="platformType" @input="handleRadioChange">
         <el-radio-button
           v-for="type in typeList"
           :key="type.id"
           :label="type.id"
         >{{ type.label }}</el-radio-button>
       </el-radio-group>
+      <el-button
+        size="mini"
+        type="primary"
+        @click="handleAddRow"
+      >新增版本</el-button>
     </div>
     <!-- 查询条件 -->
     <ex-form
@@ -21,54 +26,24 @@
       @on-search="handleSearch"
       @on-reset="handleReset"
     />
-    <!-- 表格数据显示 -->
-    <!-- <div class="table-info">
-
-      <div class="table-header-btn">
-        <el-button
-          v-if="currentType === '1'"
-          type="primary"
-          @click="handleAddRow"
-          >新增版本</el-button
-        >
-        <el-button
-          v-if="currentType === '2'"
-          type="primary"
-          @click="handleSyncRow"
-          >同步实验</el-button
-        >
-      </div>
-      <ex-table
-        :key="refreshKey"
-        :dispaly-row-number="true"
-        :column-config="columnConfig"
-        :table-fileds="tableFileds"
-        :data="tableData"
-        :total="total"
-        :page-config="pageConfig"
-        :page-info.sync="pageInfo"
-        height="calc(100% - 40px)"
-        @page-change="handlePageChange"
-      >
-        <template #buttonSlot="data">
-          <div v-if="currentType === '1'" class="button-group">
-            <el-button size="mini" type="text" @click="handleViewRow(data.row)"
-              >查看</el-button
-            >
+    <div class="cloudList">
+      <template v-for="item in tableData">
+        <el-card :key="item.id" class="box-card">
+          <div slot="header" class="clearfix">
+            <span>{{ item.name }}</span>
             <el-button
-              size="mini"
-              type="text "
-              @click="handleDeleteRow(data.row)"
-              >删除</el-button
-            >
+              style="float: right; padding: 3px 0"
+              type="text"
+              @click="handleViewRow(item)"
+            >详情信息</el-button>
           </div>
-          <div v-if="currentType === '2'" class="button-group">
-            <el-button size="mini" type="text" @click="handleViewRow(data.row)"
-              >查看</el-button
-            >
-          </div>
-        </template>
-      </ex-table>
+          <template v-if="item.maintenanceVersions && item.maintenanceVersions.length">
+            <div v-for="o in item.maintenanceVersions" :key="o.id" class="text item">
+              {{ "版本号 " + o.currentVersion }}
+            </div>
+          </template>
+        </el-card>
+      </template>
     </div>
     <el-dialog
       v-if="dialogInfo.dialogVisible"
@@ -78,7 +53,7 @@
       :top="dialogInfo.dialogTop"
     >
       <template v-if="dialogInfo.type === 'delete'">
-        <div>确定删除当前实验场景？</div>
+        <div>确定删除当前版本？</div>
       </template>
       <template v-else-if="dialogInfo.type === 'add'">
         <div class="form-info">
@@ -108,187 +83,77 @@
       </template>
       <template v-else-if="dialogInfo.type === 'detail'">
         <div class="form-info">
-          <basic-info
-            :data="viewDetail.basicData"
-            :fields="viewDetail.basicFields"
+          <template
+            v-if="viewDetail.basicData.maintenanceVersions"
           >
-          </basic-info>
-          <div class="table-title">使用记录</div>
-          <ex-table
-            :displayPaping="false"
-            :dispaly-row-number="true"
-            :column-config="columnConfig"
-            :table-fileds="viewDetail.tableFields"
-            :data="viewDetail.tableData"
-            :total="total"
-            height="350px"
-          ></ex-table>
+            <basic-info
+              v-for="item in viewDetail.basicData.maintenanceVersions"
+              :key="item.id"
+              :data="item"
+              :fields="viewDetail.basicFields"
+            />
+          </template>
         </div>
       </template>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogInfo.dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="handleConfirm">确 定</el-button>
       </div>
-    </el-dialog> -->
-    <div class="cloudList">
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span>云服务ECS</span>
-          <el-button
-            style="float: right; padding: 3px 0"
-            type="text"
-          >详情信息</el-button>
-        </div>
-        <div v-for="o in 4" :key="o" class="text item">
-          {{ "版本号 " + o }}
-        </div>
-      </el-card>
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span>容器服务K8s版</span>
-          <el-button
-            style="float: right; padding: 3px 0"
-            type="text"
-          >详情信息</el-button>
-        </div>
-        <div v-for="o in 4" :key="o" class="text item">
-          {{ "版本号 " + o }}
-        </div>
-      </el-card>
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span>容器镜像服务ACR</span>
-          <el-button
-            style="float: right; padding: 3px 0"
-            type="text"
-          >详情信息</el-button>
-        </div>
-        <div v-for="o in 4" :key="o" class="text item">
-          {{ "版本号 " + o }}
-        </div>
-      </el-card>
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span>容器镜像服务ACR</span>
-          <el-button
-            style="float: right; padding: 3px 0"
-            type="text"
-          >详情信息</el-button>
-        </div>
-        <div v-for="o in 4" :key="o" class="text item">
-          {{ "版本号 " + o }}
-        </div>
-      </el-card>
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span>容器镜像服务ACR</span>
-          <el-button
-            style="float: right; padding: 3px 0"
-            type="text"
-          >详情信息</el-button>
-        </div>
-        <div v-for="o in 4" :key="o" class="text item">
-          {{ "版本号 " + o }}
-        </div>
-      </el-card>
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span>容器镜像服务ACR</span>
-          <el-button
-            style="float: right; padding: 3px 0"
-            type="text"
-          >详情信息</el-button>
-        </div>
-        <div v-for="o in 4" :key="o" class="text item">
-          {{ "版本号 " + o }}
-        </div>
-      </el-card>
-    </div>
-
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import api from '@/api/topic'
-import BasicInfo from '@/views/task/task-config/components/basic-info.vue'
+import api from '@/api/maintenance'
+import topicApi from '@/api/topic'
 import _ from 'lodash'
 import { mapGetters } from 'vuex'
+import BasicInfo from '@/views/task/task-config/components/basic-info.vue'
 
 const typeList = [
   { id: '1', label: '国网云(阿里)' },
   { id: '2', label: '国网云(华为)' }
 ]
-// 运平台组件类型
-const cloudPlatformList = [
-  { id: 1, name: '网络' },
-  { id: 2, name: '弹性计算' },
-  { id: 3, name: '中间件' },
-  { id: 4, name: '存储' },
-  { id: 5, name: '数据库' },
-  { id: 6, name: '大数据' },
-  { id: 7, name: '监控运维' }
-]
-// 实验类型
-const categoryList = [
-  { id: 1, name: '3.16版本' },
-  { id: 2, name: '2.18版本' }
-]
-
-const validateInteger = (rule, value, callback) => {
-  const phoneReg = /^[1-9]\d*$/
-  if (!phoneReg.test(value)) {
-    callback(new Error('请输入用时且大于1的正整数！'))
-  } else {
-    callback()
-  }
-}
 export default {
-  name: 'Experiment',
+  name: 'Maintenance',
   components: {
     BasicInfo
   },
   data() {
     return {
       typeList,
-      currentType: '1',
+      platformType: '1',
       searchFields: [
         {
           span: 5,
-          prop: 'category',
+          prop: 'platformVersion',
           label: '云平台版本',
           minWidth: '220',
           type: 'select',
-          options: categoryList,
+          options: [],
           optionConfig: { value: 'id', label: 'name' },
           config: { filterable: true }
         },
         {
           span: 5,
-          prop: 'platform',
+          prop: 'componentType',
           label: '云平台组件',
           minWidth: '220',
           type: 'select',
-          options: cloudPlatformList,
+          options: [],
           optionConfig: { value: 'id', label: 'name' },
           config: { filterable: true }
         }
       ],
       searchData: {
-        category: '',
-        platform: ''
+        platformVersion: '',
+        componentType: ''
       },
       columnConfig: {
         minWidth: '200px'
       },
       tableData: [],
       total: 0,
-      pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50]
-      },
-      pageInfo: {
-        pageSize: 10,
-        currentPage: 1
-      },
       dialogInfo: {
         dialogVisible: false,
         title: '新增实验',
@@ -298,133 +163,90 @@ export default {
         dialogTop: '8vh'
       },
       viewDetail: {
-        basicFields: [],
-        basicData: {},
-        tableFields: [
-          {
-            prop: 'trainingName',
-            label: '活动名称',
-            columnConfig: { minWidth: '240px' }
-          },
-          {
-            prop: 'topicName',
-            label: '课题名称',
-            columnConfig: { minWidth: '240px' }
-          },
-          {
-            prop: 'topicStatusName',
-            label: '课题状态',
-            columnConfig: { width: '120px' }
-          },
-          {
-            prop: 'trainingUnitName',
-            label: '所属单位',
-            columnConfig: { width: '240px' }
-          },
-          {
-            prop: 'createName',
-            label: '创建人名称',
-            columnConfig: { width: '140px' }
-          },
-          {
-            prop: 'occupyStatusName',
-            label: '占用状态',
-            columnConfig: { width: '120px' }
-          }
+        basicFields: [
+          { prop: 'currentVersion', label: '云平台组件版本', columnConfig: {}},
+          { prop: 'versionUpdateTime', label: '版本更新时间', columnConfig: {}},
+          { prop: 'versionDesc', label: '版本描述', columnConfig: {}}
         ],
-        tableData: []
+        basicData: {}
       },
       addRowFields: [
         {
           span: 24,
-          prop: 'name',
-          label: '场景名称',
+          prop: 'moduleName',
+          label: '组件名称',
           type: 'input',
           config: {}
         },
         {
           span: 24,
-          prop: 'introdution',
-          label: '场景简介',
-          type: 'textarea',
+          prop: 'platformType',
+          label: '云平台类型',
+          type: 'select',
+          options: typeList,
+          config: {},
+          optionConfig: { value: 'id', label: 'label' }
+        },
+        {
+          span: 24,
+          prop: 'platformVersion',
+          label: '云平台版本',
+          // type: 'select',
+          // options: [],
+          // config: {},
+          // optionConfig: { value: 'id', label: 'name' }
+          type: 'input',
           config: {}
         },
         {
           span: 24,
-          prop: 'topicTypeId',
-          label: '课题分类',
+          prop: 'componentType',
+          label: '云平台组件类型',
           type: 'select',
           options: [],
-          eventConfig: {
-            change: (val) => this.handleSelectChange(val, 'topicTypeId')
-          },
           config: { clearable: true },
           optionConfig: { value: 'id', label: 'name' }
         },
         {
           span: 24,
-          prop: 'type',
-          label: '云平台',
-          type: 'select',
-          options: cloudPlatformList,
-          eventConfig: {
-            change: (val) => this.handleSelectChange(val, 'type')
-          },
-          config: { clearable: true },
-          optionConfig: { value: 'id', label: 'name' }
-        },
-        {
-          span: 24,
-          prop: 'category',
-          label: '场景类别',
-          type: 'select',
-          options: categoryList,
-          eventConfig: {
-            change: (val) => this.handleSelectChange(val, 'category')
-          },
-          config: { clearable: true },
-          optionConfig: { value: 'id', label: 'name' }
-        },
-        {
-          span: 24,
-          prop: 'duration',
-          label: '建议用时(min)',
+          prop: 'currentVersion',
+          label: '云平台组件版本',
           type: 'input',
-          config: { clearable: true, type: 'number' }
+          config: {}
         },
         {
           span: 24,
-          prop: 'describes',
-          label: '备注',
+          prop: 'versionUpdateTime',
+          label: '版本更新时间',
+          type: 'date',
+          config: { type: 'datetime', valueFormat: 'yyyy-MM-dd HH:mm:ss' }
+        },
+        {
+          span: 24,
+          prop: 'versionDesc',
+          label: '版本描述',
           type: 'input',
-          config: { clearable: true, type: 'textarea' }
+          config: { type: 'textarea', autosize: { minRows: 2, maxRows: 6 }}
         }
       ],
       addRowData: {
-        name: null,
-        topicTypeName: null,
-        topicTypeId: null, // 课题类型
-        platformName: null,
-        categoryName: null,
-        category: null, // 场景类别
-        type: null, // 云平台类型  platform
-        describes: null, // "描述"
-        topicId: null, // 课题id
-        introdution: null, // "简介"
-        duration: null // 用时
+        moduleName: '',
+        platformType: '',
+        platformVersion: '',
+        componentType: '',
+        currentVersion: '',
+        versionUpdateTime: ''
       },
       addRules: {
-        name: [{ required: true, message: '请输入名称', trigger: 'blur' }],
-        duration: [
-          {
-            required: true,
-            message: '请输入用时且大于1的正整数！',
-            trigger: 'blur'
-          },
-          { validator: validateInteger, trigger: 'blur' }
-        ]
+        moduleName: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
+        platformType: [{ required: true, message: '请选择云平台类型', trigger: 'blur' }],
+        platformVersion: [{ required: true, message: '请选择云平台版本', trigger: 'blur' }],
+        componentType: [{ required: true, message: '请选择组件类型', trigger: 'blur' }],
+        currentVersion: [{ required: true, message: '请输入组件版本', trigger: 'blur' }],
+        versionUpdateTime: [{ required: true, message: '请输选择版本更新时间', trigger: 'blur' }]
       },
-      refreshKey: this.$uuid()
+      cloudPlatformList: [],
+      platformVersionList: []
     }
   },
   mounted() {
@@ -514,11 +336,27 @@ export default {
   },
   methods: {
     getOptions() {
-      // 获取课题类型选项列表
-      api.allTopicType().then((res) => {
-        this.addRowFields.forEach((v) => {
-          if (v.prop === 'topicTypeId') {
-            v.options = res.data || []
+      // 云平台版本选项列表
+      api.platformVersionList({ platformType: this.platformType }).then(res => {
+        this.platformVersionList = (res.data || []).map(v => {
+          return { id: v, name: v }
+        })
+        this.searchFields[0].options = this.platformVersionList
+        this.addRowFields.forEach(v => {
+          if (v.prop === 'platformVersion') {
+            v.options = this.platformVersionList
+          }
+        })
+      })
+      // 云平台组件选项列表
+      topicApi.sceneLabelList().then(res => {
+        this.cloudPlatformList = (res.data || []).map(v => {
+          return { ...v, name: v.label }
+        })
+        this.searchFields[1].options = this.cloudPlatformList
+        this.addRowFields.forEach(v => {
+          if (v.prop === 'componentType') {
+            v.options = this.cloudPlatformList
           }
         })
       })
@@ -528,27 +366,21 @@ export default {
     },
     getTableList() {
       const params = {
-        category: this.searchData?.category || '',
-        type: this.searchData?.platform || '',
-        pageSize: this.pageInfo.pageSize || 10,
-        pageNum: this.pageInfo.currentPage || 1,
-        flag: this.currentType
+        platformType: this.platformType,
+        platformVersion: this.searchData.platformVersion,
+        componentType: this.searchData.componentType
       }
-      api.scenepagelist(params).then((res) => {
-        this.tableData = res.data?.list || []
-        this.total = res.data?.total || 0
+      api.maintenanceVersionList(params).then((res) => {
+        this.tableData = res.data || []
+        this.total = res.data?.length || 0
       })
     },
     handleRadioChange() {
-      this.refreshKey = this.$uuid()
       this.tableData = []
       // 重置查询参数
       for (const key in this.searchData) {
         this.searchData[key] = ''
       }
-      // 重置分页参数
-      this.pageInfo.pageSize = 10
-      this.pageInfo.currentPage = 1
       this.getTableList()
     },
     handleSearch() {
@@ -559,9 +391,6 @@ export default {
       for (const key in this.searchData) {
         this.searchData[key] = ''
       }
-      // 重置分页参数
-      this.pageInfo.pageSize = 10
-      this.pageInfo.currentPage = 1
       this.getTableList()
     },
     handlePageChange() {
@@ -569,7 +398,7 @@ export default {
     },
     // 新增数据
     handleAddRow() {
-      this.dialogInfo.title = '新增实验'
+      this.dialogInfo.title = '新增版本'
       this.dialogInfo.type = 'add'
       this.dialogInfo.data = null
       this.dialogInfo.dialogWidth = '550px'
@@ -581,7 +410,7 @@ export default {
     },
     // 编辑数据
     handleEditRow(row) {
-      this.dialogInfo.title = '编辑实验'
+      this.dialogInfo.title = '编辑版本'
       this.dialogInfo.type = 'update'
       this.dialogInfo.data = _.cloneDeep(row)
       this.dialogInfo.dialogWidth = '550px'
@@ -602,33 +431,14 @@ export default {
     },
     // 查看数据
     handleViewRow(row) {
-      this.dialogInfo.title = '实验详情'
+      console.log(row)
+      this.dialogInfo.title = '查看详情'
       this.dialogInfo.type = 'detail'
       this.dialogInfo.data = _.cloneDeep(row)
       this.dialogInfo.dialogWidth = '70%'
       this.dialogInfo.dialogTop = '4vh'
-      this.viewDetail.basicFields = _.cloneDeep(this.tableFileds).filter(
-        (v) => v.prop
-      )
+      this.viewDetail.basicData = _.cloneDeep(row)
       this.dialogInfo.dialogVisible = true
-      api.thirdscenedetails({ sceneId: row.id || '' }).then((res) => {
-        this.viewDetail.basicData = res.data || {}
-        this.viewDetail.tableData = res.data?.historyVoList || []
-      })
-    },
-    // 同步数据
-    handleSyncRow() {
-      const params = {
-        userId: this.userId
-      }
-      api.syncthirdscenes(params).then((res) => {
-        if (res.code == 200) {
-          this.$message.success(res.msg)
-          this.handleReset()
-        } else {
-          this.$message.error(res.msg)
-        }
-      })
     },
     // 确认操作
     handleConfirm() {
@@ -651,11 +461,9 @@ export default {
     },
     addRow() {
       const formData = {
-        createName: this.userName,
-        create: this.userId,
         ...this.addRowData
       }
-      api.addscene(formData).then((res) => {
+      api.addMaintenanceVersion(formData).then((res) => {
         if (res.code == 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
@@ -679,21 +487,6 @@ export default {
           this.$message.error(res.msg)
         }
       })
-    },
-    handleSelectChange(val, prop) {
-      const selectField = this.addRowFields.find((v) => v.prop === prop)
-      if (selectField) {
-        const selectOption = selectField.options.find((o) => o.id === val)
-        if (prop === 'topicTypeId') {
-          this.addRowData.topicTypeName = selectOption ? selectOption.name : ''
-        }
-        if (prop === 'type') {
-          this.addRowData.platformName = selectOption ? selectOption.name : ''
-        }
-        if (prop === 'category') {
-          this.addRowData.categoryName = selectOption ? selectOption.name : ''
-        }
-      }
     }
   }
 }
@@ -706,6 +499,8 @@ export default {
   padding: 16px 20px;
   .sx-experiment-header {
     margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
   }
   .table-info {
     position: relative;
@@ -731,7 +526,14 @@ export default {
   .item {
     margin-bottom: 18px;
   }
-
+  .clearfix {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    span {
+      flex: 1;
+    }
+  }
   .clearfix:before,
   .clearfix:after {
     display: table;
@@ -746,11 +548,12 @@ export default {
     margin-bottom: 20px;
     width: calc(100% / 3 - 50px);
     min-width: 300px;
+    height: 400px;
   }
   .cloudList{
     display: flex;
     flex-wrap: wrap;
-    padding: 40px;
+    padding: 16px;
     height: calc(100% - 104px);
     overflow: auto;
   }
