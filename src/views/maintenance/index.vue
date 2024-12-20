@@ -518,6 +518,9 @@ export default {
     font-weight: 600;
     margin-bottom: 8px;
   }
+  ::v-deep .el-input__inner {
+    width: 240px;
+  }
 }
 .text {
     font-size: 14px;
