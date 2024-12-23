@@ -117,7 +117,7 @@
             </div>
             <div class="tag-item-content">
               <el-checkbox-group v-model="tagInfo.list" @change="handleItemChange">
-                <el-checkbox v-for="item in allTagList" :key="item" :label="item">{{ item || '--' }}</el-checkbox>
+                <el-checkbox v-for="item in allTagList" :key="item.id" :label="item.id">{{ item.label || '--' }}</el-checkbox>
               </el-checkbox-group>
             </div>
           </el-row>
@@ -548,19 +548,22 @@ export default {
       this.tagInfo.difficulty = ''
       this.tagInfo.sceneId = row.id
       this.tagInfo.sceneName = row.name
-      this.indeterminate = false
+      this.indeterminate = null
+      this.checkAll = false
       api.sceneLabel({ id: row.id }).then(res => {
         if (res.code == 200) {
-          this.tagInfo.list = res?.data?.list || []
+          this.tagInfo.list = res?.data?.labelId || []
           this.tagInfo.difficulty = res?.data?.difficulty || ''
           this.indeterminate = this.tagInfo.list.length > 0 && this.tagInfo.list.length < this.allTagList.length
+          this.checkAll = this.tagInfo.list.length === this.allTagList.length
         }
       }).finally(() => {
         this.dialogInfo.loading = false
       })
     },
     changeCheckAll(val) {
-      this.tagInfo.list = val ? this.allTagList.map(v => v || '--') : []
+      console.log(val, this.allTagList)
+      this.tagInfo.list = val ? this.allTagList.map(v => v.id || '') : []
       this.indeterminate = false
     },
     handleItemChange(value) {
@@ -653,5 +656,9 @@ export default {
 }
 ::v-deep .el-dialog__body {
   padding: 8px 20px;
+}
+//在全局设置 解决radio组件控制台报错误问题
+::v-deep input[aria-hidden=true]{
+    display: none !important;
 }
 </style>

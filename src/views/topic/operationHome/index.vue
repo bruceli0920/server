@@ -1,5 +1,5 @@
 <template>
-  <div class="operation-home">
+  <div v-loading="mainLoading" class="operation-home">
     <div class="operation-home-header">
       <div class="search">
         <ex-form
@@ -75,6 +75,7 @@ export default {
   },
   data() {
     return {
+      mainLoading: false,
       tableData: [],
       pageInfo: {
         currentPage: 1,
@@ -188,7 +189,7 @@ export default {
       api.sceneLabelList().then(res => {
         if (res.code == 200) {
           this.searchFields[1].options = (res.data || []).map(v => {
-            return { id: v, name: v }
+            return { id: v.id, name: v.label }
           })
           console.log(this.searchFields)
         }
@@ -199,6 +200,7 @@ export default {
       this.getTableList()
     },
     getTableList() {
+      this.mainLoading = true
       const params = {
         category: '',
         type: this.searchData?.platform || '',
@@ -211,6 +213,8 @@ export default {
       api.scenepagelist(params).then(res => {
         this.tableData = res.data?.list || []
         this.pageInfo.total = res.data?.total || 0
+      }).finally(() => {
+        this.mainLoading = false
       })
     },
     handleSizeChange() {
@@ -238,11 +242,9 @@ export default {
       })
     },
     listChange(value) {
-      console.log(value, 'listChange')
       this.getTableList()
     },
     difficultyChange(value) {
-      console.log(value, 'difficultyChange')
       this.getTableList()
     }
   }
