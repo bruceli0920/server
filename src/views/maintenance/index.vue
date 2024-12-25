@@ -13,7 +13,7 @@
         size="mini"
         type="primary"
         @click="handleAddRow"
-      >新增版本</el-button>
+      >新增云平台版本</el-button>
     </div>
     <!-- 查询条件 -->
     <ex-form
@@ -34,12 +34,14 @@
             <el-button
               style="float: right; padding: 3px 0"
               type="text"
-              @click="handleViewRow(item)"
-            >详情信息</el-button>
+              @click="handleAddItem(item)"
+            >新增组件版本</el-button>
           </div>
           <template v-if="item.maintenanceVersions && item.maintenanceVersions.length">
             <div v-for="o in item.maintenanceVersions" :key="o.id" class="text item">
-              {{ "版本号 " + o.currentVersion }}
+              <div class="item-info">版本号：{{ o.currentVersion || '--' }}</div>
+              <div class="item-info">版本更新时间：{{ o.versionUpdateTime || '--' }}</div>
+              <div class="item-info">版本描述：{{ o.versionDesc || '--' }}</div>
             </div>
           </template>
         </el-card>
@@ -68,16 +70,16 @@
           />
         </div>
       </template>
-      <template v-else-if="dialogInfo.type === 'update'">
+      <template v-else-if="dialogInfo.type === 'addItem'">
         <div class="form-info">
           <ex-form
             ref="refForm"
             class="form-content"
-            :fields="addRowFields"
-            :model="addRowData"
+            :fields="addItemFields"
+            :model="addItemData"
             label-suffix="："
-            label-width="100px"
-            :rules="addRules"
+            label-width="140px"
+            :rules="addItemRules"
           />
         </div>
       </template>
@@ -173,18 +175,12 @@ export default {
       addRowFields: [
         {
           span: 24,
-          prop: 'moduleName',
-          label: '组件名称',
-          type: 'input',
-          config: {}
-        },
-        {
-          span: 24,
           prop: 'platformType',
           label: '云平台类型',
           type: 'select',
           options: typeList,
-          config: {},
+          config: { },
+          disabled: true,
           optionConfig: { value: 'id', label: 'label' }
         },
         {
@@ -197,6 +193,61 @@ export default {
           // optionConfig: { value: 'id', label: 'name' }
           type: 'input',
           config: {}
+        },
+        {
+          span: 24,
+          prop: 'versionUpdateTime',
+          label: '版本更新时间',
+          type: 'date',
+          config: { type: 'datetime', valueFormat: 'yyyy-MM-dd HH:mm:ss' }
+        },
+        {
+          span: 24,
+          prop: 'versionDesc',
+          label: '版本描述',
+          type: 'input',
+          config: { type: 'textarea', autosize: { minRows: 2, maxRows: 6 }}
+        }
+      ],
+      addRowData: {
+        platformType: '',
+        platformVersion: '',
+        versionUpdateTime: '',
+        versionDesc: ''
+      },
+      addRules: {
+        platformType: [{ required: true, message: '请选择云平台类型', trigger: 'blur' }],
+        platformVersion: [{ required: true, message: '请选择云平台版本', trigger: 'blur' }],
+        versionUpdateTime: [{ required: true, message: '请输选择版本更新时间', trigger: 'blur' }]
+      },
+      addItemFields: [
+        {
+          span: 24,
+          prop: 'moduleName',
+          label: '组件名称',
+          type: 'input',
+          config: {},
+          disabled: true
+        },
+        {
+          span: 24,
+          prop: 'platformType',
+          label: '云平台类型',
+          type: 'select',
+          options: typeList,
+          config: {},
+          disabled: true,
+          optionConfig: { value: 'id', label: 'label' }
+        },
+        {
+          span: 24,
+          prop: 'platformVersion',
+          label: '云平台版本',
+          type: 'select',
+          options: [],
+          config: {},
+          disabled: true,
+          optionConfig: { value: 'id', label: 'name' }
         },
         {
           span: 24,
@@ -229,7 +280,7 @@ export default {
           config: { type: 'textarea', autosize: { minRows: 2, maxRows: 6 }}
         }
       ],
-      addRowData: {
+      addItemData: {
         moduleName: '',
         platformType: '',
         platformVersion: '',
@@ -237,7 +288,7 @@ export default {
         currentVersion: '',
         versionUpdateTime: ''
       },
-      addRules: {
+      addItemRules: {
         moduleName: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
         platformType: [{ required: true, message: '请选择云平台类型', trigger: 'blur' }],
         platformVersion: [{ required: true, message: '请选择云平台版本', trigger: 'blur' }],
@@ -251,88 +302,9 @@ export default {
   },
   mounted() {
     this.getOptions()
-    this.initData()
   },
   computed: {
-    ...mapGetters(['userId', 'userName']),
-    tableFileds() {
-      if (this.currentType === '1') {
-        return [
-          { prop: 'name', label: '场景名称', columnConfig: {}},
-          // { prop: 'tem', label: '涉及云组件', columnConfig: {} },
-          { prop: 'typeName', label: '云平台', columnConfig: {}},
-          { prop: 'categoryName', label: '实验类别', columnConfig: {}},
-          {
-            prop: 'duration',
-            label: '建议用时',
-            columnConfig: { width: '80px' }
-          },
-          { prop: 'thirdCreator', label: '创建者', columnConfig: {}},
-          {
-            prop: 'createTime',
-            label: '创建时间',
-            columnConfig: { width: '240px' }
-          },
-          {
-            prop: 'updateTime',
-            label: '更新时间',
-            columnConfig: { width: '240px' }
-          },
-          // { prop: 'resel', label: '上下架', columnConfig: {} },
-          {
-            prop: 'drillCount',
-            label: '实操次数',
-            columnConfig: { width: '80px' }
-          },
-          {
-            prop: '',
-            label: '操作',
-            columnConfig: { fixed: 'right' },
-            slotName: 'buttonSlot'
-          }
-        ]
-      }
-      return [
-        { prop: 'name', label: '场景名称', columnConfig: {}},
-        { prop: 'productName', label: '场景产品', columnConfig: {}},
-        { prop: 'typeName', label: '云平台', columnConfig: {}},
-        { prop: 'categoryName', label: '实验类别', columnConfig: {}},
-        {
-          prop: 'influenceRangeName',
-          label: '影响范围',
-          columnConfig: { width: '80px' }
-        },
-        { prop: 'thirdCreator', label: '创建者', columnConfig: {}},
-        {
-          prop: 'createTime',
-          label: '创建时间',
-          columnConfig: { width: '240px' }
-        },
-        {
-          prop: 'updateTime',
-          label: '更新时间',
-          columnConfig: { width: '240px' }
-        },
-        {
-          prop: 'syncTime',
-          label: '同步时间',
-          columnConfig: { width: '240px' }
-        },
-        // { prop: 'resel', label: '上下架', columnConfig: {} },
-        { prop: 'occupyStatusName', label: '占用状态', columnConfig: {}},
-        {
-          prop: 'drillCount',
-          label: '演练次数',
-          columnConfig: { width: '80px' }
-        },
-        {
-          prop: '',
-          label: '操作',
-          columnConfig: { fixed: 'right' },
-          slotName: 'buttonSlot'
-        }
-      ]
-    }
+    ...mapGetters(['userId', 'userName'])
   },
   methods: {
     getOptions() {
@@ -345,6 +317,8 @@ export default {
         this.addRowFields.forEach(v => {
           if (v.prop === 'platformVersion') {
             v.options = this.platformVersionList
+            this.searchData.platformVersion = this.platformVersionList[0]?.id
+            this.initData()
           }
         })
       })
@@ -355,6 +329,11 @@ export default {
         })
         this.searchFields[1].options = this.cloudPlatformList
         this.addRowFields.forEach(v => {
+          if (v.prop === 'componentType') {
+            v.options = this.cloudPlatformList
+          }
+        })
+        this.addItemFields.forEach(v => {
           if (v.prop === 'componentType') {
             v.options = this.cloudPlatformList
           }
@@ -396,15 +375,36 @@ export default {
     handlePageChange() {
       this.getTableList()
     },
-    // 新增数据
+    // 新增云平台版本
     handleAddRow() {
-      this.dialogInfo.title = '新增版本'
+      this.dialogInfo.title = '新增云平台版本'
       this.dialogInfo.type = 'add'
       this.dialogInfo.data = null
       this.dialogInfo.dialogWidth = '550px'
       this.dialogInfo.dialogTop = '8vh'
       for (const key in this.addRowData) {
         this.addRowData[key] = ''
+      }
+      this.addRowData.platformType = this.platformType
+      this.dialogInfo.dialogVisible = true
+    },
+    // 新增组件版本
+    handleAddItem(item) {
+      console.log(item, 'ttt')
+      this.dialogInfo.title = '新增组件版本'
+      this.dialogInfo.type = 'addItem'
+      this.dialogInfo.data = null
+      this.dialogInfo.dialogWidth = '550px'
+      this.dialogInfo.dialogTop = '8vh'
+      for (const key in this.addItemData) {
+        this.addItemData[key] = ''
+      }
+      this.addItemData.moduleName = item.name // 组件名称
+      this.addItemData.platformType = this.platformType // 云平台类型
+      this.addItemData.platformVersion = this.searchData.platformVersion // 云平台版本
+      const selectField = this.addItemFields.find(v => v.prop === 'platformVersion')
+      if (selectField) {
+        selectField.options = this.platformVersionList
       }
       this.dialogInfo.dialogVisible = true
     },
@@ -455,6 +455,7 @@ export default {
         })
       if (flag) {
         if (type === 'add') return this.addRow()
+        if (type === 'addItem') return this.addItem()
         if (type === 'update') return this.updateRow()
         if (type === 'delete') return this.deleteRow()
       }
@@ -467,7 +468,33 @@ export default {
         if (res.code == 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
-          this.handleReset()
+          api.platformVersionList({ platformType: this.platformType }).then(res => {
+            this.platformVersionList = (res.data || []).map(v => {
+              return { id: v, name: v }
+            })
+            this.searchFields[0].options = this.platformVersionList
+            this.addRowFields.forEach(v => {
+              if (v.prop === 'platformVersion') {
+                v.options = this.platformVersionList
+                this.searchData.platformVersion = this.platformVersionList[0]?.id
+              }
+            })
+            this.getTableList()
+          })
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    addItem() {
+      const formData = {
+        ...this.addItemData
+      }
+      api.addMaintenanceVersion(formData).then((res) => {
+        if (res.code == 200) {
+          this.$message.success(res.msg)
+          this.dialogInfo.dialogVisible = false
+          this.getTableList()
         } else {
           this.$message.error(res.msg)
         }
@@ -547,11 +574,13 @@ export default {
   }
 
   .box-card {
-    margin-right: 50px;
-    margin-bottom: 20px;
-    width: calc(100% / 3 - 50px);
-    min-width: 300px;
-    height: 400px;
+    margin-right: 12px;
+    margin-bottom: 12px;
+    width: calc(100% / 5 - 12px);
+    min-width: 280px;
+    height: 340px;
+    display: flex;
+    flex-direction: column;
   }
   .cloudList{
     display: flex;
@@ -559,5 +588,13 @@ export default {
     padding: 16px;
     height: calc(100% - 104px);
     overflow: auto;
+    .item-info {
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    ::v-deep .el-card__body {
+      flex: 1;
+      overflow: auto;
+    }
   }
 </style>
