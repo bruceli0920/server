@@ -73,6 +73,29 @@ export default {
       method: 'get',
       params
     })
+  },
+  // 新增云平台版本
+  insertCloudVersion(data) {
+    return request({
+      url: '/maintenanceVersion/insertCloudVersion',
+      method: 'POST',
+      data
+    })
+  },
+  // 删除云平台组件版本
+  deleteComponent(params) {
+    return request({
+      url: '/maintenanceVersion/deleteComponent',
+      method: 'get',
+      params
+    })
+  },
+  // 删除云平台组件版本
+  selectComponentInfo(data) {
+    return request({
+      url: '/maintenanceVersion/selectComponentInfo',
+      method: 'post',
+      data
+    })
   }
-
 }
