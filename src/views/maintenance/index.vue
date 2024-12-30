@@ -60,6 +60,7 @@
       :visible.sync="dialogInfo.dialogVisible"
       :width="dialogInfo.dialogWidth"
       :top="dialogInfo.dialogTop"
+      :custom-class="dialogInfo.class"
     >
       <template v-if="dialogInfo.type === 'delete'">
         <div>确定删除当前组件？</div>
@@ -199,7 +200,8 @@ export default {
         dialogWidth: '50%',
         data: null,
         dialogTop: '8vh',
-        loading: false
+        loading: false,
+        class: ''
       },
       viewDetail: {
         basicFields: [
@@ -426,6 +428,7 @@ export default {
       this.dialogInfo.data = null
       this.dialogInfo.dialogWidth = '550px'
       this.dialogInfo.dialogTop = '8vh'
+      this.dialogInfo.class = ''
       for (const key in this.addRowData) {
         this.addRowData[key] = ''
       }
@@ -462,6 +465,7 @@ export default {
       this.dialogInfo.data = null
       this.dialogInfo.dialogWidth = '550px'
       this.dialogInfo.dialogTop = '8vh'
+      this.dialogInfo.class = ''
       for (const key in this.addItemData) {
         this.addItemData[key] = ''
       }
@@ -499,6 +503,7 @@ export default {
       this.dialogInfo.data = _.cloneDeep(row)
       this.dialogInfo.dialogWidth = '30%'
       this.dialogInfo.dialogTop = '15vh'
+      this.dialogInfo.class = ''
       this.dialogInfo.dialogVisible = true
     },
     // 删除数据
@@ -530,6 +535,7 @@ export default {
       this.viewDetail.basicData = _.cloneDeep(row)
       this.viewDetail.tableData = []
       this.dialogInfo.dialogVisible = true
+      this.dialogInfo.class = 'view-row'
       this.dialogInfo.loading = true
       api.selectComponentInfo({
         moduleName: row.name,
@@ -749,7 +755,12 @@ export default {
     }
   }
   ::v-deep .el-dialog__body {
-    height: calc(100vh - 200px);
     overflow: auto;
+  }
+  ::v-deep .view-row {
+    .el-dialog__body {
+      height: calc(100vh - 200px);
+      overflow: auto;
+    }
   }
 </style>
