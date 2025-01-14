@@ -55,7 +55,7 @@
               />
             </span>
           </template>
-           <template v-else-if="item.isFlag">
+          <template v-else-if="item.isFlag">
             {{ scope.row[item.prop]==1?'锁定':'未锁定' }}
           </template>
           <template v-else>
@@ -130,7 +130,7 @@ export default {
     },
     columnConfig: {
       type: Object,
-      default: () => {}
+      default: () => ({})
     },
     pageConfig: {
       type: Object,

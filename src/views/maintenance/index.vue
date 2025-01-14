@@ -344,11 +344,11 @@ export default {
       platformVersionList: []
     }
   },
-  mounted() {
-    this.getOptions()
-  },
   computed: {
     ...mapGetters(['userId', 'userName'])
+  },
+  mounted() {
+    this.getOptions()
   },
   methods: {
     getOptions() {
