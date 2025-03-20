@@ -1,43 +1,43 @@
 <template>
-    <div class="line-chart" :id="id"></div>
+  <div :id="id" class="line-chart" />
 </template>
 
 <script>
 import * as echarts from 'echarts'
 export default {
-    name: 'LineChart',
-    props: {
-        id: {
-            type: String,
-            default: 'line-chart-01'
-        },
-        options: {
-            type: Object,
-            default: () => {}
-        }
+  name: 'LineChart',
+  props: {
+    id: {
+      type: String,
+      default: 'line-chart-01'
     },
-    data() {
-        return {
-            chartDom: null,
-            chart: null,
-            defaultOptions: {}
-        }
-    },
-    mounted() {
-        this.initData()
-    },
-    methods: {
-        initData() {
-            this.chartDom = document.getElementById(this.id)
-            this.chart = echarts.init(this.chartDom)
-            const options = {...this.defaultOptions, ...this.options}
-            this.chart.setOption(options)
-            window.addEventListener('resize', this.chart.resize)
-        },
-    },
-    beforeDestroy() {
-        window.removeEventListener('resize', this.chart.resize)
+    options: {
+      type: Object,
+      default: () => {}
     }
+  },
+  data() {
+    return {
+      chartDom: null,
+      chart: null,
+      defaultOptions: {}
+    }
+  },
+  mounted() {
+    this.initData()
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.chart.resize)
+  },
+  methods: {
+    initData() {
+      this.chartDom = document.getElementById(this.id)
+      this.chart = echarts.init(this.chartDom)
+      const options = { ...this.defaultOptions, ...this.options }
+      this.chart.setOption(options)
+      window.addEventListener('resize', this.chart.resize)
+    }
+  }
 }
 </script>
 

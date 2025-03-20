@@ -1,0 +1,318 @@
+<template>
+  <div class="effect-analysis">
+    <div class="group-title">成效分析</div>
+    <!-- 卡片列表 -->
+    <el-row class="card-list">
+      <card-item :background-color="'#2a90be'" :title="'累计参与实训活动人数'" :count="'12人'">
+        <template v-slot:cardIcon>
+          <svg-icon
+            class="card-icon"
+            icon-class="assets"
+          />
+        </template>
+      </card-item>
+      <card-item :background-color="'#f4a944'" :title="'累计创建实训活动数'" :count="'125次'">
+        <template v-slot:cardIcon>
+          <svg-icon
+            class="card-icon"
+            icon-class="assets"
+          />
+        </template>
+      </card-item>
+      <card-item :background-color="'#28b34e'" :title="'累计创建实训课题数'" :count="'356个'">
+        <template v-slot:cardIcon>
+          <svg-icon
+            class="card-icon"
+            icon-class="assets"
+          />
+        </template>
+      </card-item>
+    </el-row>
+    <!-- 图表列表 -->
+    <el-row class="card-list">
+      <div class="list-item">
+        <base-chart
+          :id="'999999999'"
+          :options="chartOptions"
+          class="pie-chart"
+        />
+        <div class="chart-title">实训课题类别分布</div>
+      </div>
+      <div class="list-item">
+        <base-chart
+          :id="'999999999rr'"
+          :options="chartOptions01"
+          class="pie-chart"
+        />
+        <div class="chart-title">实训课题所属云平台分布</div>
+      </div>
+      <div class="list-item">
+        <div class="item-operate">运营类：60%</div>
+        <div class="item-dev">运维类：40%</div>
+        <div class="chart-title">实训课题实验类别分布</div>
+      </div>
+    </el-row>
+    <div class="group-title">实训活动</div>
+    <el-row class="table-list">
+      <!-- 查询条件 -->
+      <div class="search-form">
+        <el-dropdown trigger="click" @command="handleCommand">
+          <div class="dropdown-link">
+            <span class="dropdown-text">{{ dropdownLabel }}</span><i class="el-icon-arrow-down el-icon--right" />
+          </div>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item v-for="item in dropdownOptions" :key="item.value" :command="item">{{ item.label }}</el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+        <el-radio-group v-model="platform" size="small" class="search-form-item" @input="handleTabClick">
+          <el-radio-button label="">全部云平台</el-radio-button>
+          <el-radio-button label="ali">云平台（阿里）</el-radio-button>
+          <el-radio-button label="huawei">云平台（华为）</el-radio-button>
+        </el-radio-group>
+      </div>
+      <div class="table-info">
+        <div class="table-info-base">
+          <div class="content">
+            <div class="content-item">考试培训时间：2024.11-2024.12</div>
+            <div class="content-item">参与单位数量：89</div>
+            <div class="content-item">参与考试/培训人数：100</div>
+            <div class="content-item">考试培训地点：山东 泰安/线上</div>
+            <div class="content-item">考试/培训时长：40小时</div>
+            <div class="content-item">考试/培训主办单位：国网</div>
+            <div class="content-item">
+              <div class="item-desc">
+                考试/培训活动简介：豆腐干大概的给的风格嘀咕嘀咕嘀咕兔兔
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-info-chart">
+          <div class="title">考试分数分布情况：</div>
+          <base-chart
+            :id="'999999999ryyyyr'"
+            :options="chartOptions01"
+            class="pie-chart"
+          />
+        </div>
+      </div>
+    </el-row>
+  </div>
+</template>
+
+<script>
+import CardItem from './card-item.vue'
+import BaseChart from '@/components/base-chart'
+export default {
+  name: 'EffectAnalysis',
+  components: {
+    CardItem,
+    BaseChart
+  },
+  data() {
+    return {
+      chartOptions: {},
+      chartOptions01: {},
+      dropdownLabel: '请选择活动',
+      activityValue: '', // 活动名称
+      dropdownOptions: [
+        { value: '111', label: '2024年8月实训活动' },
+        { value: '222', label: '2024年10月实训活动' },
+        { value: '333', label: '2024年12月实训活动' }
+      ],
+      platform: '' // 云平台
+    }
+  },
+  mounted() {
+    this.initData()
+  },
+  methods: {
+    initData() {
+      this.chartOptions = {
+        tooltip: {
+          trigger: 'item'
+        },
+        series: [
+          {
+            name: '实训课题',
+            type: 'pie',
+            radius: '50%',
+            data: [
+              { value: 1048, name: '实操培训' },
+              { value: 735, name: '故障注入' },
+              { value: 580, name: '技能比武' }
+            ],
+            emphasis: {
+              itemStyle: {
+                shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.5)'
+              }
+            },
+            label: {
+              show: true,
+              position: 'inside',
+              formatter: '{b}: \n{d}%'
+            }
+          }
+        ]
+      }
+      this.chartOptions01 = this.chartOptions
+    },
+    initTableInfo() {
+      console.log(this.activityValue, this.platform)
+    },
+    handleCommand(item) {
+      this.dropdownLabel = item.label
+      this.activityValue = item.value
+      this.initTableInfo()
+    },
+    handleTabClick() {
+      this.initTableInfo()
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.effect-analysis {
+    margin: 16px;
+    padding: 16px;
+    background-color: #ffffff;
+    height: calc(100% - 32px);
+    overflow: auto;
+    .group-title {
+      height: 36px;
+      line-height: 36px;
+      margin-bottom: 12px;
+      margin-left: 8px;
+      position: relative;
+      &::before {
+        content: ' ';
+        position: absolute;
+        top: 8px;
+        left: -10px;
+        width: 6px;
+        height: 18px;
+        border-radius: 2px;
+        background-color: #09b28e;
+      }
+    }
+    .card-list {
+      display: flex;
+      margin-bottom: 20px;
+      padding: 0 12px;
+    }
+    .list-item {
+      position: relative;
+      width: 360px;
+      min-width: 360px;
+      margin-right: 20px;
+      border-radius: 4px;
+      .item-operate {
+        position: absolute;
+        right: 0;
+        top: 80px;
+        width: 220px;
+        height: 110px;
+        background-color: #01bfbf;
+        text-align: center;
+        color: #ffffff;
+        padding-top: 30px;
+      }
+      .item-dev {
+        position: absolute;
+        right: 60px;
+        top: 150px;
+        width: 220px;
+        height: 110px;
+        background-color: #f59b23;
+        color: #ffffff;
+        line-height: 110px;
+        padding-left: 30px;
+        z-index: 9;
+      }
+    }
+    .pie-chart {
+      height: 360px;
+      width: 360px;
+    }
+    .chart-title {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+    }
+    .table-list {
+      padding: 0 12px;
+      .search-form {
+        margin-bottom: 16px;
+        .dropdown-link {
+          width: 160px;
+          color: #409eff;
+          cursor: pointer;
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          .dropdown-text {
+            flex: 1;
+            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: right;
+            white-space: nowrap;
+          }
+        }
+        .search-form-item {
+          margin-left: 60px;
+        }
+      }
+      .table-info {
+        display: flex;
+        .table-info-base {
+          padding: 8px;
+          margin-right: 45px;
+          margin-top: 24px;
+          .content {
+            width: 701px;
+            border-top: 1px solid #000000;
+            border-left: 1px solid #000000;
+            height: 221px;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            .content-item {
+              width: 350px;
+              height: 44px;
+              line-height: 44px;
+              border-bottom: 1px solid #000000;
+              border-right: 1px solid #000000;
+              padding: 2px 8px;
+              .item-desc {
+                width: 100%;
+                line-height: 24px;
+              }
+              &:last-child {
+                flex: 1;
+              }
+            }
+          }
+        }
+        .table-info-chart {
+          position: relative;
+          width: 360px;
+          margin-left: 40px;
+          .title {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 36px;
+            line-height: 36px;
+          }
+        }
+      }
+    }
+}
+</style>
