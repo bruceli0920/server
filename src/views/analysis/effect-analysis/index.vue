@@ -2,38 +2,38 @@
   <div class="effect-analysis">
     <div class="group-title">成效分析</div>
     <!-- 卡片列表 -->
-    <el-row class="card-list">
-      <card-item :background-color="'#2a90be'" :title="'累计参与实训活动人数'" :count="'12人'">
+    <el-row v-loading="detailLoading" class="card-list">
+      <card-item :background-color="'#2a90be'" :title="'累计参与实训活动人数'" :count="`${totalPeopleNum}人`">
         <template v-slot:cardIcon>
           <svg-icon
             class="card-icon"
-            icon-class="assets"
+            icon-class="peopleNumber"
           />
         </template>
       </card-item>
-      <card-item :background-color="'#f4a944'" :title="'累计创建实训活动数'" :count="'125次'">
+      <card-item :background-color="'#f4a944'" :title="'累计创建实训活动数'" :count="`${totalTrainingNum}次`">
         <template v-slot:cardIcon>
           <svg-icon
             class="card-icon"
-            icon-class="assets"
+            icon-class="activityNumber"
           />
         </template>
       </card-item>
-      <card-item :background-color="'#28b34e'" :title="'累计创建实训课题数'" :count="'356个'">
+      <card-item :background-color="'#28b34e'" :title="'累计创建实训课题数'" :count="`${totalTopicNum}个`">
         <template v-slot:cardIcon>
           <svg-icon
             class="card-icon"
-            icon-class="assets"
+            icon-class="topicNumber"
           />
         </template>
       </card-item>
     </el-row>
     <!-- 图表列表 -->
-    <el-row class="card-list">
+    <el-row v-loading="detailLoading" class="card-list">
       <div class="list-item">
         <base-chart
           :id="'999999999'"
-          :options="chartOptions"
+          :options="chartOptionsTopicType"
           class="pie-chart"
         />
         <div class="chart-title">实训课题类别分布</div>
@@ -41,19 +41,19 @@
       <div class="list-item">
         <base-chart
           :id="'999999999rr'"
-          :options="chartOptions01"
+          :options="chartOptionsTopicPlatform"
           class="pie-chart"
         />
         <div class="chart-title">实训课题所属云平台分布</div>
       </div>
       <div class="list-item">
-        <div class="item-operate">运营类：60%</div>
-        <div class="item-dev">运维类：40%</div>
+        <div class="item-operate">运营类：{{ chartOptionsTopicCategory.operationValue }}</div>
+        <div class="item-dev">运维类：{{ chartOptionsTopicCategory.devopsValue }}</div>
         <div class="chart-title">实训课题实验类别分布</div>
       </div>
     </el-row>
     <div class="group-title">实训活动</div>
-    <el-row class="table-list">
+    <el-row v-loading="tableLoading" class="table-list">
       <!-- 查询条件 -->
       <div class="search-form">
         <el-dropdown trigger="click" @command="handleCommand">
@@ -90,7 +90,7 @@
           <div class="title">考试分数分布情况：</div>
           <base-chart
             :id="'999999999ryyyyr'"
-            :options="chartOptions01"
+            :options="chartOptions"
             class="pie-chart"
           />
         </div>
@@ -102,6 +102,12 @@
 <script>
 import CardItem from './card-item.vue'
 import BaseChart from '@/components/base-chart'
+import {
+  getEffectivenessAnalysisDetail,
+  getEffectivenessTrainings
+} from '@/api/analysis.js'
+import _ from 'lodash'
+
 export default {
   name: 'EffectAnalysis',
   components: {
@@ -110,24 +116,12 @@ export default {
   },
   data() {
     return {
-      chartOptions: {},
-      chartOptions01: {},
-      dropdownLabel: '请选择活动',
-      activityValue: '', // 活动名称
-      dropdownOptions: [
-        { value: '111', label: '2024年8月实训活动' },
-        { value: '222', label: '2024年10月实训活动' },
-        { value: '333', label: '2024年12月实训活动' }
-      ],
-      platform: '' // 云平台
-    }
-  },
-  mounted() {
-    this.initData()
-  },
-  methods: {
-    initData() {
-      this.chartOptions = {
+      detailLoading: false,
+      tableLoading: false,
+      totalPeopleNum: 0, // 人员数量
+      totalTrainingNum: 0, // 活动数量
+      totalTopicNum: 0, // 课题数量
+      chartOptions: {
         tooltip: {
           trigger: 'item'
         },
@@ -155,8 +149,76 @@ export default {
             }
           }
         ]
-      }
-      this.chartOptions01 = this.chartOptions
+      },
+      chartOptionsTopicType: {}, // 课题类型分布
+      chartOptionsTopicPlatform: {}, // 课题云平台分布
+      // 课题实验类别分布
+      chartOptionsTopicCategory: {
+        operationValue: '', // 运营占比
+        devopsValue: '' // 运维占比
+      },
+      dropdownLabel: '请选择活动',
+      activityValue: '', // 活动名称
+      dropdownOptions: [
+        // { value: '111', label: '2024年8月实训活动' },
+        // { value: '222', label: '2024年10月实训活动' },
+        // { value: '333', label: '2024年12月实训活动' }
+      ],
+      platform: '' // 云平台
+    }
+  },
+  created() {
+    this.detailLoading = true
+    this.tableLoading = true
+  },
+  mounted() {
+    this.initData()
+  },
+  methods: {
+    initData() {
+      // 获取成效分析信息
+      getEffectivenessAnalysisDetail().then(res => {
+        if (res.code == 200) {
+          this.totalPeopleNum = res?.data?.totalPeopleNum ?? 0 // 人员数量
+          this.totalTrainingNum = res?.data?.totalTrainingNum ?? 0 // 活动数量
+          this.totalTopicNum = res?.data?.totalTopicNum ?? 0 // 课题数量
+          // 课题类型分布
+          this.chartOptionsTopicType = _.cloneDeep(this.chartOptions)
+          this.chartOptionsTopicType.series[0].data = (res?.data?.topicTypeDistributionVoList || []).map(v => {
+            return { value: v.ratio, name: v.typeName || '' }
+          })
+          // 课题云平台分布
+          this.chartOptionsTopicPlatform = _.cloneDeep(this.chartOptions)
+          this.chartOptionsTopicPlatform.series[0].data = (res?.data?.topicPlatformDistributionVoList || []).map(v => {
+            return { value: v.ratio, name: v.typeName || '' }
+          })
+          this.chartOptionsTopicPlatform.series[0].name = '云平台'
+          // 课题实验类别分布
+          const total = (res?.data?.topicCategoryDistributionVoList || []).reduce((sum, item) => sum + Number(item.ratio), 0);
+          (res?.data?.topicCategoryDistributionVoList || []).forEach(v => {
+            if (v.type == 1) {
+              this.chartOptionsTopicCategory.operationValue = (Number(v.ratio) * 100 / total).toFixed(2) + '%' // 运营占比
+            }
+            if (v.type == 2) {
+              this.chartOptionsTopicCategory.devopsValue = (Number(v.ratio) * 100 / total).toFixed(2) + '%' // 运维占比
+            }
+          })
+        }
+      }).finally(() => {
+        this.detailLoading = false
+      })
+      // 获取活动列表
+      getEffectivenessTrainings().then(res => {
+        if (res.code == 200) {
+          this.dropdownOptions = (res.data || []).map(v => {
+            return { value: v.trainingId, label: v.trainingName }
+          })
+          this.activityValue = this.dropdownOptions?.[0]?.value || ''
+          this.dropdownLabel = this.dropdownOptions?.[0]?.label || '请选择活动'
+        }
+      }).finally(() => {
+        this.tableLoading = false
+      })
     },
     initTableInfo() {
       console.log(this.activityValue, this.platform)
@@ -201,6 +263,11 @@ export default {
       display: flex;
       margin-bottom: 20px;
       padding: 0 12px;
+      .card-icon {
+        color: #000000;
+        width: 44px;
+        height: 44px;
+      }
     }
     .list-item {
       position: relative;
@@ -289,10 +356,12 @@ export default {
               line-height: 44px;
               border-bottom: 1px solid #000000;
               border-right: 1px solid #000000;
-              padding: 2px 8px;
+              padding: 0 8px;
+              font-size: 14px;
               .item-desc {
                 width: 100%;
                 line-height: 24px;
+                padding: 8px 0;
               }
               &:last-child {
                 flex: 1;

@@ -56,11 +56,6 @@ export default {
         height: 80px;
         display: flex;
         justify-content: space-between;
-        .card-icon {
-            color: #ffffff;
-            width: 44px;
-            height: 44px;
-        }
         .main {
             flex: 1;
             display: flex;
