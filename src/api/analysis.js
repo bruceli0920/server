@@ -48,4 +48,12 @@ export function getEffectivenessTrainings() {
     method: 'get'
   })
 }
+// 成效分析活动详情
+export function getEffectivenessTrainingDetail(params) {
+  return request({
+    url: `/trainingStatistics/effectivenessTrainingDetail`,
+    method: 'get',
+    params
+  })
+}
 

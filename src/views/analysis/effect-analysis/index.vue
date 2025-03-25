@@ -65,23 +65,21 @@
           </el-dropdown-menu>
         </el-dropdown>
         <el-radio-group v-model="platform" size="small" class="search-form-item" @input="handleTabClick">
-          <el-radio-button label="">全部云平台</el-radio-button>
-          <el-radio-button label="ali">云平台（阿里）</el-radio-button>
-          <el-radio-button label="huawei">云平台（华为）</el-radio-button>
+          <el-radio-button v-for="btn in platformOptions" :key="btn.value" :label="btn.value">{{ btn.label }}</el-radio-button>
         </el-radio-group>
       </div>
       <div class="table-info">
         <div class="table-info-base">
           <div class="content">
-            <div class="content-item">考试培训时间：2024.11-2024.12</div>
-            <div class="content-item">参与单位数量：89</div>
-            <div class="content-item">参与考试/培训人数：100</div>
-            <div class="content-item">考试培训地点：山东 泰安/线上</div>
-            <div class="content-item">考试/培训时长：40小时</div>
-            <div class="content-item">考试/培训主办单位：国网</div>
+            <div class="content-item">考试培训时间：{{ tableInfo.startTime || '' }}</div>
+            <div class="content-item">参与单位数量：{{ tableInfo.participatingUnitsNum || 0 }}</div>
+            <div class="content-item">参与考试/培训人数：{{ tableInfo.candidateNum || 0 }}</div>
+            <div class="content-item">考试培训地点：{{ tableInfo.examLocation || '' }}</div>
+            <!-- <div class="content-item">考试/培训时长：{{ tableInfo.participatingUnitsNum || '' }}</div> -->
+            <div class="content-item">考试/培训主办单位：{{ tableInfo.createName || '' }}</div>
             <div class="content-item">
               <div class="item-desc">
-                考试/培训活动简介：豆腐干大概的给的风格嘀咕嘀咕嘀咕兔兔
+                考试/培训活动简介：{{ tableInfo.describes || '' }}
               </div>
             </div>
           </div>
@@ -90,7 +88,7 @@
           <div class="title">考试分数分布情况：</div>
           <base-chart
             :id="'999999999ryyyyr'"
-            :options="chartOptions"
+            :options="chartOptionsScore"
             class="pie-chart"
           />
         </div>
@@ -104,7 +102,8 @@ import CardItem from './card-item.vue'
 import BaseChart from '@/components/base-chart'
 import {
   getEffectivenessAnalysisDetail,
-  getEffectivenessTrainings
+  getEffectivenessTrainings,
+  getEffectivenessTrainingDetail
 } from '@/api/analysis.js'
 import _ from 'lodash'
 
@@ -164,7 +163,23 @@ export default {
         // { value: '222', label: '2024年10月实训活动' },
         // { value: '333', label: '2024年12月实训活动' }
       ],
-      platform: '' // 云平台
+      platform: '', // 云平台
+      platformOptions: [
+        {
+          value: '',
+          label: '全部云平台'
+        },
+        {
+          value: 1,
+          label: '国网云(阿里)'
+        },
+        {
+          value: 2,
+          label: '国网云(华为)'
+        }
+      ],
+      tableInfo: {},
+      chartOptionsScore: {}
     }
   },
   created() {
@@ -185,13 +200,13 @@ export default {
           // 课题类型分布
           this.chartOptionsTopicType = _.cloneDeep(this.chartOptions)
           this.chartOptionsTopicType.series[0].data = (res?.data?.topicTypeDistributionVoList || []).map(v => {
-            return { value: v.ratio, name: v.typeName || '' }
-          })
+            return { value: Number(v.ratio), name: v.typeName || '' }
+          }).filter(v => v.value)
           // 课题云平台分布
           this.chartOptionsTopicPlatform = _.cloneDeep(this.chartOptions)
           this.chartOptionsTopicPlatform.series[0].data = (res?.data?.topicPlatformDistributionVoList || []).map(v => {
-            return { value: v.ratio, name: v.typeName || '' }
-          })
+            return { value: Number(v.ratio), name: v.typeName || '' }
+          }).filter(v => v.value)
           this.chartOptionsTopicPlatform.series[0].name = '云平台'
           // 课题实验类别分布
           const total = (res?.data?.topicCategoryDistributionVoList || []).reduce((sum, item) => sum + Number(item.ratio), 0);
@@ -216,12 +231,24 @@ export default {
           this.activityValue = this.dropdownOptions?.[0]?.value || ''
           this.dropdownLabel = this.dropdownOptions?.[0]?.label || '请选择活动'
         }
-      }).finally(() => {
-        this.tableLoading = false
+        this.initTableInfo()
       })
     },
     initTableInfo() {
-      console.log(this.activityValue, this.platform)
+      this.tableLoading = true
+      getEffectivenessTrainingDetail({ trainingId: this.activityValue, platform: this.platform }).then(res => {
+        if (res.code == 200) {
+          this.tableInfo = res.data
+          this.chartOptionsScore = _.cloneDeep(this.chartOptions)
+          this.chartOptionsScore.series[0].data = (res?.data?.scoreDistributionVos || []).map(v => {
+            return { value: Number(v.proportion), name: v.scoreRange || '' }
+          }).filter(v => v.value)
+          this.chartOptionsScore.series[0].name = '分数划分'
+          console.log(this.chartOptionsScore, 'this.chartOptionsScore')
+        }
+      }).finally(() => {
+        this.tableLoading = false
+      })
     },
     handleCommand(item) {
       this.dropdownLabel = item.label
@@ -362,6 +389,8 @@ export default {
                 width: 100%;
                 line-height: 24px;
                 padding: 8px 0;
+                overflow: auto;
+                height: 100%;
               }
               &:last-child {
                 flex: 1;
