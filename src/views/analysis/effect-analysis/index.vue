@@ -232,6 +232,8 @@ export default {
           this.dropdownLabel = this.dropdownOptions?.[0]?.label || '请选择活动'
         }
         this.initTableInfo()
+      }).catch(() => {
+        this.tableLoading = false
       })
     },
     initTableInfo() {
@@ -394,6 +396,7 @@ export default {
               }
               &:last-child {
                 flex: 1;
+                padding: 4px 4px 4px 8px;
               }
             }
           }

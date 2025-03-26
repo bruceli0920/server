@@ -54,8 +54,9 @@ module.exports = {
 
         // target: `http://10.13.63.137:8090/`, // taplink 邵佳明
         // target: `http://10.13.63.10:8090/`, // taplink 杨恒杰
-        target: `http://10.13.63.58:8090/`, // taplink 郭建
-        // target: `http://10.13.63.28:18080/`, // taplink 线上
+        // target: `http://10.13.63.58:8090/`, // taplink 郭建
+        // target: `http://10.13.63.28:18080/`, // taplink 线上develop
+        target: `http://10.13.63.28:8090/`, // taplink 线上 keyan
         // target: `http://10.13.63.8:8090/`, // taplink 丁林松/
         changeOrigin: true,
         pathRewrite: {
