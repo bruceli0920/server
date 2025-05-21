@@ -39,8 +39,8 @@ export default {
       params
     })
   },
-  // 删除
-  deleteTopic(params) {
+  // 删除课题分类
+  deleteTopicType(params) {
     return request({
       url: `/topicType/deleteTopicType?id=${params}`,
       method: 'GET'

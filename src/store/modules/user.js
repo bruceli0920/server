@@ -6,7 +6,7 @@ const getDefaultState = () => {
   return {
     token: getToken(),
     avatar: '',
-    roles: JSON.parse(localStorage.getItem('user_roles')),
+    roles: localStorage.getItem('user_roles') === 'undefined' ? [] : JSON.parse(localStorage.getItem('user_roles')),
     menus: null,
     status: 0,
     userId: localStorage.getItem('user_id'),
@@ -37,8 +37,8 @@ const mutations = {
     state.introduction = introduction
   },
   SET_ROLES: (state, roles) => {
-    localStorage.setItem('user_roles', JSON.stringify(roles))
-    state.roles = roles
+    localStorage.setItem('user_roles', JSON.stringify(roles || []))
+    state.roles = roles || []
   },
   SET_MENUS: (state, menus) => {
     state.menus = menus
@@ -81,7 +81,7 @@ const mutations = {
   SET_ROLE_GRADE: (state, roleGrade) => {
     localStorage.setItem('roleGrade', roleGrade)
     state.roleGrade = roleGrade
-  },
+  }
 }
 
 const actions = {
@@ -137,13 +137,11 @@ const actions = {
     commit('SET_USER_PHONE', phone)
     commit('SET_USER_ACCOUNT', account)
     commit('SET_NICKNAME', nickName)
-    commit('SET_ROLES', roles)
+    commit('SET_ROLES', roles || [])
     commit('SET_USER_ORGNAME', userOrgName)
     commit('SET_USER_ORGID', userOrgId)
     commit('SET_USER_NOWROLEID', nowRoleId)
     commit('SET_ROLE_GRADE', roleGrade)
-
-
 
     // it's designed for verifying the assessible menus match frontend route table
     // for (const item in menus) {
