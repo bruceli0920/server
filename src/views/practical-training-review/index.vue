@@ -17,6 +17,7 @@
             :popper-append-to-body="false"
             popper-class="topic-select-list"
             @change="handleChangeTopic"
+            @focus="handleSelectFocus"
           >
             <el-option
               v-for="item in topicList"
@@ -89,6 +90,11 @@
                 :format="(percentage) => `答题进度：${percentage}%`"
               />
             </el-row>
+            <div v-if="listItem.showDropdownMenu" class="dropdown-menu">
+              <div class="dropdown-menu-item" @click="handleClickItem(listItem, 'ViewAnswerDetail')">操作详情</div>
+              <div class="dropdown-menu-item" :class="{'is-disabled': listItem.isInjectionFault !== 1}" @click="handleClickItem(listItem, 'ViewCourtDetail')">故障注入详情</div>
+              <div class="dropdown-menu-arrow" />
+            </div>
           </div>
         </div>
         <div class="content-footer">
@@ -127,10 +133,17 @@
         </span>
       </template>
     </div>
-
+    <!-- 故障注入详情 -->
     <view-court-detail
       v-if="viewCourtDetailVisible"
       v-model="viewCourtDetailVisible"
+      :data="selectData"
+      @on-close="handleCloseView"
+    />
+    <!-- 答题详情 -->
+    <view-answer-detail
+      v-if="viewAnswerDetailVisible"
+      v-model="viewAnswerDetailVisible"
       :data="selectData"
       @on-close="handleCloseView"
     />
@@ -139,6 +152,7 @@
 
 <script>
 import ViewCourtDetail from '@/views/components/view-court-detail'
+import ViewAnswerDetail from '@/views/components/view-answer-detail'
 import UseTime from '@/views/components/use-time'
 import { getCourtList, getCourtTopics } from '@/api/task'
 import { scaleScreen, resetScaleScreen } from '@/api/scale'
@@ -148,7 +162,8 @@ export default {
   name: 'PracticalTrainingReview',
   components: {
     ViewCourtDetail,
-    UseTime
+    UseTime,
+    ViewAnswerDetail
   },
   data() {
     return {
@@ -190,7 +205,8 @@ export default {
       selectData: {
         src: 'http://localhost:9528/backend/index'
       },
-      setIntervalNum: null
+      setIntervalNum: null,
+      viewAnswerDetailVisible: false
     }
   },
   watch: {
@@ -204,10 +220,12 @@ export default {
   mounted() {
     this.setScaleScreen()
     window.addEventListener('resize', this.setScaleScreen)
+    window.addEventListener('click', this.closeDropdownMenu)
     this.initData()
   },
   beforeDestroy() {
     this.resetScaleScreen()
+    window.removeEventListener('click', this.closeDropdownMenu)
     // 清除定时任务
     if (this.setIntervalNum) clearInterval(this.setIntervalNum)
     if (this.currentDateTimeNum) clearInterval(this.currentDateTimeNum)
@@ -241,7 +259,7 @@ export default {
           // 设置当前日期时间
           this.setCurrentDateTime(res.data)
           this.tableData = (res.data?.practiceDtos?.list || []).map(v => {
-            return { ...v }
+            return { ...v, showDropdownMenu: false }
           })
           this.total = res.data?.activeUserNum || 0
           // 活动名称
@@ -292,6 +310,11 @@ export default {
       this.pageInfo.currentPage = 1
       this.getTableList()
     },
+    handleSelectFocus() {
+      this.tableData.forEach(v => {
+        v.showDropdownMenu = false
+      })
+    },
     handleClickLeft() {
       if (this.pageInfo.currentPage === 1) return
       this.pageInfo.currentPage--
@@ -304,13 +327,36 @@ export default {
       this.pageInfo.currentPage = Number(item)
     },
     handleClickIcon(item) {
+      item.showDropdownMenu = !item.showDropdownMenu
+      this.tableData.forEach(v => {
+        if (v.id !== item.id) {
+          v.showDropdownMenu = false
+        }
+      })
       // 如果是故障注入的，才可以查看详情
-      if (item.isInjectionFault == 1) {
+      // if (item.isInjectionFault == 1) {
+      //   // 关闭定时任务
+      //   if (this.setIntervalNum) clearInterval(this.setIntervalNum)
+      //   this.selectData = item
+      //   this.selectData.trainingName = this.trainingName
+      //   this.viewCourtDetailVisible = true
+      // }
+    },
+    handleClickItem(item, type) {
+      item.showDropdownMenu = false
+      if (type === 'ViewCourtDetail') {
+        // 故障注入详情
         // 关闭定时任务
         if (this.setIntervalNum) clearInterval(this.setIntervalNum)
         this.selectData = item
         this.selectData.trainingName = this.trainingName
         this.viewCourtDetailVisible = true
+      } else {
+        // 答题详情
+        if (this.setIntervalNum) clearInterval(this.setIntervalNum)
+        this.selectData = item
+        this.selectData.trainingName = this.trainingName
+        this.viewAnswerDetailVisible = true
       }
     },
     handleCloseView() {
@@ -361,6 +407,13 @@ export default {
     resetScaleScreen() {
       window.removeEventListener('resize', this.setScaleScreen)
       resetScaleScreen()
+    },
+    closeDropdownMenu(e) {
+      this.tableData.forEach(v => {
+        if (!e.target.classList.contains('status-icon') && !e.target.classList.contains('dropdown-menu')) {
+          v.showDropdownMenu = false
+        }
+      })
     }
   }
 }
@@ -492,6 +545,7 @@ $background-main-color: #0f837a;
                     display: inline-flex;
                     flex-direction: column;
                     justify-content: space-between;
+                    position: relative;
                     &.has-margin {
                         margin-right: 16px;
                     }
@@ -582,6 +636,67 @@ $background-main-color: #0f837a;
                                 }
                             }
                         }
+                    }
+                    .dropdown-menu {
+                      position: absolute;
+                      top: 35px;
+                      right: 8px;
+                      z-index: 2005;
+                      padding: 10px 0;
+                      margin: 5px 0;
+                      background-color: #fff;
+                      border: 1px solid #ebeef5;
+                      border-radius: 4px;
+                      box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+                      margin-top: 12px;
+                      .dropdown-menu-item {
+                        line-height: 36px;
+                        padding: 0 20px;
+                        margin: 0;
+                        font-size: 14px;
+                        color: #606266;
+                        cursor: pointer;
+                        outline: none;
+                        &:hover {
+                          background-color: #ecf5ff;
+                          color: #66b1ff;
+                        }
+                        &.is-disabled {
+                          cursor: default;
+                          color: #bbb;
+                          pointer-events: none;
+                        }
+                      }
+                      .dropdown-menu-arrow {
+                        position: absolute;
+                        display: block;
+                        width: 0;
+                        height: 0;
+                        border-color: transparent;
+                        border-style: solid;
+                        top: -6px;
+                        right: 10px;
+                        margin-right: 3px;
+                        border-top-width: 0;
+                        border-bottom-color: #ebeef5;
+                        border-width: 6px;
+                        border-top-width: 0;
+                        filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .03));
+                        &::after {
+                          position: absolute;
+                          display: block;
+                          width: 0;
+                          height: 0;
+                          border-color: transparent;
+                          border-style: solid;
+                          content: " ";
+                          border-width: 6px;
+                          top: 1px;
+                          margin-left: -6px;
+                          border-top-width: 0;
+                          border-bottom-color: #fff;
+                        }
+                      }
                     }
                 }
             }
