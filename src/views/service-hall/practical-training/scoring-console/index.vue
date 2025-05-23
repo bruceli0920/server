@@ -108,19 +108,27 @@
         </el-table-column>
       </el-table>
     </div>
+    <el-dialog append-to-body title="答题详情" :fullscreen="true" :visible.sync="dialogVisible" custom-class="scoring-detail" center :show-close="false">
+      <template #title>
+        <div class="dialog-title"></div>
+      </template>
+      <scoring-detail v-if="dialogVisible" :data="currentRow" @on-close="handleClose"></scoring-detail>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import BasicInfo from "./components/BasicInfo/index.vue";
+import ScoringDetail from "./scoringDetail.vue";
 import { Message } from "element-ui";
 import { mapGetters } from "vuex";
 import api from "@/api/score/index.js";
 import { puclicDownloadExcel, puclicDownloadUrl } from "@/api/public";
 import { formatTimee } from "@/utils/index";
+
 export default {
   name: "",
-  components: { BasicInfo },
+  components: { BasicInfo, ScoringDetail },
   data() {
     return {
       formatTimee,
@@ -135,6 +143,8 @@ export default {
       rowArray: [],
       pos: null,
       selectionRows: [],
+      dialogVisible: false,
+      currentRow: null
     };
   },
   mounted() {
@@ -285,12 +295,16 @@ export default {
       }
     },
     handleRowDetail(row) {
-      this.$router.push({
-        path: "/nomenubackend/pfym",
-        query: {
-          id: row.trainingTopicPracticeId || "",
-        },
-      });
+      // 窗口模式
+      this.currentRow = row
+      this.dialogVisible = true
+      // 页面模式
+      // this.$router.push({
+      //   path: "/nomenubackend/pfym",
+      //   query: {
+      //     id: row.trainingTopicPracticeId || "",
+      //   },
+      // });
     },
     getRowArray(data) {
       this.rowArray = [];
@@ -467,6 +481,10 @@ export default {
       // 如果是评委 且课题已经发布评分 isPublicRating(0,"未发布评分"),(1, "已发布评分")
       if (this.nowRoleId == 15 && row.isPublicRating == 1) return true
       return false
+    },
+    handleClose() {
+      this.dialogVisible = false
+      this.initData()
     }
   },
 };
@@ -516,5 +534,21 @@ export default {
   .color-2 {
     color: #67a23c;
   }
+}
+::v-deep .scoring-detail {
+    display: flex;
+    flex-direction: column;
+    .el-dialog__header {
+        border-bottom: none;
+        height: 0;
+        padding: 0;
+    }
+    .el-dialog__body {
+        height: calc(100% - 5px);
+        background-color: #12171e;
+        padding: 0 16px;
+        background: transparent;
+    }
+    .el-dialog__wrapper {}
 }
 </style>
