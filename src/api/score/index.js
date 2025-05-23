@@ -107,6 +107,14 @@ export default {
       responseType: 'blob',
       timeout: 300000
     })
+  },
+  // 大屏答题详情接口
+  queryExamDetail(params) {
+    return request({
+      url: `/observation/queryExamDetail`,
+      method: 'GET',
+      params
+    })
   }
 }
 

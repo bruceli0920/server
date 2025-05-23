@@ -3,12 +3,13 @@
     <template #title>
       <div class="dialog-title">
         <div class="custom-title">{{ data.trainingName }}</div>
+        <el-button class="refresh-button" type="primary" @click="handleRefresh">刷新</el-button>
         <div class="title-button" @click="dialogVisible = false">
           <i class="el-icon-arrow-left" />返回
         </div>
       </div>
     </template>
-    <div class="main">
+    <div v-loading="mainLoading" class="main">
       <div class="main-left">
         <div
           v-for="(item, index) in tableData"
@@ -18,13 +19,13 @@
         >
           <div class="scene-title">
             <span class="cube" />
-            {{ converNumber(index + 1) == "十十" ? converNumber(index + 1).substring(1, 0): converNumber(index + 1) }}、{{ item.sceneName }} ({{ getTotalScore(item) }}分)
+            {{ converNumber(index + 1) == "十十" ? converNumber(index + 1).substring(1, 0): converNumber(index + 1) }}、{{ item.sceneName }} ({{ item.sceneTotalScore }}分)
           </div>
           <div class="scene-desc">
             【场景介绍】：{{ item.introdution }}
           </div>
           <div
-            v-for="(el, i) in item.questionsScoringVos"
+            v-for="(el, i) in item.questionsList"
             :key="i"
             class="question-list"
             :class="{'is-actived': currentQuestionId && currentQuestionId === el.questionsId}"
@@ -39,7 +40,7 @@
       </div>
       <div v-if="currentQuestion" class="content">
         <div class="question-name">
-          {{ `${currentQuestion.orderNum || 1}、${currentQuestion.title}(${currentQuestion.score}分)` }}
+          {{ `${currentQuestion.orderNum || 1}、${currentQuestion.questionName}(${currentQuestion.score}分)` }}
         </div>
         <div class="answer-content">
           <editor-vue ref="editorVue" v-model="currentQuestion.studentAnswerStr" class="text" :readonly="true" />
@@ -72,6 +73,7 @@ export default {
   },
   data() {
     return {
+      mainLoading: false,
       dialogVisible: false,
       tableData: [],
       currentQuestionId: '', // 当前选中的题目id
@@ -102,25 +104,21 @@ export default {
   },
   methods: {
     initData() {
-      console.log(this.data)
+      this.mainLoading = true
       const params = {
-        trainingTopicPracticeId: this.data.id,
-        roleId: this.nowRoleId,
-        userId: this.userId
-        // trainingTopicPracticeId: 581,
-        // roleId: 15,
-        // userId: 24
+        trainingId: this.data.trainingId,
+        examId: this.data.examId,
+        userId: this.data.userId
       }
       api
-        .traineesscore(params)
+        .queryExamDetail(params)
         .then((res) => {
           const { msg, code, data } = res || {}
           this.loading = false
           if (code === 200) {
-            this.activityInfo = data
-            this.tableData = data.topicSceneScoringVos
+            this.tableData = data
             this.tableData.forEach((el, topicIndex) => {
-              el.questionsScoringVos.forEach((e, questInIndex) => {
+              el.questionsList.forEach((e, questInIndex) => {
                 const currentJudesInfo = e?.judgeScoreVoList?.find(j => j.judgeId == this.userId)
                 this.$set(e, 'isShow', false)
                 this.$set(e, 'studentScore', currentJudesInfo?.score)
@@ -145,7 +143,12 @@ export default {
           } else {
             this.$message.warning(msg)
           }
+        }).finally(() => {
+          this.mainLoading = false
         })
+    },
+    handleRefresh() {
+      this.initData()
     },
     converNumber(num) {
       const units = ['', '十', '百', '千']
@@ -169,8 +172,8 @@ export default {
       return str.replace(/零+/g, '十').replace(/^一十/, '十')
     },
     getTotalScore(sceneItem) {
-      if (sceneItem.questionsScoringVos) {
-        return sceneItem.questionsScoringVos?.reduce((totalScore, questionScoring) => totalScore + questionScoring.score, 0) || 0
+      if (sceneItem.questionsList) {
+        return sceneItem.questionsList?.reduce((totalScore, questionScoring) => totalScore + questionScoring.score, 0) || 0
       }
       return 0
     },
@@ -236,6 +239,10 @@ export default {
         font-size: 18px;
         cursor: pointer;
     }
+    .refresh-button {
+      margin-right: 32px;
+      padding: 0 32px;
+    }
 }
 .main {
     padding: 16px;
@@ -244,6 +251,7 @@ export default {
     display: flex;
     justify-content: space-between;
     color: #ffffff;
+    height: 100%;
     .main-left {
         height: 100%;
         overflow: auto;
@@ -318,6 +326,9 @@ export default {
 }
 ::v-deep .edit-container {
     border-color: #ffffff;
+}
+::v-deep .el-loading-mask {
+  background-color: transparent;
 }
 </style>
 
