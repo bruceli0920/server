@@ -483,8 +483,8 @@ export default {
       return false
     },
     handleClose() {
-      console.log('hhhhhhhhhhhhhhhhh')
       this.dialogVisible = false
+      this.initData()
     }
   },
 };
