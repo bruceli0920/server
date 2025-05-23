@@ -182,6 +182,12 @@ import VueDragResize from 'vue-drag-resize'
 export default {
   name: "",
   components: { EditorVue, ScoringFullScreen, ReferenceAnswer, VueDragResize },
+  props: {
+    data: {
+      type: Object,
+      default: () => {}
+    }
+  },
   data() {
     return {
       loading: false,
@@ -209,7 +215,7 @@ export default {
       "userId",
     ]),
     id() {
-      return this.$route.query.id;
+      return this.$route.query.id || this.data.trainingTopicPracticeId || '';
     },
     // 是否禁止评分
     isforbid() {
@@ -235,7 +241,6 @@ export default {
       return this.nowRoleId == 15
     },
     tableDataList() {
-      console.log(this.tableData, 'tttttt')
       const rowList = []
       this.tableData.forEach(sceneItem => {
         (sceneItem.questionsScoringVos || []).forEach(q => {
@@ -245,7 +250,6 @@ export default {
             sceneName: sceneItem.sceneName,
             ...q,
           }
-          console.log(row, 'yyyyyy', this.allJudges)
           row.judgeScores = this.allJudges.map(s => {
             const selectScore = row.judgeScoreVoList?.find(v => v.judgeId === s.judgeId)
             return {...s, questionsId: selectScore?.questionsId || '', score: selectScore?.score, isCurrentJudes: !!selectScore }
@@ -263,7 +267,6 @@ export default {
           rowList.push(row)
         })
       })
-      console.log(rowList, 'rowListrowList')
       this.getRowArray(rowList)
       return rowList
     },
@@ -330,7 +333,11 @@ export default {
       }
     },
     handleBack() {
-      this.$router.go(-1)
+      if (this.$route.query.id) {
+        this.$router.go(-1)
+      } else {
+        this.$emit('on-close')
+      }
       // this.$router.push({
       //   path: "/sxfwdt/wdsx/sxpft",
       //   query: { trainingId: this.activityInfo.trainingId },
@@ -553,6 +560,7 @@ export default {
     .back-button {
       color: #09b28e;
       margin-left: 24px;
+      cursor: pointer;
     }
     &::before {
       content: " ";
