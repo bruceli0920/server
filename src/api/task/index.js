@@ -317,3 +317,13 @@ export function getServerCurrentTime() {
     method: 'get'
   })
 }
+
+// 批量导入题目模板导出 /questions/exportQuestionTemplate?topicId=402
+export function batchExportQuestionTemplate(params) {
+  return request({
+    url: `/questions/exportQuestionTemplate`,
+    method: 'get',
+    params,
+    responseType: 'blob'
+  })
+}

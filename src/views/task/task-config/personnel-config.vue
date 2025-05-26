@@ -151,7 +151,21 @@
                 </div>
                 <!-- 场景-题目信息 非培训类型课题显示-->
                 <template v-else>
-                  <div class="topic-title">场景列表</div>
+                  <div class="topic-title">
+                    <div>场景列表</div>
+                    <div class="topic-title-btn">
+                      <el-button
+                        type="primary"
+                        size="mini"
+                        @click.stop="handleBatchImportTest(item, index)"
+                      >批量导入题目</el-button>
+                      <el-button
+                        type="primary"
+                        size="mini"
+                        @click.stop="handleImportTest(item, index)"
+                      >上传校验</el-button>
+                    </div>
+                  </div>
                   <div class="topic-info">
                     <template v-if="item.sceneVos && item.sceneVos.length">
                       <!-- <div v-for="(sceneItem, inx) in item.sceneVos" :key="sceneItem.id" class="scene-list">
@@ -300,12 +314,12 @@
       </template>
       <test-paper :basic-data="basicData" :show-test-paper="showTestPaperList" />
     </el-dialog>
-    <!-- 批量导入环境信息 -->
+    <!-- 批量导入环境信息，批量导入题目，上传校验 -->
     <file-import
       v-if="displayFileImport"
       v-model="displayFileImport"
-      title="批量导入环境信息"
-      label="批量上传"
+      :title="fileImportInfo.title"
+      :label="fileImportInfo.label"
       :has-template="true"
       @on-close="handleConfigClose"
       @on-submit="handleConfigSubmit"
@@ -349,7 +363,8 @@ import {
   importTraineesSupport,
   uploadTrainFiles,
   downloadTrainFiles,
-  deleteTrainFiles
+  deleteTrainFiles,
+  batchExportQuestionTemplate
 } from '@/api/task'
 import { puclicDownloadExcel } from '@/api/public'
 import _ from 'lodash'
@@ -454,6 +469,11 @@ export default {
       questionItem: {},
       showTestPaperList: [],
       displayFileImport: false,
+      fileImportInfo: {
+        type: 'env',
+        title: '批量导入环境信息',
+        label: '批量上传'
+      },
       currentCollapseKey: '',
       handbookUpload: false
     }
@@ -475,14 +495,19 @@ export default {
   methods: {
     initData(openCollapseKey) {
       this.trainingId = this.$route.query?.trainingId || ''
-      api.trainingconfigdetails(this.trainingId, 2).then((res) => {
-        this.basicData = res.data
-        // 只显示非待发布状态的数据
-        this.tableData = (res.data?.topicVos || []).filter(v => v.status || v.status !== 0)
-        if (this.tableData.length) {
-          this.currentCollapseKey = openCollapseKey || this.tableData[0].id
-          this.handleCollapseChange(this.currentCollapseKey)
-        }
+      return new Promise((resolve, reject) => {
+        api.trainingconfigdetails(this.trainingId, 2).then((res) => {
+          this.basicData = res.data
+          // 只显示非待发布状态的数据
+          this.tableData = (res.data?.topicVos || []).filter(v => v.status || v.status !== 0)
+          if (this.tableData.length) {
+            this.currentCollapseKey = openCollapseKey || this.tableData[0].id
+            this.handleCollapseChange(this.currentCollapseKey)
+          }
+          resolve(true)
+        }).catch(() => {
+          reject(false)
+        })
       })
     },
     // 打开或者关闭折叠面板
@@ -518,6 +543,9 @@ export default {
     handleBatchEnv(item, index) {
       if (item?.tbTraineesDtos?.length) {
         this.selectTopic = item
+        this.fileImportInfo.type = 'env'
+        this.fileImportInfo.title = '批量导入环境信息'
+        this.fileImportInfo.label = '批量上传'
         this.displayFileImport = true
         return
       }
@@ -691,20 +719,62 @@ export default {
         })
       })
     },
-    // 环境配置模板下载
+    // 模板下载
     handleConfigTemplate() {
-      const params = {
-        trainingId: String(this.trainingId),
-        topicId: String(this.selectTopic.id || '')
+      // 环境配置模板下载
+      if (this.fileImportInfo.type === 'env') {
+        const params = {
+          trainingId: String(this.trainingId),
+          topicId: String(this.selectTopic.id || '')
+        }
+        exportTrainingSupport(params).then((res) => {
+          const { data, fileName } = res
+          if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+          puclicDownloadExcel(data, fileName)
+        })
       }
-      exportTrainingSupport(params).then((res) => {
-        const { data, fileName } = res
-        if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
-        puclicDownloadExcel(data, fileName)
-      })
+      // 导入校验模板下载
+      if (this.fileImportInfo.type === 'test') {
+        const params = {
+          trainingId: String(this.trainingId),
+          topicId: String(this.selectTopic.id || '')
+        }
+        batchExportQuestionTemplate(params).then((res) => {
+          const { data, fileName } = res
+          if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+          puclicDownloadExcel(data, fileName)
+        })
+      }
+      // 批量导入校验模板下载
+      if (this.fileImportInfo.type === 'batch-test') {
+        const params = {
+          trainingId: String(this.trainingId),
+          topicId: String(this.selectTopic.id || '')
+        }
+        batchExportQuestionTemplate(params).then((res) => {
+          const { data, fileName } = res
+          if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+          puclicDownloadExcel(data, fileName)
+        })
+      }
+    },
+
+    handleConfigSubmit(fileList) {
+      // 环境配置信息导入
+      if (this.fileImportInfo.type === 'env') {
+        return this.importEnvInfo(fileList)
+      }
+      // 批量导入题目
+      if (this.fileImportInfo.type === 'batch-test') {
+        return this.batchImportQuestionInfo(fileList)
+      }
+      // 上传校验
+      if (this.fileImportInfo.type === 'test') {
+        return this.uploadTestInfo(fileList)
+      }
     },
     // 环境配置信息导入
-    handleConfigSubmit(fileList) {
+    importEnvInfo(fileList) {
       const formData = new FormData();
       (fileList || []).forEach((item) => {
         formData.append('file', item.raw)
@@ -716,6 +786,48 @@ export default {
           this.displayFileImport = false
           this.$message.success(res.msg)
           this.initData(this.selectTopic?.id)
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    // 批量导入题目
+    batchImportQuestionInfo(fileList) {
+      const formData = new FormData();
+      (fileList || []).forEach((item) => {
+        formData.append('file', item.raw)
+        formData.append('topicId', String(this.selectTopic.id || ''))
+        formData.append('trainingId', String(this.trainingId))
+      })
+      importTraineesSupport(formData).then((res) => {
+        if (res.code == 200) {
+          this.displayFileImport = false
+          this.$message.success(res.msg)
+          this.initData(this.selectTopic?.id)
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    // 上传校验
+    uploadTestInfo(fileList) {
+      const formData = new FormData();
+      (fileList || []).forEach((item) => {
+        formData.append('file', item.raw)
+        formData.append('topicId', String(this.selectTopic.id || ''))
+        formData.append('trainingId', String(this.trainingId))
+      })
+      importTraineesSupport(formData).then(async(res) => {
+        if (res.code == 200) {
+          this.displayFileImport = false
+          this.$message.success(res.msg)
+          const flag = await this.initData(this.selectTopic?.id)
+          if (flag) {
+            if (this.selectTopic) {
+              this.showTestPaperList = [this.selectTopic.id]
+            }
+            this.testPaperVisible = true
+          }
         } else {
           this.$message.error(res.msg)
         }
@@ -798,6 +910,20 @@ export default {
         )
         window.open(`${fileUrl}#filename=${fileName}`, '_blank')
       })
+    },
+    handleImportTest(item) {
+      this.selectTopic = item
+      this.fileImportInfo.type = 'test'
+      this.fileImportInfo.title = '上传校验'
+      this.fileImportInfo.label = '选择文件'
+      this.displayFileImport = true
+    },
+    handleBatchImportTest(item) {
+      this.selectTopic = item
+      this.fileImportInfo.type = 'batch-test'
+      this.fileImportInfo.title = '批量导入题目'
+      this.fileImportInfo.label = '选择文件'
+      this.displayFileImport = true
     }
   }
 }
