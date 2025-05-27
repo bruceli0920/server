@@ -312,7 +312,7 @@
           </div>
         </div>
       </template>
-      <test-paper :basic-data="basicData" :show-test-paper="showTestPaperList" />
+      <test-paper :basic-data="basicData" :show-test-paper="showTestPaperList" :check-test-paper="checkTestPaper" :is-check-test="isCheckTest" />
     </el-dialog>
     <!-- 批量导入环境信息，批量导入题目，上传校验 -->
     <file-import
@@ -364,7 +364,9 @@ import {
   uploadTrainFiles,
   downloadTrainFiles,
   deleteTrainFiles,
-  batchExportQuestionTemplate
+  batchExportQuestionTemplate,
+  checkImportAllSceneQuestions,
+  importAllSceneQuestions
 } from '@/api/task'
 import { puclicDownloadExcel } from '@/api/public'
 import _ from 'lodash'
@@ -475,7 +477,9 @@ export default {
         label: '批量上传'
       },
       currentCollapseKey: '',
-      handbookUpload: false
+      handbookUpload: false,
+      isCheckTest: false,
+      checkTestPaper: []
     }
   },
   watch: {
@@ -490,7 +494,7 @@ export default {
     this.initData()
   },
   computed: {
-    ...mapGetters(['userName'])
+    ...mapGetters(['userName', 'userId'])
   },
   methods: {
     initData(openCollapseKey) {
@@ -558,7 +562,6 @@ export default {
     },
     // 回退课题
     handleBackTopic(item) {
-      console.log(item, 'yyyyyyy')
       this.$open(
         '回退提示',
         '确定回退课题？',
@@ -591,6 +594,8 @@ export default {
       if (item) {
         this.showTestPaperList = [item.id]
       }
+      this.isCheckTest = false
+      this.checkTestPaper = []
       this.testPaperVisible = true
     },
     handleSubmitPersonnel(item) {
@@ -798,8 +803,9 @@ export default {
         formData.append('file', item.raw)
         formData.append('topicId', String(this.selectTopic.id || ''))
         formData.append('trainingId', String(this.trainingId))
+        formData.append('userId', String(this.userId))
       })
-      importTraineesSupport(formData).then((res) => {
+      importAllSceneQuestions(formData).then((res) => {
         if (res.code == 200) {
           this.displayFileImport = false
           this.$message.success(res.msg)
@@ -816,18 +822,18 @@ export default {
         formData.append('file', item.raw)
         formData.append('topicId', String(this.selectTopic.id || ''))
         formData.append('trainingId', String(this.trainingId))
+        formData.append('userId', String(this.userId))
       })
-      importTraineesSupport(formData).then(async(res) => {
+      checkImportAllSceneQuestions(formData).then(async(res) => {
         if (res.code == 200) {
           this.displayFileImport = false
           this.$message.success(res.msg)
-          const flag = await this.initData(this.selectTopic?.id)
-          if (flag) {
-            if (this.selectTopic) {
-              this.showTestPaperList = [this.selectTopic.id]
-            }
-            this.testPaperVisible = true
+          if (this.selectTopic) {
+            this.showTestPaperList = [this.selectTopic.id]
           }
+          this.isCheckTest = true
+          this.checkTestPaper = res.data || []
+          this.testPaperVisible = true
         } else {
           this.$message.error(res.msg)
         }

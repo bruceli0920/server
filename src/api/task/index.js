@@ -250,7 +250,7 @@ export function exportTrainingSupport(params) {
 // 环境信息批量导入 /cloud/trainingSupport/importTraineesSupport    参数 file=
 export function importTraineesSupport(data) {
   return request({
-    url: `/trainingSupport/importTraineesSupport `,
+    url: `/trainingSupport/importTraineesSupport`,
     method: 'post',
     data
   })
@@ -325,5 +325,23 @@ export function batchExportQuestionTemplate(params) {
     method: 'get',
     params,
     responseType: 'blob'
+  })
+}
+
+// 批量导入题目 /questions/importAllSceneQuestions
+export function importAllSceneQuestions(data) {
+  return request({
+    url: `/questions/importAllSceneQuestions`,
+    method: 'post',
+    data
+  })
+}
+
+// 上传校验 /questions/checkImportAllSceneQuestions
+export function checkImportAllSceneQuestions(data) {
+  return request({
+    url: `/questions/checkImportAllSceneQuestions`,
+    method: 'post',
+    data
   })
 }
