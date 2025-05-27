@@ -44,6 +44,16 @@ export default {
     showTestPaper: {
       type: Array,
       default: () => []
+    },
+    // 是否预览校验试卷
+    isCheckTest: {
+      type: Boolean,
+      default: false
+    },
+    // 校验试卷列表
+    checkTestPaper: {
+      type: Array,
+      default: () => []
     }
   },
   data() {
@@ -52,7 +62,11 @@ export default {
     }
   },
   mounted() {
-    this.initData()
+    if (this.isCheckTest) {
+      this.initCheckData()
+    } else {
+      this.initData()
+    }
   },
   methods: {
     initData() {
@@ -71,6 +85,36 @@ export default {
               return count + current.score
             }, 0)
             const timeConsuming = (res.data || []).reduce((count, current) => {
+              return count + current.timeConsuming
+            }, 0)
+            this.$set(s, 'score', score)
+            this.$set(s, 'timeConsuming', timeConsuming)
+          } catch (error) {
+            this.$set(s, 'questionList', [])
+            this.$set(s, 'score', 0)
+          }
+        })
+      })
+    },
+    initCheckData() {
+      this.testPaperList = this.basicData.topicVos
+      if (this.showTestPaper.length) {
+        this.testPaperList = this.testPaperList.filter(v => {
+          return this.showTestPaper.indexOf(v.id) !== -1
+        })
+      }
+      this.checkTestPaper.forEach(v => {
+        v.sceneId = v.questionsList?.[0]?.sceneId || ''
+      })
+      this.testPaperList.forEach(v => {
+        v.sceneVos.forEach(s => {
+          try {
+            const res = this.checkTestPaper.find(v => v.sceneId === s.id) || {}
+            this.$set(s, 'questionList', res.questionsList || [])
+            const score = (res.questionsList || []).reduce((count, current) => {
+              return count + current.score
+            }, 0)
+            const timeConsuming = (res.questionsList || []).reduce((count, current) => {
               return count + current.timeConsuming
             }, 0)
             this.$set(s, 'score', score)
