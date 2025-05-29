@@ -401,7 +401,7 @@ export default {
             permissionButtons
           )
           // 缓存token
-          const token = '123'
+          const token = res?.data?.token ?? ''
           this.$store.dispatch('user/saveTokenToStore', token)
           setToken(token)
           this.$store.dispatch('user/saveUserInfo', {
@@ -575,7 +575,7 @@ export default {
             permissionButtons
           )
           // 缓存token
-          const token = '123'
+          const token = res?.data?.token ?? ''
           this.$store.dispatch('user/saveTokenToStore', token)
           setToken(token)
           // this.$store.dispatch("user/saveUserInfo", {

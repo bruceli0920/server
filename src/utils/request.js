@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { MessageBox, Message } from 'element-ui'
 import store from '@/store'
-import { removeToken } from '@/utils/auth'
+import { removeToken, getToken } from '@/utils/auth'
 // console.log(process.env.VUE_APP_BASE_API, 'yyyyyyy')
 // create an axios instance
 const service = axios.create({
@@ -13,7 +13,7 @@ const service = axios.create({
 // 添加请求拦截器
 service.interceptors.request.use(
   (config) => {
-    const token = sessionStorage.getItem('token')
+    const token = getToken()
     if (token) config.headers.token = token
     // console.log(config, '请求拦截....')
     return config
