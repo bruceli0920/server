@@ -68,8 +68,8 @@
           <el-radio-button v-for="btn in platformOptions" :key="btn.value" :label="btn.value">{{ btn.label }}</el-radio-button>
         </el-radio-group> -->
       </div>
-      <div v-loading="tableLoading" class="table-info">
-        <div class="table-info-base">
+      <div class="table-info">
+        <div v-loading="tableLoading" class="table-info-base">
           <div class="table-title">
             <el-select v-model="activityValue" placeholder="请选择" @change="handleSelectChange">
               <el-option
@@ -94,7 +94,7 @@
             </div>
           </div>
         </div>
-        <div class="table-info-score">
+        <div v-loading="chartLoading" class="table-info-score">
           <div class="score-title">
             考试分数段人数分布状况：
             <el-button type="primary">导出</el-button>
@@ -207,12 +207,14 @@ export default {
       ],
       tableInfo: {},
       chartOptionsScore: {},
-      topicOptions: []
+      topicOptions: [],
+      chartLoading: false
     }
   },
   watch: {
     activityValue: {
       handler(nVal, oVal) {
+        this.initTableInfo()
         getEffectivenessTopics({ trainingId: this.activityValue }).then(res => {
           this.topicOptions = res?.data || []
           this.topicValue = this.topicOptions?.[0]?.topicId || ''
@@ -221,13 +223,14 @@ export default {
     },
     topicValue: {
       handler(nVal, oVal) {
-        this.initTableInfo()
+        this.initChartInfo()
       }
     }
   },
   created() {
     this.detailLoading = true
     this.tableLoading = true
+    this.chartLoading = true
   },
   mounted() {
     this.initData()
@@ -274,15 +277,28 @@ export default {
           this.activityValue = this.dropdownOptions?.[0]?.value || ''
           this.dropdownLabel = this.dropdownOptions?.[0]?.label || '请选择活动'
         }
-      }).finally(() => {
-        this.tableLoading = false
       })
     },
     initTableInfo() {
       this.tableLoading = true
-      getEffectivenessTrainingDetail({ trainingId: this.activityValue, topicId: this.topicValue }).then(res => {
+      getEffectivenessTrainingDetail({ trainingId: this.activityValue, topicId: '' }).then(res => {
         if (res.code == 200) {
           this.tableInfo = res.data
+          // this.chartOptionsScore = _.cloneDeep(this.chartOptions)
+          // this.chartOptionsScore.series[0].data = (res?.data?.scoreDistributionVos || []).map(v => {
+          //   return { value: Number(v.proportion), name: v.scoreRange || '' }
+          // }).filter(v => v.value)
+          // this.chartOptionsScore.series[0].name = '分数划分'
+        }
+      }).finally(() => {
+        this.tableLoading = false
+      })
+    },
+    initChartInfo() {
+      this.chartLoading = true
+      getEffectivenessTrainingDetail({ trainingId: this.activityValue, topicId: this.topicValue }).then(res => {
+        if (res.code == 200) {
+          // this.tableInfo = res.data
           this.chartOptionsScore = _.cloneDeep(this.chartOptions)
           this.chartOptionsScore.series[0].data = (res?.data?.scoreDistributionVos || []).map(v => {
             return { value: Number(v.proportion), name: v.scoreRange || '' }
@@ -290,7 +306,7 @@ export default {
           this.chartOptionsScore.series[0].name = '分数划分'
         }
       }).finally(() => {
-        this.tableLoading = false
+        this.chartLoading = false
       })
     },
     handleCommand(item) {

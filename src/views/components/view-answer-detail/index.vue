@@ -147,9 +147,6 @@ export default {
           this.mainLoading = false
         })
     },
-    handleRefresh() {
-      this.initData()
-    },
     converNumber(num) {
       const units = ['', '十', '百', '千']
       const numbers = [
