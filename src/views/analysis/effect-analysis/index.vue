@@ -53,10 +53,10 @@
       </div>
     </el-row>
     <div class="group-title">实训活动</div>
-    <el-row v-loading="tableLoading" class="table-list">
+    <el-row class="table-list">
       <!-- 查询条件 -->
       <div class="search-form">
-        <el-dropdown trigger="click" @command="handleCommand">
+        <!-- <el-dropdown trigger="click" @command="handleCommand">
           <div class="dropdown-link">
             <span class="dropdown-text">{{ dropdownLabel }}</span><i class="el-icon-arrow-down el-icon--right" />
           </div>
@@ -66,10 +66,20 @@
         </el-dropdown>
         <el-radio-group v-model="platform" size="small" class="search-form-item" @input="handleTabClick">
           <el-radio-button v-for="btn in platformOptions" :key="btn.value" :label="btn.value">{{ btn.label }}</el-radio-button>
-        </el-radio-group>
+        </el-radio-group> -->
       </div>
-      <div class="table-info">
+      <div v-loading="tableLoading" class="table-info">
         <div class="table-info-base">
+          <div class="table-title">
+            <el-select v-model="activityValue" placeholder="请选择" @change="handleSelectChange">
+              <el-option
+                v-for="item in dropdownOptions"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+              />
+            </el-select>
+          </div>
           <div class="content">
             <div class="content-item">考试培训时间：{{ tableInfo.startTime || '' }}</div>
             <div class="content-item">参与单位数量：{{ tableInfo.participatingUnitsNum || 0 }}</div>
@@ -84,13 +94,28 @@
             </div>
           </div>
         </div>
-        <div class="table-info-chart">
-          <div class="title">考试分数分布情况：</div>
-          <base-chart
-            :id="'999999999ryyyyr'"
-            :options="chartOptionsScore"
-            class="pie-chart"
-          />
+        <div class="table-info-score">
+          <div class="score-title">
+            考试分数段人数分布状况：
+            <el-button type="primary">导出</el-button>
+          </div>
+          <div class="table-info-chart">
+            <div class="title">
+              <el-select v-model="topicValue" placeholder="请选择" @change="handleSelectChange">
+                <el-option
+                  v-for="item in topicOptions"
+                  :key="item.topicId"
+                  :label="item.topicName"
+                  :value="item.topicId"
+                />
+              </el-select>
+            </div>
+            <base-chart
+              :id="'999999999ryyyyr'"
+              :options="chartOptionsScore"
+              class="pie-chart"
+            />
+          </div>
         </div>
       </div>
     </el-row>
@@ -103,7 +128,8 @@ import BaseChart from '@/components/base-chart'
 import {
   getEffectivenessAnalysisDetail,
   getEffectivenessTrainings,
-  getEffectivenessTrainingDetail
+  getEffectivenessTrainingDetail,
+  getEffectivenessTopics
 } from '@/api/analysis.js'
 import _ from 'lodash'
 
@@ -158,6 +184,7 @@ export default {
       },
       dropdownLabel: '请选择活动',
       activityValue: '', // 活动名称
+      topicValue: '', // 课题名称
       dropdownOptions: [
         // { value: '111', label: '2024年8月实训活动' },
         // { value: '222', label: '2024年10月实训活动' },
@@ -179,7 +206,23 @@ export default {
         }
       ],
       tableInfo: {},
-      chartOptionsScore: {}
+      chartOptionsScore: {},
+      topicOptions: []
+    }
+  },
+  watch: {
+    activityValue: {
+      handler(nVal, oVal) {
+        getEffectivenessTopics({ trainingId: this.activityValue }).then(res => {
+          this.topicOptions = res?.data || []
+          this.topicValue = this.topicOptions?.[0]?.topicId || ''
+        })
+      }
+    },
+    topicValue: {
+      handler(nVal, oVal) {
+        this.initTableInfo()
+      }
     }
   },
   created() {
@@ -223,7 +266,7 @@ export default {
         this.detailLoading = false
       })
       // 获取活动列表
-      getEffectivenessTrainings().then(res => {
+      getEffectivenessTrainings().then(async res => {
         if (res.code == 200) {
           this.dropdownOptions = (res.data || []).map(v => {
             return { value: v.trainingId, label: v.trainingName }
@@ -231,14 +274,13 @@ export default {
           this.activityValue = this.dropdownOptions?.[0]?.value || ''
           this.dropdownLabel = this.dropdownOptions?.[0]?.label || '请选择活动'
         }
-        this.initTableInfo()
-      }).catch(() => {
+      }).finally(() => {
         this.tableLoading = false
       })
     },
     initTableInfo() {
       this.tableLoading = true
-      getEffectivenessTrainingDetail({ trainingId: this.activityValue, platform: this.platform }).then(res => {
+      getEffectivenessTrainingDetail({ trainingId: this.activityValue, topicId: this.topicValue }).then(res => {
         if (res.code == 200) {
           this.tableInfo = res.data
           this.chartOptionsScore = _.cloneDeep(this.chartOptions)
@@ -246,7 +288,6 @@ export default {
             return { value: Number(v.proportion), name: v.scoreRange || '' }
           }).filter(v => v.value)
           this.chartOptionsScore.series[0].name = '分数划分'
-          console.log(this.chartOptionsScore, 'this.chartOptionsScore')
         }
       }).finally(() => {
         this.tableLoading = false
@@ -255,6 +296,9 @@ export default {
     handleCommand(item) {
       this.dropdownLabel = item.label
       this.activityValue = item.value
+      this.initTableInfo()
+    },
+    handleSelectChange() {
       this.initTableInfo()
     },
     handleTabClick() {
@@ -344,7 +388,8 @@ export default {
     .table-list {
       padding: 0 12px;
       .search-form {
-        margin-bottom: 16px;
+        display: flex;
+        justify-content: flex-end;
         .dropdown-link {
           width: 160px;
           color: #409eff;
@@ -364,17 +409,33 @@ export default {
         .search-form-item {
           margin-left: 60px;
         }
+        .title {
+          height: 30px;
+          line-height: 30px;
+          width: 51%;
+        }
       }
       .table-info {
         display: flex;
         .table-info-base {
           padding: 8px;
           margin-right: 45px;
-          margin-top: 24px;
+          margin-top: 36px;
+          .table-title {
+            border: 1px solid #09B28E;
+            border-bottom: none;
+            ::v-deep .el-select {
+              width: 100%;
+            }
+            ::v-deep .el-input__inner {
+              border: none;
+              text-align: center;
+            }
+          }
           .content {
             width: 701px;
-            border-top: 1px solid #000000;
-            border-left: 1px solid #000000;
+            border-top: 1px solid #09B28E;
+            border-left: 1px solid #09B28E;
             height: 221px;
             display: flex;
             flex-direction: column;
@@ -383,8 +444,8 @@ export default {
               width: 350px;
               height: 44px;
               line-height: 44px;
-              border-bottom: 1px solid #000000;
-              border-right: 1px solid #000000;
+              border-bottom: 1px solid #09B28E;
+              border-right: 1px solid #09B28E;
               padding: 0 8px;
               font-size: 14px;
               .item-desc {
@@ -401,16 +462,39 @@ export default {
             }
           }
         }
-        .table-info-chart {
-          position: relative;
+        .table-info-score{
           width: 360px;
           margin-left: 40px;
-          .title {
-            position: absolute;
-            top: 0;
-            width: 100%;
-            height: 36px;
-            line-height: 36px;
+          .score-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            ::v-deep .el-button {
+              height: 28px;
+              padding: 0 26px;
+            }
+          }
+          .table-info-chart {
+            position: relative;
+            width: 360px;
+            border: 1px solid #09B28E;
+            .title {
+              position: absolute;
+              top: 0;
+              width: 100%;
+              height: 36px;
+              line-height: 36px;
+              outline: 1px solid #09B28E;
+              z-index: 9;
+              ::v-deep .el-select {
+                width: 100%;
+              }
+              ::v-deep .el-input__inner {
+                border: none;
+                text-align: center;
+              }
+            }
           }
         }
       }

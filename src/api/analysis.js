@@ -57,3 +57,11 @@ export function getEffectivenessTrainingDetail(params) {
   })
 }
 
+// 成效分析课题列表 /trainingStatistics/effectivenessTopics?trainingId=248
+export function getEffectivenessTopics(params) {
+  return request({
+    url: `/trainingStatistics/effectivenessTopics`,
+    method: 'get',
+    params
+  })
+}
