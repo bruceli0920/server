@@ -299,10 +299,10 @@ export default {
       this.initTableInfo()
     },
     handleSelectChange() {
-      this.initTableInfo()
+      // this.initTableInfo()
     },
     handleTabClick() {
-      this.initTableInfo()
+      // this.initTableInfo()
     }
   }
 }
