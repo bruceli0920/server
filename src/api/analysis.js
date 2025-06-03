@@ -65,3 +65,13 @@ export function getEffectivenessTopics(params) {
     params
   })
 }
+
+// trainingStatistics/exportEffectivenessTopic
+export function exportEffectivenessTopic(data) {
+  return request({
+    url: `/trainingStatistics/exportEffectivenessTopic`,
+    method: 'post',
+    data,
+    responseType: 'blob'
+  })
+}

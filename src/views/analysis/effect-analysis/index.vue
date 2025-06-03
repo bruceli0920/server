@@ -97,7 +97,7 @@
         <div v-loading="chartLoading" class="table-info-score">
           <div class="score-title">
             考试分数段人数分布状况：
-            <el-button type="primary">导出</el-button>
+            <el-button type="primary" @click="handleClick">导出</el-button>
           </div>
           <div class="table-info-chart">
             <div class="title">
@@ -129,9 +129,11 @@ import {
   getEffectivenessAnalysisDetail,
   getEffectivenessTrainings,
   getEffectivenessTrainingDetail,
-  getEffectivenessTopics
+  getEffectivenessTopics,
+  exportEffectivenessTopic
 } from '@/api/analysis.js'
 import _ from 'lodash'
+import { puclicDownloadExcel } from '@/api/public'
 
 export default {
   name: 'EffectAnalysis',
@@ -319,6 +321,17 @@ export default {
     },
     handleTabClick() {
       // this.initTableInfo()
+    },
+    handleClick() {
+      console.log('999')
+      exportEffectivenessTopic({
+        trainingId: this.activityValue,
+        topicId: this.topicValue
+      }).then(res => {
+        const { data, fileName } = res
+        if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
+        puclicDownloadExcel(data, fileName)
+      })
     }
   }
 }
