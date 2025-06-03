@@ -509,8 +509,18 @@ export default {
           message: res.msg,
           type: res.code === 200 ? 'success' : 'error'
         })
-        if (res.code === 200) this.loginDialogVisible = false
-        if (res.code === 200 && res.data) {
+        if (res.code === 200) {
+          this.loginDialogVisible = false
+          if (res.data?.updatePassword) {
+            // 缓存token
+            const token = res?.data?.token ?? ''
+            this.$store.dispatch('user/saveTokenToStore', token)
+            setToken(token)
+            this.peoplePhone = this.loginForm.account
+            this.oldPassword = this.loginForm.password
+            this.dialogVisible = true
+            return
+          }
           this.$store.dispatch('user/saveUserInfo', {
             userId: res.data.id,
             avatar: '',
@@ -593,20 +603,13 @@ export default {
           // });
           this.$refs['loginForm'].resetFields()
         } else {
-          if (res.code == 200) {
-            this.peoplePhone = this.loginForm.account
-            this.oldPassword = this.loginForm.password
-            this.dialogVisible = true
-          } else {
-            this.dialogVisible = false
-            this.$refs['loginForm'].resetFields()
-          }
+          this.dialogVisible = false
+          this.$refs['loginForm'].resetFields()
         }
       } catch (err) {
         // 获取图形验证码或账号输入错误
         // this.getVerificationCode()
         // console.log('图形验证码或账号输入错误')
-
         return false
       }
 
