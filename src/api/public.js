@@ -1,5 +1,6 @@
 // const { httpTreeList, httpLookPicture } = require("./basicsDeploy/staff")
 import { Message } from 'element-ui'
+import { getToken } from '@/utils/auth' // get token from cookie
 // 下载的方法
 export function puclicDownload(url, name) {
   const domA = document.createElement('a') // 创建a标签
@@ -90,5 +91,5 @@ export function open(title, content, callback, cancel = () => { }) {
 
 // 文件地址下载
 export function puclicDownloadUrl(data) {
-  window.open(`${window.location.protocol}//${window.location.host}${data.dir}${data.url}?${data.params}`, '_blank')
+  window.open(`${window.location.protocol}//${window.location.host}${data.dir}${data.url}?${data.params}&token=${getToken()}`, '_blank')
 }
