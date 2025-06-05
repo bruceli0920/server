@@ -20,8 +20,7 @@ const whiteList = [
 ]
 
 router.beforeEach(async(to, from, next) => {
-  const assetToken = getToken()
-  console.log(assetToken, 'ttttt')
+  const isLogin = !!`${store?.state?.user?.userId ?? ''}`
   NProgress.start()
   // set page title
   document.title = getPageTitle(to.meta.title)
@@ -35,8 +34,21 @@ router.beforeEach(async(to, from, next) => {
     return next()
   }
   // determine whether the user has logged in
-  const hasToken = getToken()
-  if (hasToken) {
+  // if (to.path === '/login') {
+  //   // if is logged in, redirect to the home page
+  //   next({ path: '/' })
+  //   NProgress.done()
+  // } else {
+  //   const roleMenuList = store.getters.roleMenuList
+  //   const hasPermission = roleMenuList.find(v => v.path === to.path)
+  //   if (hasPermission || to?.meta?.noControl) {
+  //     next()
+  //   } else {
+  //     next({ path: '/noPermission' })
+  //   }
+  //   NProgress.done()
+  // }
+  if (isLogin) {
     if (to.path === '/login') {
       // if is logged in, redirect to the home page
       next({ path: '/' })

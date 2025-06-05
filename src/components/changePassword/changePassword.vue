@@ -235,13 +235,18 @@ export default {
       data.account = this.peoplePhone
       // 有表单的密码是手动修改密码，没有就是第一次登录时候修改密码
       data.oldPassword = this.ruleForm.oldPassword || this.oldPassword
-      const { code, msg } = await updatePwd(data)
+      const args = {
+        account: data.account,
+        newPassword: encrypt(data.newPassword),
+        oldPassword: encrypt(data.oldPassword)
+      }
+      const { code, msg } = await updatePwd(args)
       if (code === 200) {
         this.$message.success('密码修改成功')
         console.log(this.ruleForm, '密码修改成功')
         const params = {
           account: this.peoplePhone,
-          newPassword: this.ruleForm.newPassword
+          newPassword: encrypt(this.ruleForm.newPassword)
         }
         this.handleClose(params)
       } else {

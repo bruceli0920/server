@@ -401,7 +401,7 @@ export default {
             permissionButtons
           )
           // 缓存token
-          const token = res?.data?.token ?? ''
+          const token = res?.data?.token ?? 'yyy'
           this.$store.dispatch('user/saveTokenToStore', token)
           setToken(token)
           this.$store.dispatch('user/saveUserInfo', {
@@ -496,8 +496,8 @@ export default {
     async onLogin(data) {
       const params = {
         account: this.loginForm?.account || '',
-        // password: encrypt(this.loginForm?.password || ""), // 加密
-        password: this.loginForm?.password || ''
+        password: encrypt(this.loginForm?.password || '') // 加密
+        // password: this.loginForm?.password || ''
       }
       if (data) {
         params.account = data.account
@@ -511,9 +511,19 @@ export default {
         })
         if (res.code === 200) {
           this.loginDialogVisible = false
-          if (res.data?.updatePassword) {
+          // if (res.data?.updatePassword) {
+          //   // 缓存token
+          //   const token = res?.data?.token ?? ''
+          //   this.$store.dispatch('user/saveTokenToStore', token)
+          //   setToken(token)
+          //   this.peoplePhone = this.loginForm.account
+          //   this.oldPassword = this.loginForm.password
+          //   this.dialogVisible = true
+          //   return
+          // }
+          if (!res.data) {
             // 缓存token
-            const token = res?.data?.token ?? ''
+            const token = res?.data?.token ?? 'yyy'
             this.$store.dispatch('user/saveTokenToStore', token)
             setToken(token)
             this.peoplePhone = this.loginForm.account
@@ -585,7 +595,7 @@ export default {
             permissionButtons
           )
           // 缓存token
-          const token = res?.data?.token ?? ''
+          const token = res?.data?.token ?? 'yyy'
           this.$store.dispatch('user/saveTokenToStore', token)
           setToken(token)
           // this.$store.dispatch("user/saveUserInfo", {

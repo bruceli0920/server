@@ -41,13 +41,17 @@ service.interceptors.response.use(
     //     }, 500)
     //   }
     // }
-    if (response.data.message == 'logout') {
+    if (response.data.msg == 'logout') {
       Message({
         message: '会话过期请重新登录!',
         type: 'error',
         duration: 1000,
-        onClose: () => {
-          window.location.href = '/'
+        onClose: async() => {
+          // window.location.href = '/'
+          await store.dispatch('user/resetToken')
+          localStorage.clear()
+          removeToken()
+          window.location.href = `${window.location.origin}/home`
         }
       })
       sessionStorage.clear()
