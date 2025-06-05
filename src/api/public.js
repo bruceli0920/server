@@ -91,5 +91,5 @@ export function open(title, content, callback, cancel = () => { }) {
 
 // 文件地址下载
 export function puclicDownloadUrl(data) {
-  window.open(`${window.location.protocol}//${window.location.host}${data.dir}${data.url}?${data.params}}`, '_blank')
+  window.open(`${window.location.protocol}//${window.location.host}${data.dir}${data.url}?${data.params}`, '_blank')
 }
