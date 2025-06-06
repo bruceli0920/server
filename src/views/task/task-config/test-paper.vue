@@ -34,6 +34,7 @@
 
 <script>
 import { queryQuestionByScene } from '@/api/task/index.js'
+import _ from 'lodash'
 export default {
   name: 'TestPaper',
   props: {
@@ -70,7 +71,7 @@ export default {
   },
   methods: {
     initData() {
-      this.testPaperList = this.basicData.topicVos
+      this.testPaperList = _.cloneDeep(this.basicData.topicVos)
       if (this.showTestPaper.length) {
         this.testPaperList = this.testPaperList.filter(v => {
           return this.showTestPaper.indexOf(v.id) !== -1
@@ -97,7 +98,7 @@ export default {
       })
     },
     initCheckData() {
-      this.testPaperList = this.basicData.topicVos
+      this.testPaperList = _.cloneDeep(this.basicData.topicVos)
       if (this.showTestPaper.length) {
         this.testPaperList = this.testPaperList.filter(v => {
           return this.showTestPaper.indexOf(v.id) !== -1
