@@ -2,14 +2,14 @@
   <div class="navbar">
     <div class="left-menu">
       <!-- <img src="@/icons/images/navBar/company-logo.png" class="company-logo"> -->
-      <img src="@/assets/image/initial.svg" class="company-logo">
+      <img src="@/assets/image/inlogo.png" class="company-logo">
       <!-- <hamburger
         v-if="showHamburger"
         :is-active="sidebar.opened"
         class="hamburger-container"
         @toggleClick="toggleSideBar"
       /> -->
-      <span class="product-name">统一实训管理工具</span>
+      <span class="product-name home-title">统一实训管理工具</span>
       <div
         v-if="$route.name !== 'home'"
         class="product-name homePage"
@@ -695,8 +695,8 @@ export default {
     .company-logo {
       margin: auto;
       margin-left: 20px;
-      width: 78px;
-      height: 56px;
+      width: 195px;
+      height: 70px;
     }
     .company-name {
       margin: auto;
@@ -739,6 +739,24 @@ export default {
         width: 18px;
         height: 16px;
         vertical-align: middle;
+      }
+    }
+    .home-title {
+      position: relative;
+      margin-left: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      height: auto;
+      line-height: 1;
+      top: 10px;
+      margin-right: 20px;
+      &::before {
+        content: " ";
+        position: absolute;
+        width: 2px;
+        height: 14px;
+        background-color: #ffffff;
+        left: -10px;
       }
     }
   }

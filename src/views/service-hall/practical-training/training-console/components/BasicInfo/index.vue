@@ -1,7 +1,7 @@
 <template>
   <div class="basicInfo">
     <div class="wrapper">
-      <CardTitle title="活动基本信息"></CardTitle>
+      <CardTitle title="活动基本信息" />
       <div class="title-button" @click="handleBack">
         <i class="el-icon-arrow-left" />返回
       </div>
@@ -15,64 +15,69 @@
           :key="item.id"
           :label="item.label"
           :value="item.value"
-        >
-        </el-option>
+        />
       </el-select>
     </div>
-    <div class="divider"></div>
+    <!-- <div class="divider" /> -->
     <!-- <el-divider></el-divider> -->
-    <el-descriptions title="">
-      <el-descriptions-item label="活动时间"
-        >{{ formatDate(activityInfo.startTime) }} -
-        {{ formatDate(activityInfo.endTime) }}</el-descriptions-item
-      >
-      <el-descriptions-item label="报名截止时间"
-        >{{ formatTimee(activityInfo.expirationTime) }}
-      </el-descriptions-item>
-      <el-descriptions-item label="组织单位">{{
-        activityInfo.trainingUnitName
-      }}</el-descriptions-item>
-      <el-descriptions-item label="组织人">{{
-        activityInfo.createName
-      }}</el-descriptions-item>
-      <el-descriptions-item label="创建时间">{{
-        formatTimee(activityInfo.createTime)
-      }}</el-descriptions-item>
-      <el-descriptions-item label="审批单位">{{
-        activityInfo.approveUnitName || "-"
-      }}</el-descriptions-item>
-      <el-descriptions-item label="审批人">{{
-        activityInfo.auditor || "-"
-      }}</el-descriptions-item>
-      <el-descriptions-item label="审批时间">{{
-        formatTimee(activityInfo.auditorTime) || "-"
-      }}</el-descriptions-item>
-      <!-- <el-descriptions-item label="是否置顶">{{ isTop }}</el-descriptions-item> -->
+    <el-collapse v-model="activeNames" @change="handleChange">
+      <el-collapse-item :title="'查看更多信息'" name="1">
+        <el-descriptions title="">
+          <el-descriptions-item
+            label="活动时间"
+          >{{ formatDate(activityInfo.startTime) }} -
+            {{ formatDate(activityInfo.endTime) }}</el-descriptions-item>
+          <el-descriptions-item
+            label="报名截止时间"
+          >{{ formatTimee(activityInfo.expirationTime) }}
+          </el-descriptions-item>
+          <el-descriptions-item label="组织单位">{{
+            activityInfo.trainingUnitName
+          }}</el-descriptions-item>
+          <el-descriptions-item label="组织人">{{
+            activityInfo.createName
+          }}</el-descriptions-item>
+          <el-descriptions-item label="创建时间">{{
+            formatTimee(activityInfo.createTime)
+          }}</el-descriptions-item>
+          <el-descriptions-item label="审批单位">{{
+            activityInfo.approveUnitName || "-"
+          }}</el-descriptions-item>
+          <el-descriptions-item label="审批人">{{
+            activityInfo.auditor || "-"
+          }}</el-descriptions-item>
+          <el-descriptions-item label="审批时间">{{
+            formatTimee(activityInfo.auditorTime) || "-"
+          }}</el-descriptions-item>
+          <!-- <el-descriptions-item label="是否置顶">{{ isTop }}</el-descriptions-item> -->
 
-      <!-- <el-descriptions-item label="活动介绍">
+          <!-- <el-descriptions-item label="活动介绍">
         {{ activityInfo.describes }}
       </el-descriptions-item> -->
-    </el-descriptions>
+        </el-descriptions>
 
-    <div class="activitycon">
-      <div class="label">活动介绍：</div>
+        <div class="activitycon">
+          <div class="label">活动介绍：</div>
 
-      <div class="text" v-html="activityInfo.describes"></div>
-    </div>
+          <div class="text" v-html="activityInfo.describes" />
+        </div>
+      </el-collapse-item>
+    </el-collapse>
+
   </div>
 </template>
 
 <script>
-import CardTitle from "../CardTitle.vue";
-import dayjs from "dayjs";
-import { setTaskTime, formatTimee } from "@/utils/index";
+import CardTitle from '../CardTitle.vue'
+import dayjs from 'dayjs'
+import { setTaskTime, formatTimee } from '@/utils/index'
 
 export default {
-  name: "",
+  name: '',
   components: { CardTitle },
   props: {
     activityInfo: {},
-    optionList: { type: Array, default: () => [] },
+    optionList: { type: Array, default: () => [] }
   },
   data() {
     return {
@@ -80,22 +85,28 @@ export default {
       formatTimee,
       taskOptions: [
         {
-          value: "选项1",
-          label: "黄金糕",
-        },
+          value: '选项1',
+          label: '黄金糕'
+        }
       ],
-      value: +this.$route.query.id || "",
-    };
+      value: +this.$route.query.id || '',
+      activeNames: 1
+    }
+  },
+  computed: {
+    id() {
+      return +this.$route.query.id
+    }
   },
   watch: {
     optionList: {
       handler(nVal) {
         if (nVal && nVal?.length) {
-          this.taskOptions = nVal;
-          this.value = +this.$route.query.id || nVal?.[0]?.value;
+          this.taskOptions = nVal
+          this.value = +this.$route.query.id || nVal?.[0]?.value
         }
       },
-      immediate: true,
+      immediate: true
     },
 
     value: {
@@ -104,37 +115,33 @@ export default {
           // this.$nextTick(() => {
           //   this.$emit("fetchInfos", nVal);
           // });
-          this.$emit("fetchInfos", nVal);
+          this.$emit('fetchInfos', nVal)
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
-  computed: {
-    id() {
-      return +this.$route.query.id;
-    },
-  },
+  mounted() {},
 
   methods: {
     handleBack() {
-      this.$router.push("/sxfwdt/wdsx/sxkztList");
+      this.$router.push('/sxfwdt/wdsx/sxkztList')
     },
     formatDate(val) {
       if (val) {
-        return dayjs(val).format("YYYY-MM-DD");
+        return dayjs(val).format('YYYY-MM-DD')
       }
-      return "--";
-    },
-  },
-  mounted() {},
-};
+      return '--'
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .basicInfo {
   .taskName {
     margin-top: 16px;
+    margin-bottom: 16px;
     font-size: 15px;
     font-weight: 600;
     color: #606266;
