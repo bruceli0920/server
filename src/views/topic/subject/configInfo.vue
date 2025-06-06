@@ -65,11 +65,11 @@
                     type="primary"
                     @click="handleAdd(item)"
                   >新增实验场景</el-button>
-                  <el-button
+                  <!-- <el-button
                     v-if="showSelectSceneBtn(item)"
                     type="primary"
                     @click="handleSelect(item)"
-                  >选择实验场景</el-button>
+                  >选择实验场景</el-button> -->
                 </div>
               </template>
             </div>
