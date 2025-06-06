@@ -42,19 +42,28 @@ service.interceptors.response.use(
     //   }
     // }
     if (response.data.msg == 'logout') {
-      Message({
-        message: '会话过期请重新登录!',
-        type: 'error',
-        duration: 1000,
-        onClose: async() => {
-          // window.location.href = '/'
-          await store.dispatch('user/resetToken')
-          localStorage.clear()
-          removeToken()
-          window.location.href = `${window.location.origin}/home`
-        }
+      // Message({
+      //   message: '会话过期请重新登录!',
+      //   type: 'error',
+      //   duration: 1000,
+      //   onClose: async() => {
+      //     // window.location.href = '/'
+      //     await store.dispatch('user/resetToken')
+      //     localStorage.clear()
+      //     removeToken()
+      //     window.location.href = `${window.location.origin}/home`
+      //   }
+      // })
+      MessageBox.confirm('会话过期请重新登录', '', {
+        confirmButtonText: '确 定',
+        cancelButtonText: '取 消',
+        type: 'warning'
+      }).finally(async() => {
+        await store.dispatch('user/resetToken')
+        localStorage.clear()
+        removeToken()
+        window.location.href = `${window.location.origin}/home`
       })
-      sessionStorage.clear()
     }
     // console.log(response, 'responseresponseresponseresponseresponseresponse')
     if (response.config?.responseType === 'blob') {

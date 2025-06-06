@@ -1,137 +1,139 @@
 <template>
   <div class="practical-training-review">
-    <div class="review-title">{{ trainingName }}</div>
-    <div class="review-header">
-      <div class="review-header-left">
-        <img src="@/assets/image/initial.svg" class="company-logo">
-        <div class="company-title">国网云实训观赛台</div>
-      </div>
-      <div class="review-header-right">
-        <div class="topic-select">
-          <el-select
-            v-model="topicId"
-            placeholder="请选择"
-            :multiple="true"
-            :clearable="true"
-            collapse-tags
-            :popper-append-to-body="false"
-            popper-class="topic-select-list"
-            @change="handleChangeTopic"
-            @focus="handleSelectFocus"
-          >
-            <el-option
-              v-for="item in topicList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id"
-            />
-          </el-select>
+    <div v-show="viewMainVisible" class="main">
+      <div class="review-title">{{ trainingName }}</div>
+      <div class="review-header">
+        <div class="review-header-left">
+          <img src="@/assets/image/initial.svg" class="company-logo">
+          <div class="company-title">国网云实训观赛台</div>
         </div>
-        <div class="system-time">
-          <div class="date">{{ currentDate }}</div>
-          <div class="time">{{ currentTime }}</div>
+        <div class="review-header-right">
+          <div class="topic-select">
+            <el-select
+              v-model="topicId"
+              placeholder="请选择"
+              :multiple="true"
+              :clearable="true"
+              collapse-tags
+              :popper-append-to-body="false"
+              popper-class="topic-select-list"
+              @change="handleChangeTopic"
+              @focus="handleSelectFocus"
+            >
+              <el-option
+                v-for="item in topicList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </div>
+          <div class="system-time">
+            <div class="date">{{ currentDate }}</div>
+            <div class="time">{{ currentTime }}</div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="split-line" />
-    <div class="review-main">
-      <div class="review-main-left">
-        <i class="el-icon-d-arrow-left btn-icon" @click="handleClickLeft" />
-      </div>
-      <div class="review-main-content">
-        <div class="content-list">
-          <div
-            v-for="listItem, itemIndex in tableData"
-            :key="listItem.id"
-            class="list-item"
-            :class="[(itemIndex + 1)%4 !== 0 ? 'has-margin' : '', `border-color-${listItem.status}` ]"
-          >
-            <el-row class="list-item-row">
-              <el-col class="list-item-col">{{ listItem.unitName }}/{{ listItem.userName }}</el-col>
-              <el-col class="list-item-col status-content">
-                <!-- <div class="status-icon" :class="{'success': listItem.status == 2 || listItem.status == 3 || listItem.status == 4}"  @click="handleClickIcon(listItem)">
+      <div class="split-line" />
+      <div class="review-main">
+        <div class="review-main-left">
+          <i class="el-icon-d-arrow-left btn-icon" @click="handleClickLeft" />
+        </div>
+        <div class="review-main-content">
+          <div class="content-list">
+            <div
+              v-for="listItem, itemIndex in tableData"
+              :key="listItem.id"
+              class="list-item"
+              :class="[(itemIndex + 1)%4 !== 0 ? 'has-margin' : '', `border-color-${listItem.status}` ]"
+            >
+              <el-row class="list-item-row">
+                <el-col class="list-item-col">{{ listItem.unitName }}/{{ listItem.userName }}</el-col>
+                <el-col class="list-item-col status-content">
+                  <!-- <div class="status-icon" :class="{'success': listItem.status == 2 || listItem.status == 3 || listItem.status == 4}"  @click="handleClickIcon(listItem)">
                                     <div class="icon-content" :class="{'success': listItem.status == 3 || listItem.status == 4}"></div>
                                 </div> -->
-                <div class="status-icon" :class="[`background-color-${listItem.status}`]" @click="handleClickIcon(listItem)" />
-              </el-col>
-            </el-row>
-            <el-row class="list-item-row">
-              <div class="list-item-col width-1">课题名称：{{ listItem.topicName }}</div>
-            </el-row>
-            <el-row class="list-item-row">
-              <div class="list-item-col" :class="[`color-${listItem.status}`]">
-                <div class="label">耗时</div>
-                <div class="value">
-                  <use-time v-if="listItem.status == 2" :start-time="listItem.trainingStartTime" :current-time="listItem.currentTime" :total-time="listItem.totalTime" />
-                  <template v-else>{{ setUsedTime(listItem) }}</template>
+                  <div class="status-icon" :class="[`background-color-${listItem.status}`]" @click="handleClickIcon(listItem)" />
+                </el-col>
+              </el-row>
+              <el-row class="list-item-row">
+                <div class="list-item-col width-1">课题名称：{{ listItem.topicName }}</div>
+              </el-row>
+              <el-row class="list-item-row">
+                <div class="list-item-col" :class="[`color-${listItem.status}`]">
+                  <div class="label">耗时</div>
+                  <div class="value">
+                    <use-time v-if="listItem.status == 2" :start-time="listItem.trainingStartTime" :current-time="listItem.currentTime" :total-time="listItem.totalTime" />
+                    <template v-else>{{ setUsedTime(listItem) }}</template>
                   <!-- {{ setUsedTime(listItem) }} -->
+                  </div>
                 </div>
+                <div class="list-item-col">
+                  <div class="label">考试时长</div>
+                  <div class="value">{{ listItem.totalTime || '--' }}分钟</div>
+                </div>
+                <div class="list-item-col" :class="[`color-${listItem.status}`]">
+                  <div class="label">状态</div>
+                  <div class="value">{{ listItem.statusName || '--' }}</div>
+                </div>
+              </el-row>
+              <el-row class="list-item-row">
+                <el-progress
+                  type="line"
+                  :percentage="Number(listItem.schedule || 0)"
+                  :stroke-width="35"
+                  :text-inside="true"
+                  color="#09B28E"
+                  define-back-color="#8f7d7d"
+                  text-color="#ffffff"
+                  stroke-linecap="square"
+                  style="width:100%;"
+                  :format="(percentage) => `答题进度：${percentage}%`"
+                />
+              </el-row>
+              <div v-if="listItem.showDropdownMenu" class="dropdown-menu">
+                <div class="dropdown-menu-item" @click="handleClickItem(listItem, 'ViewAnswerDetail')">操作详情</div>
+                <div class="dropdown-menu-item" :class="{'is-disabled': listItem.isInjectionFault !== 1}" @click="handleClickItem(listItem, 'ViewCourtDetail')">故障注入详情</div>
+                <div class="dropdown-menu-arrow" />
               </div>
-              <div class="list-item-col">
-                <div class="label">考试时长</div>
-                <div class="value">{{ listItem.totalTime || '--' }}分钟</div>
+            </div>
+          </div>
+          <div class="content-footer">
+            <div class="page-list">
+              <div class="item-spacing" />
+              <div
+                v-for="item in pageInfo.maxPage"
+                :key="item"
+                class="page-list-item item-spacing"
+                :class="[{'is-actived': item === pageInfo.currentPage}]"
+                @click="handleClickPage(item)"
+              >
+                {{ item }}
               </div>
-              <div class="list-item-col" :class="[`color-${listItem.status}`]">
-                <div class="label">状态</div>
-                <div class="value">{{ listItem.statusName || '--' }}</div>
-              </div>
-            </el-row>
-            <el-row class="list-item-row">
-              <el-progress
-                type="line"
-                :percentage="Number(listItem.schedule || 0)"
-                :stroke-width="35"
-                :text-inside="true"
-                color="#09B28E"
-                define-back-color="#8f7d7d"
-                text-color="#ffffff"
-                stroke-linecap="square"
-                style="width:100%;"
-                :format="(percentage) => `答题进度：${percentage}%`"
-              />
-            </el-row>
-            <div v-if="listItem.showDropdownMenu" class="dropdown-menu">
-              <div class="dropdown-menu-item" @click="handleClickItem(listItem, 'ViewAnswerDetail')">操作详情</div>
-              <div class="dropdown-menu-item" :class="{'is-disabled': listItem.isInjectionFault !== 1}" @click="handleClickItem(listItem, 'ViewCourtDetail')">故障注入详情</div>
-              <div class="dropdown-menu-arrow" />
+              <div class="item-spacing" />
             </div>
           </div>
         </div>
-        <div class="content-footer">
-          <div class="page-list">
-            <div class="item-spacing" />
-            <div
-              v-for="item in pageInfo.maxPage"
-              :key="item"
-              class="page-list-item item-spacing"
-              :class="[{'is-actived': item === pageInfo.currentPage}]"
-              @click="handleClickPage(item)"
-            >
-              {{ item }}
-            </div>
-            <div class="item-spacing" />
-          </div>
+        <div class="review-main-right">
+          <i class="el-icon-d-arrow-right btn-icon" @click="handleClickRight" />
         </div>
       </div>
-      <div class="review-main-right">
-        <i class="el-icon-d-arrow-right btn-icon" @click="handleClickRight" />
-      </div>
-    </div>
-    <div class="split-line" />
-    <div class="review-footer">
-      <template v-for="(item,index) in footerInfoFields">
-        <span v-if="item.prop === 'desc'" :key="index">
-          <span v-for="i, ind in footerInfo[item.prop]" :key="ind" :class="[`color-${i.type}`]">
-            <span>{{ i.label || '' }}</span>
-            <span>{{ i.value }}</span>
-            <span v-if="ind !== item.values.length - 1">，</span>
+      <div class="split-line" />
+      <div class="review-footer">
+        <template v-for="(item,index) in footerInfoFields">
+          <span v-if="item.prop === 'desc'" :key="index">
+            <span v-for="i, ind in footerInfo[item.prop]" :key="ind" :class="[`color-${i.type}`]">
+              <span>{{ i.label || '' }}</span>
+              <span>{{ i.value }}</span>
+              <span v-if="ind !== item.values.length - 1">，</span>
+            </span>
           </span>
-        </span>
-        <span v-else :key="index">
-          <span class="label">{{ item.label }}:</span>
-          <span class="value">{{ footerInfo[item.prop] }}</span>
-        </span>
-      </template>
+          <span v-else :key="index">
+            <span class="label">{{ item.label }}:</span>
+            <span class="value">{{ footerInfo[item.prop] }}</span>
+          </span>
+        </template>
+      </div>
     </div>
     <!-- 故障注入详情 -->
     <view-court-detail
@@ -206,7 +208,8 @@ export default {
         src: 'http://localhost:9528/backend/index'
       },
       setIntervalNum: null,
-      viewAnswerDetailVisible: false
+      viewAnswerDetailVisible: false,
+      viewMainVisible: true
     }
   },
   watch: {
@@ -344,6 +347,7 @@ export default {
     },
     handleClickItem(item, type) {
       item.showDropdownMenu = false
+      this.viewMainVisible = false
       if (type === 'ViewCourtDetail') {
         // 故障注入详情
         // 关闭定时任务
@@ -360,6 +364,7 @@ export default {
       }
     },
     handleCloseView() {
+      this.viewMainVisible = true
       this.getTableList()
       // 关闭定时任务
       // if (this.setIntervalNum) clearInterval(this.setIntervalNum)
@@ -431,6 +436,9 @@ $background-main-color: #0f837a;
     color: #ffffff;
     // color: #09B28E;
     // background-image: url('~@/assets/image/06.jpg');
+    .main {
+      height: 100%;
+    }
     .review-title {
         font-size: 24px;
         font-weight: 600;

@@ -213,12 +213,12 @@ export default {
     }
     .el-dialog__wrapper {
         top: -1px;
-        background-image: url('~@/assets/image/lg-screen-bg.jpg');
+        // background-image: url('~@/assets/image/lg-screen-bg.jpg');
     }
 }
 .el-dialog__wrapper {
     top: -1px;
-    background-image: url('~@/assets/image/lg-screen-bg.jpg');
+    // background-image: url('~@/assets/image/lg-screen-bg.jpg');
 }
 .custom-title {
     text-align: center;
@@ -247,14 +247,15 @@ export default {
     border: 1px solid #09b28e;
     display: flex;
     justify-content: space-between;
-    color: #ffffff;
-    height: 100%;
+    // color: #ffffff;
+    height: calc(100% - 4px);
+    background-color: #ffffff;
     .main-left {
         height: 100%;
         overflow: auto;
         width: 350px;
         margin-right: 24px;
-        border-right: 1px solid #FFFFFF;
+        border-right: 1px solid #999999;
         padding-right: 16px;
         .scene-list {
             .cube {
@@ -300,10 +301,11 @@ export default {
         flex-direction: column;
         .question-name {
             line-height: 20px;
-            font-size: 14px;
+            font-size: 16px;
             margin-bottom: 16px;
             padding-right: 28px;
             position: relative;
+            font-weight: bold;
         }
         .answer-content {
             flex: 1;
@@ -329,3 +331,8 @@ export default {
 }
 </style>
 
+<style lang="scss">
+.v-modal {
+  background-color: transparent;
+}
+</style>

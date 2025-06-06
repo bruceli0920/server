@@ -634,12 +634,12 @@ export default {
     }
     .el-dialog__wrapper {
         top: -1px;
-        background-image: url('~@/assets/image/lg-screen-bg.jpg');
+        // background-image: url('~@/assets/image/lg-screen-bg.jpg');
     }
 }
 .el-dialog__wrapper {
     top: -1px;
-    background-image: url('~@/assets/image/lg-screen-bg.jpg');
+    // background-image: url('~@/assets/image/lg-screen-bg.jpg');
 }
 .custom-title {
     text-align: center;
@@ -879,5 +879,11 @@ export default {
         font-size: 18px;
         cursor: pointer;
     }
+}
+</style>
+
+<style lang="scss">
+.v-modal {
+  background-color: transparent;
 }
 </style>
