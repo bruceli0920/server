@@ -7,7 +7,7 @@
       </div>
     </div>
 
-    <div class="taskName">
+    <!-- <div class="taskName">
       活动名称:
       <el-select v-model="value" placeholder="请选择">
         <el-option
@@ -17,11 +17,17 @@
           :value="item.value"
         />
       </el-select>
-    </div>
+    </div> -->
     <!-- <div class="divider" /> -->
     <!-- <el-divider></el-divider> -->
     <el-collapse v-model="activeNames" @change="handleChange">
       <el-collapse-item :title="'查看更多信息'" name="1">
+        <template slot="title">
+          <div class="taskName">
+            <div class="task-name-label">活动名称：</div>
+            <div class="task-name-value">{{ activityInfo.trainingName || '--' }}</div>
+          </div>
+        </template>
         <el-descriptions title="">
           <el-descriptions-item
             label="活动时间"
@@ -55,7 +61,6 @@
         {{ activityInfo.describes }}
       </el-descriptions-item> -->
         </el-descriptions>
-
         <div class="activitycon">
           <div class="label">活动介绍：</div>
 
@@ -90,7 +95,8 @@ export default {
         }
       ],
       value: +this.$route.query.id || '',
-      activeNames: 1
+      activeNames: 1,
+      taskName: ''
     }
   },
   computed: {
@@ -150,6 +156,13 @@ export default {
     ::v-deep .el-select {
       width: 90%;
     }
+    display: flex;
+    .task-name-label {
+
+    }
+    .task-name-value {
+
+    }
   }
 
   .divider {
@@ -182,6 +195,7 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 16px;
   }
   .title-button {
     color: #09b28e;
