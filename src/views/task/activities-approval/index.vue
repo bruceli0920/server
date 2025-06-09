@@ -1,22 +1,5 @@
 <template>
   <div class="roles-management">
-    <!-- <div class="search-form">
-      <ex-form
-        form-type="search"
-        ref="systemForm"
-        class="form-content"
-        :fields="searchFields"
-        :model="searchParams"
-        label-suffix="："
-        label-width="100px"
-      >
-      </ex-form>
-
-      <el-button size="mini" type="primary" @click="popCreatRole(true, 'add')"
-        >新建任务</el-button
-      >
-    </div> -->
-    <!--   row-type="multiple" :dispaly-row-number="true" -->
     <div class="table-info">
       <ex-table
         v-loading="loading"
@@ -28,6 +11,7 @@
         :total="total"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <!--{{curRow.startTime}} - {{curRow.endTime}}  -->
@@ -98,7 +82,7 @@ export default {
         pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
       curRow: {}
@@ -179,17 +163,10 @@ export default {
 </script>
 <style lang="scss" scoped>
 .roles-management {
-  padding: 16px 20px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   height: 100%;
-  .search-form {
-    display: flex;
-    justify-content: space-between;
-    .form-content {
-      flex: 1;
-    }
-  }
   .table-info {
     flex: 1;
     .button-group {
@@ -229,5 +206,20 @@ export default {
 
 ::v-deep .el-table__header-wrapper {
   max-height: 600px;
+}
+::v-deep .el-table .el-table__cell {
+  padding: 0;
+}
+::v-deep .el-table__body tr {
+  height: 36px;
+}
+::v-deep .el-table__body td {
+  height: 36px;
+}
+::v-deep .el-table--border .el-table__cell {
+    border-bottom: 1px solid #EBEEF5;
+}
+::v-deep .el-table th.el-table__cell.is-leaf {
+    border-right: 1px solid #EBEEF5;
 }
 </style>
