@@ -500,7 +500,7 @@ export default {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 24px;
+  padding: 16px;
   background: #fff;
   overflow-y: auto;
   .header {
@@ -513,6 +513,7 @@ export default {
   }
   .btn-groups {
     margin-top: 8px;
+    margin-bottom: 8px;
   }
   ::v-deep .el-descriptions__body {
     // padding: 36px 22px 8px;
@@ -550,5 +551,8 @@ export default {
         background: transparent;
     }
     .el-dialog__wrapper {}
+}
+::v-deep .el-table {
+  // max-height: unset !important;
 }
 </style>

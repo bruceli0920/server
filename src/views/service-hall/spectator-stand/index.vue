@@ -1,18 +1,5 @@
 <template>
   <div class="spectator-stand">
-    <div class="search-form">
-      <!-- <ex-form
-        form-type="search"
-        ref="systemForm"
-        class="form-content"
-        :fields="searchFields"
-        :model="searchParams"
-        label-suffix="："
-        label-width="100px"
-      >
-      </ex-form> -->
-    </div>
-    <!-- :display-paping="true" -->
     <div class="table-info">
       <ex-table
         v-loading="loading"
@@ -24,6 +11,7 @@
         :total="total"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <template #startTime="rowInfo">
@@ -80,7 +68,7 @@ export default {
       },
       total: 0,
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
 
@@ -161,14 +149,6 @@ export default {
   flex-direction: column;
   height: 100%;
   overflow: scroll !important;
-  .search-form {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 16px;
-    .form-content {
-      flex: 1;
-    }
-  }
   .table-info {
     flex: 1;
     .button-group {
@@ -185,5 +165,20 @@ export default {
 }
 ::v-deep .el-table {
   max-height: unset !important;
+}
+::v-deep .el-table .el-table__cell {
+  padding: 0;
+}
+::v-deep .el-table__body tr {
+  height: 36px;
+}
+::v-deep .el-table__body td {
+  height: 36px;
+}
+::v-deep .el-table--border .el-table__cell {
+    border-bottom: 1px solid #EBEEF5;
+}
+::v-deep .el-table th.el-table__cell.is-leaf {
+    border-right: 1px solid #EBEEF5;
 }
 </style>
