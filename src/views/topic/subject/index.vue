@@ -18,6 +18,7 @@
         :page-config="pageConfig"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <template #createTime="rowInfo">
@@ -118,7 +119,7 @@ export default {
         pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
       detailData: null, // 详情信息
@@ -216,7 +217,7 @@ export default {
 <style lang="scss" scoped>
 .operantions-announcement {
   height: 100%;
-  padding: 16px 20px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   .search-form {
@@ -235,5 +236,20 @@ export default {
       }
     }
   }
+}
+::v-deep .el-table .el-table__cell {
+  padding: 0;
+}
+::v-deep .el-table__body tr {
+  height: 36px;
+}
+::v-deep .el-table__body td {
+  height: 36px;
+}
+::v-deep .el-table--border .el-table__cell {
+    border-bottom: 1px solid #EBEEF5;
+}
+::v-deep .el-table th.el-table__cell.is-leaf {
+    border-right: 1px solid #EBEEF5;
 }
 </style>
