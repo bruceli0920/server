@@ -116,8 +116,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .training-console {
-  margin: 0 20px;
-  padding: 24px;
+  padding: 16px;
   background: #fff;
   overflow-y: auto;
   height: 100%;

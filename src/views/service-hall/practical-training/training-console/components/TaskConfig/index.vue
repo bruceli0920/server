@@ -1,6 +1,7 @@
 <template>
   <div class="taskInfo">
     <div class="btns">
+      <CardTitle title="活动配置" />
       <el-row>
         <el-button
           type="primary"
@@ -30,7 +31,6 @@
         >发布评分</el-button>
       </el-row>
     </div>
-    <CardTitle title="活动配置" />
     <div class="activitycon">
       <el-table
         :show-header="false"
@@ -676,8 +676,10 @@ export default {
 }
 .taskInfo {
   .btns {
-    margin-bottom: 20px;
-    text-align: right;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   .spilt-btn-line {
     position: relative;
@@ -691,12 +693,11 @@ export default {
 }
 
 .activitycon {
-  padding: 20px 0;
+  padding-top: 8px;
   display: flex;
   font-size: 14px;
   font-weight: 600;
   color: #606266;
-  padding-bottom: 48px;
   ::v-deep .el-table {
     max-height: unset !important;
   }
