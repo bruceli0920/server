@@ -48,8 +48,8 @@ export default {
       this.$store.dispatch('app/closeSideBar', { withoutAnimation: false })
     },
     toggleSideBar() {
-      this.$store.dispatch("app/toggleSideBar");
-    },
+      this.$store.dispatch('app/toggleSideBar')
+    }
   }
 }
 </script>
@@ -69,7 +69,8 @@ export default {
   }
   .main-container {
     display: flex;
-    background: $mainContainerBackground;
+    // background: $mainContainerBackground;
+    background: #ffffff;
     .bottom {
       flex: 1;
       width: calc(100% - 210px);
@@ -97,6 +98,7 @@ export default {
     }
     .sidebar-container {
       width: 210px;
+      border-right: 1px solid #09B28E;
     }
   }
 }

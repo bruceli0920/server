@@ -20,7 +20,7 @@
           />
           <Breadcrumb v-if="showSidebar" />
         </div>
-        
+
         <!-- </div> -->
         <app-main class="appMain" />
       </div>
@@ -30,7 +30,7 @@
 </template>
 
 <script>
-import hamburger from "@/components/hamburger/hamburger";
+import hamburger from '@/components/hamburger/hamburger'
 import Breadcrumb from '@/components/breadcrumb/breadcrumb.vue'
 import { navbar, sidebar, appMain } from './components'
 import tagsView from './components/tagsView'
@@ -45,13 +45,13 @@ export default {
     Breadcrumb,
     hamburger
   },
+  mixins: [resizeMixin],
   props: {
     showSidebar: {
       type: Boolean,
       default: true
     }
   },
-  mixins: [resizeMixin],
   computed: {
     sidebar() {
       return this.$store.state.app.sidebar
@@ -76,8 +76,8 @@ export default {
       this.$store.dispatch('app/closeSideBar', { withoutAnimation: false })
     },
     toggleSideBar() {
-      this.$store.dispatch("app/toggleSideBar");
-    },
+      this.$store.dispatch('app/toggleSideBar')
+    }
   }
 }
 </script>
@@ -97,7 +97,8 @@ export default {
   }
   .main-container {
     display: flex;
-    background: $mainContainerBackground;
+    // background: $mainContainerBackground;
+    background: #ffffff;
     .bottom {
       flex: 1;
       width: calc(100% - 210px);
@@ -124,6 +125,7 @@ export default {
     }
     .sidebar-container {
       width: 210px;
+      border-right: 1px solid #09B28E;
     }
   }
 }

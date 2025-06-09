@@ -744,7 +744,7 @@ export default {
     .home-title {
       position: relative;
       margin-left: 6px;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 14px;
       height: auto;
       line-height: 1;
@@ -788,8 +788,8 @@ export default {
       .user-avatar {
         margin: auto;
         // margin-right: 6px;
-        width: 28px;
-        height: 28px;
+        width: 32px;
+        height: 32px;
       }
       i {
         color: #fff;

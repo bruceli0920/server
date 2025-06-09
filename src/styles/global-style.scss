@@ -18,11 +18,11 @@
 
 .el-table__body tr,
 td {
-  height: 60px;
+  height: 44px;
 }
 
 .el-table__header th {
-  height: 60px;
+  height: 44px;
 }
 
 .el-table td,
@@ -195,9 +195,11 @@ td {
 }
 
 // 表头下边框
-.el-table td.el-table__cell,
+.el-table td.el-table__cell {
+   border-bottom: none;
+}
 .el-table th.el-table__cell.is-leaf {
-  border-bottom: none;
+  // border-bottom: none;
 }
 
 // 斑马纹背景色
