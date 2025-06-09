@@ -218,17 +218,6 @@ export default {
       const _time = time ? dayjs(time).format('YYYY-MM-DD HH:mm') : '-'
       return _time
     },
-    setTaskTime(rowInfo) {
-      const { row } = rowInfo
-      const startTime = row.startTime
-        ? dayjs(row.startTime).format('YYYY-MM-DD HH:mm')
-        : ''
-      const endTime = row.endTime
-        ? dayjs(row.endTime).format('YYYY-MM-DD HH:mm')
-        : ''
-      return `${startTime} 至 ${endTime}`
-    },
-
     setTaskTime(data) {
       if (data.createTime && data.endTime) {
         const startTime = data.createTime
@@ -258,8 +247,7 @@ export default {
 <style lang="scss" scoped>
 .activities-management {
   height: 100%;
-  margin: 0 20px;
-  padding: 24px;
+  padding: 16px;
   background: #fff;
   overflow-y: auto;
   ::v-deep .basicInfo {
