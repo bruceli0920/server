@@ -1,17 +1,6 @@
 <template>
   <div class="myTask">
     <div class="search-form">
-      <!-- <ex-form
-        ref="systemForm"
-        class="form-content"
-        :fields="searchFields"
-        form-type="search"
-        :model="searchData"
-        label-suffix="："
-        label-width="100px"
-        @on-reset="handleFormReset"
-        @on-search="handleFormSearch"
-      /> -->
       <el-button
         size="mini"
         type="primary"
@@ -28,6 +17,7 @@
         :page-config="pageConfig"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <!-- dayjs(row.startTime).format("YYYY-MM-DD HH:mm") -->
@@ -185,7 +175,7 @@ export default {
       },
       tableFileds: [
         // { prop: 'id', label: 'ID', columnConfig: {} },
-        { prop: 'trainingName', label: '活动名称', columnConfig: {}},
+        { prop: 'trainingName', label: '活动名称', align: 'left', columnConfig: { minWidth: '300', headerAlign: 'center' }},
         { prop: 'statusName', label: '审批状态', columnConfig: {}},
         {
           prop: 'trainingUnitName',
@@ -199,18 +189,18 @@ export default {
           columnConfig: { width: '220' },
           slotName: 'createTime'
         },
-        { prop: 'auditor', label: '审批人', columnConfig: {}},
+        { prop: 'auditor', label: '审批人', columnConfig: { width: '160' }},
         {
           prop: 'auditorTime',
           label: '审批时间',
-          columnConfig: {},
+          columnConfig: { width: '160' },
           slotName: 'auditorTime'
         },
         {
           prop: 'taskTime',
           label: '活动时间',
           slotName: 'taskTime',
-          columnConfig: { width: '360' }
+          columnConfig: { width: '290' }
         }, // 包括开始结束时间
 
         {
@@ -229,7 +219,7 @@ export default {
         pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
       dialogInfo: {
@@ -813,7 +803,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .myTask {
-  padding: 16px 20px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -856,6 +846,21 @@ export default {
 .editor {
   z-index: 99;
   background-color: #ffffff;
+}
+::v-deep .el-table .el-table__cell {
+  padding: 0;
+}
+::v-deep .el-table__body tr {
+  height: 36px;
+}
+::v-deep .el-table__body td {
+  height: 36px;
+}
+::v-deep .el-table--border .el-table__cell {
+    border-bottom: 1px solid #EBEEF5;
+}
+::v-deep .el-table th.el-table__cell.is-leaf {
+    border-right: 1px solid #EBEEF5;
 }
 </style>
 
