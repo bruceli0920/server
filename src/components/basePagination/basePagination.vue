@@ -1,31 +1,30 @@
 <template>
   <div class="page-box">
     <el-pagination
+      :current-page="page"
+      :page-size="20"
+      layout="total, sizes, prev, pager, next, jumper"
+      :total="total"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      :current-page="page"
-      :page-size="10"
-      layout="total, prev, pager, next, jumper"
-      :total="total"
-    >
-    </el-pagination>
+    />
   </div>
 </template>
 
 <script>
 export default {
-  name: "",
+  name: '',
 
   components: {},
 
   props: {
-    total: Number,
+    total: Number
   },
 
   data() {
     return {
-      page: 1,
-    };
+      page: 1
+    }
   },
 
   computed: {},
@@ -38,13 +37,13 @@ export default {
 
   methods: {
     handleSizeChange(val) {
-      this.$emit("changeSize", val);
+      this.$emit('changeSize', val)
     },
     handleCurrentChange(val) {
-      this.$emit("changePage", val);
-    },
-  },
-};
+      this.$emit('changePage', val)
+    }
+  }
+}
 </script>
 
 <style scoped>

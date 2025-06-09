@@ -1,16 +1,16 @@
 <template>
   <div class="addSubject">
-    <div class="subject-table" id="table">
+    <div id="table" class="subject-table">
       <el-table
         :data="tableData"
-        style="100%"
         stripe
         row-key="id"
         :expand-row-keys="expands"
-        @row-click="rowClick"
         :row-class-name="isShowIcon"
-        @expand-change="handleExpandChange"
         height="100%"
+        border
+        @row-click="rowClick"
+        @expand-change="handleExpandChange"
       >
         <el-table-column type="expand">
           <template slot-scope="props">
@@ -32,9 +32,9 @@
           :label="t.label"
           :prop="t.prop"
           show-overflow-tooltip
-          :width="t.prop === 'taskTime' ? 360 : 180"
+          v-bind="t.columnConfig"
         >
-          
+
           <template slot-scope="scope">
             <template v-if="t.slotName === 'taskTime'">
               <!-- {{
@@ -44,27 +44,26 @@
               <div>{{ setTaskTime(scope) }}</div>
             </template>
 
-
             <template v-else-if="t.slotName === 'isLockName'">
               {{ setLockName(scope.row) }}
             </template>
 
-            <template  v-else-if="t.slotName === 'auditorTime'" >
-            <div>
-              {{ formatTime(scope.row.auditorTime) }}
-            </div>
-          </template>
+            <template v-else-if="t.slotName === 'auditorTime'">
+              <div>
+                {{ formatTime(scope.row.auditorTime) }}
+              </div>
+            </template>
 
-           <template  v-else-if="t.slotName === 'createTime'" >
-            <div>
-              {{ formatTime(scope.row.auditorTime) }}
-            </div>
-          </template>
+            <template v-else-if="t.slotName === 'createTime'">
+              <div>
+                {{ formatTime(scope.row.auditorTime) }}
+              </div>
+            </template>
             <template v-else>
               {{ scope.row[t.prop] || "--" }}
             </template>
           </template>
-         
+
           <!-- formatTime -->
         </el-table-column>
         <el-table-column label="操作" width="130" fixed="right">
@@ -76,167 +75,170 @@
               size="mini"
               type="text"
               @click.stop="handleUpdate(scope.row, false)"
-              >查看</el-button
-            >
+            >查看</el-button>
             <el-button
               v-if="scope.row.isLock !== 1"
               size="mini"
               type="text"
               @click.stop="handleUpdate(scope.row, true)"
-              >编辑</el-button
-            >
+            >编辑</el-button>
           </template>
         </el-table-column>
       </el-table>
     </div>
     <base-pagination
       slot="footer"
+      :total="total"
       @changePage="changePage"
       @changeSize="changeSize"
-      :total="total"
-    ></base-pagination>
+    />
     <!-- 弹窗 -->
     <template v-if="dialogVisible">
       <SubjectDialog
-        :dialogVisible="dialogVisible"
-        :detailInfo="detailInfo"
-        :titleData="titleData"
+        :dialog-visible="dialogVisible"
+        :detail-info="detailInfo"
+        :title-data="titleData"
         @closeDialog="closeDialog"
-      ></SubjectDialog>
+      />
     </template>
   </div>
 </template>
 
 <script>
-import api from "@/api/topic";
-import basePagination from "@/components/basePagination/basePagination";
-import SubjectDialog from "./dialog/subjectDialog.vue";
-import { mapGetters } from "vuex";
-import dayjs from "dayjs";
+import api from '@/api/topic'
+import basePagination from '@/components/basePagination/basePagination'
+import SubjectDialog from './dialog/subjectDialog.vue'
+import { mapGetters } from 'vuex'
+import dayjs from 'dayjs'
 export default {
   components: {
     basePagination,
-    SubjectDialog,
+    SubjectDialog
   },
   data() {
     return {
       topicTypeList: [],
       tableFileds: [
-        // { prop: "id", label: "ID", columnConfig: {} },
-        { prop: "trainingName", label: "活动名称", columnConfig: {} },
-        {
-          prop: "statusName",
-          label: "审批状态",
-          columnConfig: {},
-          slotName: "approveStatus",
+        { prop: 'trainingName', label: '活动名称',
+          columnConfig: {
+            align: 'left',
+            minWidth: '300',
+            headerAlign: 'center'
+          }
         },
         {
-          prop: "trainingUnitName",
-          label: "组织单位",
-          columnConfig: { width: "220" },
-        },
-        { prop: "createName", label: "组织人", columnConfig: {} },
-        {
-          prop: "createTime",
-          label: "创建时间",
-          columnConfig: { width: "220" },
-          slotName: "createTime",
-        },
-        { prop: "auditor", label: "审批人", columnConfig: {} },
-        {
-          prop: "auditorTime",
-          label: "审批时间",
-          columnConfig: {},
-          slotName: "auditorTime",
+          prop: 'statusName',
+          label: '审批状态',
+          columnConfig: { width: '110', align: 'center' },
+          slotName: 'approveStatus'
         },
         {
-          prop: "taskTime",
-          label: "活动时间",
-          slotName: "taskTime",
-          columnConfig: { width: "360" },
+          prop: 'trainingUnitName',
+          label: '组织单位',
+          columnConfig: { width: '220', align: 'center' }
+        },
+        { prop: 'createName', label: '组织人', columnConfig: { width: '170', align: 'center' }},
+        {
+          prop: 'createTime',
+          label: '创建时间',
+          columnConfig: { width: '220', align: 'center' },
+          slotName: 'createTime'
+        },
+        { prop: 'auditor', label: '审批人', columnConfig: { width: '170', align: 'center' }},
+        {
+          prop: 'auditorTime',
+          label: '审批时间',
+          columnConfig: { width: '170', align: 'center' },
+          slotName: 'auditorTime'
+        },
+        {
+          prop: 'taskTime',
+          label: '活动时间',
+          slotName: 'taskTime',
+          columnConfig: { width: '290', align: 'center' }
         }, // 包括开始结束时间
         {
-          prop: "isLock",
-          label: "是否锁定",
-          slotName: "isLockName",
-          columnConfig: { width: "140" },
-        }, // 包括开始结束时间
+          prop: 'isLock',
+          label: '是否锁定',
+          slotName: 'isLockName',
+          columnConfig: { width: '140', align: 'center' }
+        } // 包括开始结束时间
       ],
       tableData: [],
       expands: [],
-      total: 0, //总条数
-      detailInfo: null, //每条数据详情信息
+      total: 0, // 总条数
+      detailInfo: null, // 每条数据详情信息
       dialogVisible: false,
       titleData: null,
       pagination: {
-        currentPage: 1, //当前页
-        pageSize: 10, //每页记录数
-      },
-    };
+        currentPage: 1, // 当前页
+        pageSize: 10 // 每页记录数
+      }
+    }
   },
   computed: {
-    ...mapGetters(["userOrgName", "userName", "nowRoleId", "userOrgId"]),
+    ...mapGetters(['userOrgName', 'userName', 'nowRoleId', 'userOrgId'])
   },
   mounted() {
-    this.getTopicList();
-    this.selectTrainingList();
+    this.getTopicList()
+    this.selectTrainingList()
   },
   methods: {
     formatTime(time) {
-      const _time = time ? dayjs(time).format("YYYY-MM-DD HH:mm") : "";
-      return _time;
+      const _time = time ? dayjs(time).format('YYYY-MM-DD HH:mm') : ''
+      return _time
     },
     setTaskTime(rowInfo) {
-      const { row } = rowInfo;
+      const { row } = rowInfo
       const startTime = row.startTime
-        ? dayjs(row.startTime).format("YYYY-MM-DD HH:mm")
-        : "--";
+        ? dayjs(row.startTime).format('YYYY-MM-DD HH:mm')
+        : '--'
       const endTime = row.endTime
-        ? dayjs(row.endTime).format("YYYY-MM-DD HH:mm")
-        : "--";
-      return `${startTime} 至 ${endTime}`;
+        ? dayjs(row.endTime).format('YYYY-MM-DD HH:mm')
+        : '--'
+      return `${startTime} 至 ${endTime}`
     },
     getTopicList() {
       api.allTopicType().then((res) => {
-        this.topicTypeList = res.data || [];
-      });
+        this.topicTypeList = res.data || []
+      })
     },
-    //列表查询
+    // 列表查询
     async selectTrainingList() {
       const params = {
-        flag: "4", // 识 固定值
-        status: "2",
-        roleId: this.nowRoleId || "",
-        trainingUnitCode: this.userOrgId || "",
+        flag: '4', // 识 固定值
+        status: '2',
+        roleId: this.nowRoleId || '',
+        trainingUnitCode: this.userOrgId || '',
         pageNum: this.pagination.currentPage || 1,
-        pageSize: this.pagination.pageSize || 10,
-      };
-      const { code, msg, data } = await api.selectTrainingList(params);
+        pageSize: this.pagination.pageSize || 10
+      }
+      const { code, msg, data } = await api.selectTrainingList(params)
       if (code == 200) {
-        this.total = data.total;
-        this.tableData = data.list;
+        this.total = data.total
+        this.tableData = data.list
       }
     },
     handleAdd(row) {
-      this.titleData = 0;
-      this.detailInfo = row;
-      this.dialogVisible = !this.dialogVisible;
+      this.titleData = 0
+      this.detailInfo = row
+      this.dialogVisible = !this.dialogVisible
     },
     handleUpdate(row, flag) {
       api.allTopic(row?.id).then((res) => {
         if (res.code == 200) {
-          this.$set(row, "child", res.data);
-          this.detailInfo = row;
+          this.$set(row, 'child', res.data)
+          this.detailInfo = row
           if (flag) {
-            this.titleData = 1;
+            this.titleData = 1
           } else {
-            this.titleData = 2;
+            this.titleData = 2
           }
-          this.dialogVisible = !this.dialogVisible;
+          this.dialogVisible = !this.dialogVisible
         } else {
-          this.$message.warning(res.msg);
+          this.$message.warning(res.msg)
         }
-      });
+      })
     },
     isShowIcon(row, index) {
       // console.log(row, "rowqwdfgh");
@@ -249,9 +251,9 @@ export default {
     rowClick(row, event, column) {
       api.allTopic(row?.id).then((res) => {
         if (res.code == 200) {
-          this.$set(row, "child", res.data);
+          this.$set(row, 'child', res.data)
         }
-      });
+      })
 
       // var NoIndex = column.type.indexOf("expand");
       // if (NoIndex == 0 && row.child.length <= 0) {
@@ -275,46 +277,46 @@ export default {
       //   return;
       // }
     },
-    //每页展示的条数
+    // 每页展示的条数
     changePage(page) {
-      this.pagination.currentPage = page;
-      this.selectTrainingList();
+      this.pagination.currentPage = page
+      this.selectTrainingList()
     },
 
-    //修改页数
+    // 修改页数
     changeSize(size) {
-      this.pagination.pageSize = size;
-      this.selectTrainingList();
+      this.pagination.pageSize = size
+      this.selectTrainingList()
     },
     closeDialog() {
-      this.dialogVisible = !this.dialogVisible;
+      this.dialogVisible = !this.dialogVisible
     },
     setTopicTypeName(row) {
-      const select = this.topicTypeList.find((v) => v.id === row.topicTypeId);
-      return select ? select.name : "--";
+      const select = this.topicTypeList.find((v) => v.id === row.topicTypeId)
+      return select ? select.name : '--'
     },
     handleExpandChange(row, expandRows) {
       if (expandRows?.length) {
         api.allTopic(row?.id).then((res) => {
           if (res.code == 200) {
-            this.$set(row, "child", res.data);
+            this.$set(row, 'child', res.data)
           }
-        });
+        })
       }
     },
     setLockName(row) {
-      if (row.isLock === 1) return "锁定";
-      if (row.isLock === 2) return "未锁定";
-      return "--";
-    },
-  },
-};
+      if (row.isLock === 1) return '锁定'
+      if (row.isLock === 2) return '未锁定'
+      return '--'
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .addSubject {
   height: 100%;
-  padding: 16px 20px;
+  padding: 8px;
   background-color: #fff;
   display: flex;
   flex-direction: column;
@@ -332,6 +334,21 @@ export default {
 }
 ::v-deep .el-button {
   padding: 10px !important;
+}
+::v-deep .el-table .el-table__cell {
+  padding: 0;
+}
+::v-deep .el-table__body tr {
+  height: 36px;
+}
+::v-deep .el-table__body td {
+  height: 36px;
+}
+::v-deep .el-table--border .el-table__cell {
+    border-bottom: 1px solid #EBEEF5;
+}
+::v-deep .el-table th.el-table__cell.is-leaf {
+    border-right: 1px solid #EBEEF5;
 }
 </style>
 <style>
