@@ -11,17 +11,16 @@
         :page-config="pageConfig"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <template #buttonSlot="data">
           <div class="button-group">
-            <!-- :disabled="data.row.status !== 2" -->
             <el-button
               size="mini"
               type="text"
               @click="handleConfig(data.row)"
-              >课题配置</el-button
-            >
+            >课题配置</el-button>
           </div>
         </template>
 
@@ -47,73 +46,78 @@
 </template>
 
 <script>
-import api from "@/api/topic";
-import AddSubject from "./dialog/addClassify.vue";
-import ConfigInfo from "./configInfo.vue";
-import { getTaskList } from "@/api/task/index.js";
-import { mapGetters } from "vuex";
+import api from '@/api/topic'
+import AddSubject from './dialog/addClassify.vue'
+import ConfigInfo from './configInfo.vue'
+import { getTaskList } from '@/api/task/index.js'
+import { mapGetters } from 'vuex'
 
-import { setTaskTime, formatTimee } from "@/utils/index";
+import { setTaskTime, formatTimee } from '@/utils/index'
 
 export default {
-  name: "subject",
+  name: 'Subject',
   components: {
     AddSubject,
-    ConfigInfo,
+    ConfigInfo
   },
   computed: {
-    ...mapGetters(["userOrgName", "userName", "nowRoleId", "userOrgId"]),
+    ...mapGetters(['userOrgName', 'userName', 'nowRoleId', 'userOrgId'])
   },
   data() {
     return {
       formatTimee: formatTimee,
       setTaskTime,
       tableFileds: [
-        // { prop: "id", label: "ID", columnConfig: {} },
-        { prop: "trainingName", label: "活动名称", columnConfig: {} },
+        { prop: 'trainingName', label: '活动名称',
+          align: 'left',
+          columnConfig: {
+            minWidth: '300',
+            headerAlign: 'center'
+          }
+        },
         {
-          prop: "statusName",
-          label: "审批状态",
-          columnConfig: {},
+          prop: 'statusName',
+          label: '审批状态',
+          columnConfig: { width: '120' }
           // slotName: "approveStatus",
         },
         {
-          prop: "trainingUnitName",
-          label: "组织单位",
-          columnConfig: {},
+          prop: 'trainingUnitName',
+          label: '组织单位',
+          columnConfig: { width: '170' }
         },
         {
-          prop: "createName",
-          label: "组织者",
-          columnConfig: {},
+          prop: 'createName',
+          label: '组织者',
+          columnConfig: { width: '170' }
         },
         {
-          prop: "createTime",
-          label: "创建时间",
-          columnConfig: { width: "170" },
-          slotName: "createTime",
+          prop: 'createTime',
+          label: '创建时间',
+          columnConfig: { width: '170' },
+          slotName: 'createTime'
         },
         {
-          prop: "auditor",
-          label: "审批人",
-          columnConfig: {},
+          prop: 'auditor',
+          label: '审批人',
+          columnConfig: { width: '170' }
         },
         {
-          prop: "approveUnitName",
-          label: "审批单位",
-          columnConfig: {},
+          prop: 'approveUnitName',
+          label: '审批单位',
+          columnConfig: { width: '170' }
         },
         {
-          prop: "auditorTime",
-          label: "审批时间",
-          columnConfig: {},
-          slotName: "auditorTime",
+          prop: 'auditorTime',
+          label: '审批时间',
+          columnConfig: { width: '170' },
+          slotName: 'auditorTime'
         },
         {
-          prop: "taskTime",
-          label: "活动时间",
-          slotName: "taskTime",
-          columnConfig: { width: "360" },
+          prop: 'taskTime',
+          label: '活动时间',
+          slotName: 'taskTime',
+          columnConfig: { width: '290' }
         },
         // {
         //   prop: "isLock",
@@ -124,81 +128,77 @@ export default {
         //   slotName: "isLock",
         // },
         {
-          prop: "",
-          label: "操作",
-          slotName: "buttonSlot",
-          columnConfig: { fixed: "right" },
-        },
+          prop: '',
+          label: '操作',
+          slotName: 'buttonSlot',
+          columnConfig: { fixed: 'right' }
+        }
       ],
       tableData: [],
       total: null,
       columnConfig: {
-        minWidth: "100",
+        minWidth: '100'
       },
       pageConfig: {
-        pageSizes: [10, 20, 30, 40, 50],
+        pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
-        pageSize: 10,
-        currentPage: 1,
-      },
-    };
+        pageSize: 20,
+        currentPage: 1
+      }
+    }
   },
 
   mounted() {
-    this.initData();
+    this.initData()
   },
 
   methods: {
     initData() {
-      this.getTableList();
+      this.getTableList()
     },
     getTableList() {
       const params = {
-        flag: "4", // 我的实训任务页面标识 固定值
-        status: "2",
-        roleId: this.nowRoleId || "",
-        trainingUnitCode: this.userOrgId || "",
+        flag: '4', // 我的实训任务页面标识 固定值
+        status: '2',
+        roleId: this.nowRoleId || '',
+        trainingUnitCode: this.userOrgId || '',
 
         pageNum: this.pageInfo.currentPage || 1,
-        pageSize: this.pageInfo.pageSize || 10,
-      };
+        pageSize: this.pageInfo.pageSize || 10
+      }
       getTaskList(params).then((res) => {
-        this.tableData = res.data?.list || [];
-        this.total = res.data?.total || 0;
-      });
+        this.tableData = res.data?.list || []
+        this.total = res.data?.total || 0
+      })
     },
 
     handlePageChange() {
-      this.getTableList();
+      this.getTableList()
     },
     handleConfig(row) {
       //   this.$router.push({ path: "/configInfo" });
       // localStorage.setItem("task_config_detail", JSON.stringify(row));
       this.$router.push({
-        path: "/nomenubackend/configInfo",
+        path: '/nomenubackend/configInfo',
         query: {
-          id: row.id || "",
-        },
-      });
+          id: row.id || ''
+        }
+      })
     },
-    // setTaskTime(rowInfo) {
-    //   const { row } = rowInfo;
-    //   return `${row.startTime} 至 ${row.endTime}`;
-    // },
     setLockName(row) {
-      if (row.isLock === 1) return "锁定";
-      if (row.isLock === 2) return "未锁定";
-      return "--";
-    },
-  },
-};
+      if (row.isLock === 1) return '锁定'
+      if (row.isLock === 2) return '未锁定'
+      return '--'
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .configuration-announcement {
   height: 100%;
-  padding: 16px 20px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   .table-info {
@@ -212,6 +212,21 @@ export default {
   }
   ::v-deep .el-table {
     max-height: unset !important;
+  }
+  ::v-deep .el-table .el-table__cell {
+    padding: 0;
+  }
+  ::v-deep .el-table__body tr {
+    height: 36px;
+  }
+  ::v-deep .el-table__body td {
+    height: 36px;
+  }
+  ::v-deep .el-table--border .el-table__cell {
+      border-bottom: 1px solid #EBEEF5;
+  }
+  ::v-deep .el-table th.el-table__cell.is-leaf {
+      border-right: 1px solid #EBEEF5;
   }
 }
 </style>

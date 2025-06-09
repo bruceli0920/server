@@ -535,7 +535,7 @@ export default {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 0 12%;
+  padding: 16px;
   overflow: auto;
   .configInfo-list-header {
     position: relative;
