@@ -79,7 +79,7 @@ export default {
       },
       total: 0,
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
 

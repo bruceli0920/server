@@ -421,6 +421,7 @@ export default {
           })
           // this.$router.push({ path: "/backend/index" });
           this.goPage()
+          window.location.reload()
         } else {
           this.loginOutUser()
         }
