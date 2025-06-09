@@ -4,7 +4,11 @@ export const tableFileds = [
     prop: 'name',
     label: '实训课题名称',
     type: '',
-    columnConfig: {}
+    align: 'left',
+    columnConfig: {
+      minWidth: '180',
+      headerAlign: 'center'
+    }
   },
   {
     prop: 'topicTypeName',
@@ -16,7 +20,11 @@ export const tableFileds = [
     prop: 'trainingName',
     label: '所属实训活动',
     type: 'input',
-    columnConfig: {}
+    align: 'left',
+    columnConfig: {
+      minWidth: '300',
+      headerAlign: 'center'
+    }
   },
   {
     prop: 'trainingStartTime',

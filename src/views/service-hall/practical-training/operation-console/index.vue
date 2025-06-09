@@ -1,17 +1,5 @@
 <template>
   <div class="roles-management">
-    <div class="search-form">
-      <!-- <ex-form
-        form-type="search"
-        ref="systemForm"
-        class="form-content"
-        :fields="searchFields"
-        :model="searchParams"
-        label-suffix="："
-        label-width="100px"
-      >
-      </ex-form> -->
-    </div>
     <div class="table-info">
       <ex-table
         v-loading="loading"
@@ -24,6 +12,7 @@
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
         :display-paping="true"
+        border
         @page-change="handlePageChange"
       >
         <template #trainingStartTime="{ row }">
@@ -173,18 +162,10 @@ export default {
 </script>
 <style lang="scss" scoped>
 .roles-management {
-  padding: 8px 20px 16px 20px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   height: 100%;
-  .search-form {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 16px;
-    .form-content {
-      flex: 1;
-    }
-  }
   .table-info {
     flex: 1;
     .button-group {
@@ -195,6 +176,21 @@ export default {
   }
   ::v-deep .el-table {
     max-height: unset !important;
+  }
+  ::v-deep .el-table .el-table__cell {
+    padding: 0;
+  }
+  ::v-deep .el-table__body tr {
+    height: 36px;
+  }
+  ::v-deep .el-table__body td {
+    height: 36px;
+  }
+  ::v-deep .el-table--border .el-table__cell {
+      border-bottom: 1px solid #EBEEF5;
+  }
+  ::v-deep .el-table th.el-table__cell.is-leaf {
+      border-right: 1px solid #EBEEF5;
   }
 }
 </style>

@@ -127,7 +127,9 @@ export default {
       immediate: true
     }
   },
-  mounted() {},
+  mounted() {
+
+  },
 
   methods: {
     handleBack() {
@@ -138,7 +140,8 @@ export default {
         return dayjs(val).format('YYYY-MM-DD')
       }
       return '--'
-    }
+    },
+    handleChange() {}
   }
 }
 </script>
