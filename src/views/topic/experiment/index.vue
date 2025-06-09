@@ -34,6 +34,7 @@
         :page-config="pageConfig"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <template #onOrOff="onOrOffData">
@@ -219,7 +220,7 @@ export default {
         pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
       dialogInfo: {
@@ -302,7 +303,6 @@ export default {
       if (this.currentType === '1') {
         return [
           { prop: 'name', label: '场景名称', columnConfig: {}},
-          // { prop: 'tem', label: '涉及云组件', columnConfig: {} },
           { prop: 'typeName', label: '云平台', columnConfig: {}},
           { prop: 'categoryName', label: '实验类别', columnConfig: {}},
           { prop: 'duration', label: '建议用时', columnConfig: { width: '80px' }},
@@ -310,7 +310,6 @@ export default {
           { prop: 'onOrOff', label: '上架状态', columnConfig: { width: '90px' }, slotName: 'onOrOff' },
           { prop: 'createTime', label: '创建时间', columnConfig: { width: '240px' }},
           { prop: 'updateTime', label: '更新时间', columnConfig: { width: '240px' }},
-          // { prop: 'resel', label: '上下架', columnConfig: {} },
           { prop: 'drillCount', label: '实操次数', columnConfig: { width: '80px' }},
           { prop: '', label: '操作', columnConfig: { fixed: 'right', width: '220px' }, slotName: 'buttonSlot' }
         ]
@@ -593,9 +592,15 @@ export default {
 .sx-experiment {
     width: 100%;
     height: 100%;
-    padding: 16px 20px;
+    padding: 8px;
     .sx-experiment-header {
-        margin-bottom: 16px;
+      margin-bottom: 8px;
+      ::v-deep .el-radio-button__inner {
+        padding: 8px 20px;
+      }
+    }
+    ::v-deep .el-form-item {
+      margin-bottom: 8px;
     }
     .table-info {
         position: relative;
@@ -603,7 +608,7 @@ export default {
         .table-header-btn {
             position: absolute;
             right: 0;
-            top: -58px;
+            top: -48px;
         }
         .button-group {
             ::v-deep .el-button {
@@ -615,6 +620,21 @@ export default {
         }
         .off-text-color {
             color: #F56C6C;
+        }
+        ::v-deep .el-table .el-table__cell {
+          padding: 0;
+        }
+        ::v-deep .el-table__body tr {
+          height: 36px;
+        }
+        ::v-deep .el-table__body td {
+          height: 36px;
+        }
+        ::v-deep .el-table--border .el-table__cell {
+            border-bottom: 1px solid #EBEEF5;
+        }
+        ::v-deep .el-table th.el-table__cell.is-leaf {
+            border-right: 1px solid #EBEEF5;
         }
     }
 }
