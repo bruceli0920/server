@@ -11,6 +11,7 @@
         :data="formatTableData"
         row-key="id"
         height="calc(100% - 8px)"
+        border
         :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
       >
         <template #isLastLevel="rowInfo">
@@ -108,7 +109,7 @@ export default {
         path: '',
         buttonType: '',
         isLastLevel: '',
-        hidden: '', // 隐藏菜单 1-隐藏 2-显示
+        hidden: '' // 隐藏菜单 1-隐藏 2-显示
       },
       rules: {
         type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
@@ -147,7 +148,7 @@ export default {
       refNode && refNode.clearValidate()
       if (this.rowData.type === '2') {
         return [
-          { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: {disabled: true} },
+          { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: true }},
           { span: 24, prop: 'pid', label: '父级菜单', type: 'cascader', options: this.menuList, config: { clearable: true, props: { checkStrictly: true, emitPath: false, value: 'id', label: 'name' }}},
           // { span: 24, prop: 'sort', label: '排序', type: 'input', config: {}},
           { span: 24, prop: 'name', label: '名称', type: 'input', config: {}},
@@ -155,7 +156,7 @@ export default {
         ]
       }
       return [
-        { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: {disabled: true} },
+        { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: true }},
         { span: 24, prop: 'pid', label: '父级菜单', type: 'cascader', options: this.menuList, config: { clearable: true, props: { checkStrictly: true, emitPath: false, value: 'id', label: 'name' }}},
         { span: 24, prop: 'isLastLevel', label: '是否末级', type: 'select', options: lastLeveloptions, config: {}},
         { span: 24, prop: 'name', label: '名称', type: 'input', config: {}},
@@ -329,14 +330,29 @@ export default {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 16px 20px;
+  padding: 8px;
   .header {
     width: 100%;
     text-align: right;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .table-info {
     flex: 1;
+    ::v-deep .el-table .el-table__cell {
+      padding: 0;
+    }
+    ::v-deep .el-table__body tr {
+      height: 36px;
+    }
+    ::v-deep .el-table__body td {
+      height: 36px;
+    }
+    ::v-deep .el-table--border .el-table__cell {
+        border-bottom: 1px solid #EBEEF5;
+    }
+    ::v-deep .el-table th.el-table__cell.is-leaf {
+        border-right: 1px solid #EBEEF5;
+    }
   }
 }
 ::v-deep .el-cascader {
