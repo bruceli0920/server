@@ -339,7 +339,6 @@ export default {
 
 <style lang="scss" scoped>
 .effect-analysis {
-    margin: 16px;
     padding: 16px;
     background-color: #ffffff;
     height: calc(100% - 32px);
