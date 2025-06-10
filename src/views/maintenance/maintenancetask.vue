@@ -19,6 +19,7 @@
         :page-config="pageConfig"
         :page-info.sync="pageInfo"
         height="calc(100% - 40px)"
+        border
         @page-change="handlePageChange"
       >
         <template #createTime="rowInfo">
@@ -95,29 +96,35 @@ export default {
     return {
       tableFileds: [
         // { prop: "id", label: "ID", type: "input", columnConfig: {} },
-        { prop: 'name', label: '检修名称', type: 'input', columnConfig: {}},
+        { prop: 'name', label: '检修名称', type: 'input', columnConfig: { width: '200' }},
         { prop: 'describes', label: '描述', type: 'input', columnConfig: {}},
-        { prop: 'type', label: '检修类型', type: 'input', columnConfig: {}},
-        { prop: 'status', label: '检修状态', type: 'input', columnConfig: {}},
+        { prop: 'type', label: '检修类型', type: 'input', columnConfig: { width: '120' }},
+        { prop: 'status', label: '检修状态', type: 'input', columnConfig: { width: '110' }},
         {
           prop: 'createName',
           label: '检修人',
           type: 'input',
-          columnConfig: {}
+          columnConfig: {
+            width: '120'
+          }
         },
         {
           prop: 'createTime',
           label: '创建时间',
           slotName: 'createTime',
           type: 'input',
-          columnConfig: {}
+          columnConfig: {
+            width: '160'
+          }
         },
         {
           prop: 'endTime',
           label: '结束时间',
           slotName: 'endTime',
           type: 'input',
-          columnConfig: {}
+          columnConfig: {
+            width: '160'
+          }
         },
         { prop: '', label: '操作', slotName: 'buttonSlot', columnConfig: { width: 300 }}
       ],
@@ -155,7 +162,7 @@ export default {
         pageSizes: [10, 20, 30, 40, 50]
       },
       pageInfo: {
-        pageSize: 10,
+        pageSize: 20,
         currentPage: 1
       },
       detailData: null, // 详情信息
@@ -243,7 +250,7 @@ export default {
 <style lang="scss" scoped>
 .operantions-announcement {
   height: 100%;
-  padding: 16px 20px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   .search-form {
@@ -262,6 +269,21 @@ export default {
         padding: 0 10px !important;
       }
     }
+  }
+  ::v-deep .el-table .el-table__cell {
+    padding: 0;
+  }
+  ::v-deep .el-table__body tr {
+    height: 36px;
+  }
+  ::v-deep .el-table__body td {
+    height: 36px;
+  }
+  ::v-deep .el-table--border .el-table__cell {
+      border-bottom: 1px solid #EBEEF5;
+  }
+  ::v-deep .el-table th.el-table__cell.is-leaf {
+      border-right: 1px solid #EBEEF5;
   }
 }
 </style>
