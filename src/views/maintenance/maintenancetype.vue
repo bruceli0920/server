@@ -206,6 +206,7 @@ export default {
   .table-info {
     flex: 1;
     .button-group {
+      text-align: left;
       ::v-deep.el-button {
         padding: 0 10px !important;
       }

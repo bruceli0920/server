@@ -420,7 +420,7 @@ export default {
             roleGrade: res.data.roleGrade
           })
           // this.$router.push({ path: "/backend/index" });
-          this.goPage()
+          // this.goPage()
           window.location.reload()
         } else {
           this.loginOutUser()
@@ -629,7 +629,7 @@ export default {
       // const paths = []
       // menus.forEach(menu => paths.push(menu.path))
       // this.$store.dispatch('permission/generateRoutes', paths)
-      this.goPage(true)
+      // this.goPage(true)
       this.loading = false
     },
     goPage(isLogin) {

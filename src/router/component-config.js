@@ -56,6 +56,7 @@ import PracticalTrainingReviewList from '@/views/service-hall/spectator-stand/in
 import DispatchPlatformList from '@/views/service-hall/practical-training/dispatch-platform-list/index.vue' // 控制台列表
 import OperationHome from '@/views/topic/operationHome/index.vue' // 实操主页
 import EffectAnalysis from '@/views/analysis/effect-analysis/index.vue' // 成效分析
+import TaskPlatform from '@/views/service-hall/practical-training/task-platform/index.vue' // 实训任务台
 export const pages = {
   Layout,
   LayoutNo,
@@ -110,5 +111,6 @@ export const pages = {
   MaintenanceQuestion,
   MaintenanceProgress,
   OperationHome,
-  EffectAnalysis
+  EffectAnalysis,
+  TaskPlatform
 }

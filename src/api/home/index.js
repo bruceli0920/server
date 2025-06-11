@@ -51,3 +51,12 @@ export function addJudeApi(data) {
   })
 }
 
+// 实训任务台列表查询
+export function queryActivitiesApi(params) {
+  return request({
+    url: `/training/queryActivities`,
+    method: 'get',
+    params
+  })
+}
+

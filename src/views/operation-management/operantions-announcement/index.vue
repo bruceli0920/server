@@ -115,6 +115,7 @@ export default {
     .table-info {
       flex: 1;
       .button-group {
+        text-align: left;
         .el-table .el-button {
           padding: 0 16px !important;
         }
