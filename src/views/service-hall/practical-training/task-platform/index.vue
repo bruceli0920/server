@@ -1,26 +1,53 @@
 <template>
-  <div class="task-platform">
+  <div v-loading="loading" class="task-platform">
     <div class="list-main">
-      <div v-for="item,index in lists" :key="item.id" class="list-item" :class="{'row-last-item': (index + 1) % 5 === 0 }">
-        <div class="item-top">
+      <div v-for="item,index in lists" :key="item.id" class="list-item" :class="[(index + 1) % 5 === 0 ? 'row-last-item' : '', `list-item-${item.trainingState || 1}`]">
+        <div class="item-top" :class="[`item-top-${item.trainingState || 1}`]">
           <div class="info-name">{{ item.trainingName || '--' }}</div>
           <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime) }}</div>
         </div>
         <div class="item-center">
-          活活动介：{{ item.describes || '--' }}
+          <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
+            <template #content>
+              <div class="item-tooltip">
+                活活动介：{{ item.describes || '--' }}
+              </div>
+            </template>
+            <div class="item-center-desc">活活动介：{{ item.describes || '--' }}</div>
+          </el-tooltip>
         </div>
-        <div class="item-bottom">
+        <div class="item-bottom" :class="[`item-bottom-${item.trainingState || 1}`]">
           <div>组织单位：{{ item.unitName || '--' }}</div>
           <div>截止时间：{{ setDate(item.expirationTime) }}</div>
-          <div class="info-status" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
+          <div class="info-status" :class="[`info-status-${item.trainingState || 1}`]" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
         </div>
       </div>
     </div>
+    <el-dialog
+      v-if="visibleSignUp"
+      title="活动报名"
+      :visible.sync="visibleSignUp"
+      width="35%"
+      :modal="true"
+    >
+      <ex-form
+        ref="systemForm"
+        :fields="searchFields"
+        :model="searchData"
+        label-suffix="："
+        label-width="100px"
+        :rules="rules"
+      />
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="visibleSignUp = false">取 消</el-button>
+        <el-button type="primary" @click="handleCommit">确 定</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import { queryActivitiesApi } from '@/api/home'
+import { queryActivitiesApi, enterActivityApi } from '@/api/home'
 import { mapGetters } from 'vuex'
 import dayjs from 'dayjs'
 
@@ -32,20 +59,76 @@ const statusList = [
   { value: 4, label: '已结束' },
   { value: 5, label: '未通过活动' }
 ]
+const validatePhone = (rule, value, callback) => {
+  const phoneReg = /^1[3|4|5|6|7|8|9][0-9]{9}$/g
+  if (!value) {
+    callback()
+  }
+  if (!phoneReg.test(value)) {
+    // callback(new Error('请输入正确的手机号码'))
+    callback()
+  } else {
+    callback()
+  }
+}
 export default {
   components: {},
   data() {
     return {
       lists: [],
-      loading: false
+      loading: false,
+      visibleSignUp: false,
+      searchFields: [
+        {
+          prop: 'userUnitId',
+          label: '单位',
+          minWidth: '220',
+          type: 'select',
+          options: [],
+          config: { filterable: true },
+          disabled: true
+        },
+        { prop: 'account', label: '账号', minWidth: '180', type: 'input', disabled: true },
+        { prop: 'userName', label: '姓名', minWidth: '180', type: 'input', disabled: true },
+        {
+          prop: 'userPhone',
+          label: '手机号',
+          minWidth: '180',
+          type: 'input',
+          config: { maxlength: 11 }
+        }
+      ],
+      searchData: {
+        userUnitId: '',
+        account: '',
+        userName: '',
+        userPhone: ''
+        // userId: '',
+        // userUnit: '',
+      },
+      rules: {
+        userUnitId: [
+          { required: true, message: '请选择单位', trigger: 'change' }
+        ],
+        account: [{ required: true, message: '请填写账号', trigger: 'blur' }],
+        userName: [{ required: true, message: '请填写姓名', trigger: 'blur' }],
+        userPhone: [
+          // { required: true, message: '请填写手机号码', trigger: 'input' },
+          { validator: validatePhone, trigger: ['blur'] }
+        ]
+      }
     }
   },
   computed: {
     ...mapGetters([
-      'account'
+      'account',
+      'userOrgName',
+      'userOrgId',
+      'userName',
+      'userId',
+      'phone'
     ]),
     isLogin() {
-      console.log(this.$store?.state?.user?.userId)
       return !!`${this.$store?.state?.user?.userId ?? ''}`
     }
   },
@@ -54,6 +137,7 @@ export default {
   },
   methods: {
     getActivityList() {
+      this.loading = true
       this.lists = []
       queryActivitiesApi({ account: this.account })
         .then((res) => {
@@ -68,7 +152,6 @@ export default {
       //   this.lists = Array.from({ length: 18 }, (i, id) => {
       //     return { id: id + 1 }
       //   })
-      console.log(this.lists, 'this.lists=this.lists')
     },
     setDate(dateStr) {
       return dayjs(dateStr).format('YYYY年MM月DD日') || '--年--月--日'
@@ -82,6 +165,39 @@ export default {
     },
     handleClick(item) {
       console.log(item)
+      if (item.trainingState && item.trainingState === 1) {
+        this.searchData.userUnitId = this.userOrgName
+        this.searchData.account = this.account
+        this.searchData.userName = this.userName
+        this.searchData.userPhone = this.phone
+        this.searchData.trainingId = item.id || ''
+        this.visibleSignUp = true
+      }
+    },
+    handleCommit() {
+      const refNode = this.$refs?.systemForm?.getRef()
+      refNode &&
+        refNode.validate((val) => {
+          if (val) {
+            this.visibleSignUp = false
+            const params = {
+              // userUnitId: this.userOrgId,
+              // account: this.account,
+              // userName: this.userName,
+              // userPhone: this.phone,
+              // userId: this.userId,
+              trainingId: this.searchData.trainingId
+            }
+            enterActivityApi(params).then((res) => {
+              if (res.code === 200) {
+                this.$message.success(res.msg)
+                this.getActivityList()
+              } else {
+                this.$message.error(res.msg)
+              }
+            })
+          }
+        })
     }
   }
 }
@@ -112,17 +228,35 @@ $color3: #E6A23C;
         display: inline-flex;
         flex-direction: column;
         justify-content: space-between;
-        border: 1px solid #09B28E;
+        border: 1px solid $color1;
         &.row-last-item {
           margin-right: 0;
         }
+        &.list-item-1 {
+          border-color: $color1;
+        }
+        &.list-item-2 {
+          border-color: $color2;
+        }
+        &.list-item-3 {
+          border-color: $color3;
+        }
         .item-top {
           flex: 1;
-          background-color: $color3;
+          background-color: $color1;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
           padding: 8px;
+          &.item-top-1 {
+            background-color: $color1;
+          }
+          &.item-top-2 {
+            background-color: $color2;
+          }
+          &.item-top-3 {
+            background-color: $color3;
+          }
           .info-name {
             flex: 1;
             display: flex;
@@ -153,6 +287,10 @@ $color3: #E6A23C;
           // height: 100%;
           -webkit-line-clamp: 2; // 限制元素内部的文本行数。
           text-overflow: ellipsis; // 将超出元素高度的文本内容显示为省略号
+          color: #606266;
+          .item-center-desc {
+            height: 100%;
+          }
         }
         .item-bottom {
           position: relative;
@@ -161,19 +299,50 @@ $color3: #E6A23C;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          border-top: 1px solid #09B28E;
+          border-top: 1px solid $color1;
+          color: $color1;
+          &.item-bottom-1 {
+            border-top: 1px solid $color1;
+            color: $color1;
+          }
+          &.item-bottom-2 {
+            border-top: 1px solid $color2;
+            color: $color2;
+          }
+          &.item-bottom-3 {
+            border-top: 1px solid $color3;
+            color: $color3;
+          }
           .info-status {
             position: absolute;
             bottom: 8px;
             right: 8px;
-            border: 1px solid red;
+            border: 1px solid $color1;
             padding: 8px 12px;
-            color: red;
+            color: $color1;
             border-radius: 4px;
             cursor: pointer;
+            &.info-status-1 {
+              border-color: $color1;
+              color: $color1;
+            }
+            &.info-status-2 {
+              border-color: $color2;
+              color: $color2;
+            }
+            &.info-status-3 {
+              border-color: $color3;
+              color: $color3;
+            }
           }
         }
       }
     }
+}
+.item-tooltip {
+  max-width: 340px;
+  overflow: auto;
+  line-height: 18px;
+  color: #606266;
 }
 </style>

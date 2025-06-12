@@ -60,3 +60,12 @@ export function queryActivitiesApi(params) {
   })
 }
 
+// 实训任务台报名实训活动
+export function enterActivityApi(params) {
+  return request({
+    url: `/training/enterActivity`,
+    method: 'get',
+    params
+  })
+}
+
