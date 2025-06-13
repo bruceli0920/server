@@ -730,13 +730,11 @@ export default {
           for (const key in this.rowData) {
             const unitCodeList = (this.dialogInfo.data?.unitInformationList || []).map(v => v.unitCode)
             if (key === 'unitCodeList') {
-              console.log(this.dialogInfo.data, unitCodeList, 'ooo')
               this.rowData[key] = unitCodeList
             } else {
               this.rowData[key] = this.dialogInfo.data[key]
             }
           }
-          console.log(this.rowData)
           this.setFormEdit()
           this.dialogInfo.fullscreen = true
           this.dialogInfo.dialogVisible = true
@@ -753,6 +751,101 @@ export default {
       const { row } = rowInfo
       this.dialogInfo.title = '活动详情'
       this.dialogInfo.type = 'detail'
+      this.rowFields = [
+        {
+          span: 24,
+          prop: 'trainingName',
+          label: '活动标题',
+          type: 'input',
+          config: {}
+        },
+        {
+          span: 24,
+          prop: 'trainingUnitName',
+          label: '活动单位',
+          type: 'input',
+          config: { readonly: true },
+          disabled: true
+        },
+        {
+          span: 24,
+          prop: 'createName',
+          label: '创建人姓名',
+          type: 'input',
+          config: { readonly: true },
+          disabled: true
+        },
+        {
+          span: 24,
+          prop: 'unitCodeList',
+          label: '活动参与单位',
+          type: 'select',
+          options: this.unitListOptions,
+          config: { filterable: true, clearable: true, multiple: true, collapseTags: true }
+        },
+        {
+          span: 24,
+          prop: 'describes',
+          label: '活动介绍',
+          type: 'textarea',
+          config: {}
+        },
+        {
+          span: 24,
+          prop: 'trainingContexts',
+          label: '活动内容',
+          slotName: 'trainingContext',
+          config: {}
+        },
+        {
+          span: 24,
+          prop: 'expirationTime',
+          label: '报名截止时间',
+          type: 'date',
+          config: {
+            type: 'datetime',
+            format: 'yyyy-MM-dd HH:mm',
+            valueFormat: 'yyyy-MM-dd HH:mm:ss',
+            pickerOptions: { disabledDate: (time) => this.setDisabled(time) }
+          }
+        },
+        {
+          span: 24,
+          prop: 'startTime',
+          label: '活动开始时间',
+          type: 'date',
+          config: {
+            type: 'datetime',
+            valueFormat: 'yyyy-MM-dd HH:mm:ss',
+            format: 'yyyy-MM-dd HH:mm',
+            pickerOptions: { disabledDate: (time) => this.setDisabled(time) }
+          }
+        },
+        {
+          span: 24,
+          prop: 'endTime',
+          label: '活动结束时间',
+          type: 'date',
+          config: {
+            type: 'datetime',
+            valueFormat: 'yyyy-MM-dd HH:mm:ss',
+            format: 'yyyy-MM-dd HH:mm',
+            pickerOptions: { disabledDate: (time) => this.setDisabled(time) }
+          }
+        },
+        {
+          span: 24,
+          prop: 'isTopping',
+          label: '活动置顶',
+          type: 'switch',
+          config: {
+            activeValue: 1,
+            activeText: '是',
+            inactiveValue: 2,
+            inactiveText: '否'
+          }
+        }
+      ]
       if (row.status == 3 && this.rowFields[0].label != '审核失败原因') {
         this.rowFields.unshift({
           span: 24,
@@ -767,7 +860,6 @@ export default {
         this.$set(ele, 'disabled', true)
         if (ele.prop === 'unitCodeList') {
           ele.config.collapseTags = false
-          this.$set(ele, 'disabled', false)
           ele.options = this.unitListOptions
         }
       })
@@ -780,9 +872,7 @@ export default {
             this.rowData[key] = this.dialogInfo.data[key]
           }
           const unitCodeList = (this.dialogInfo.data?.unitInformationList || []).map(v => v.unitCode)
-          console.log(this.dialogInfo.data, unitCodeList, 'ooo')
           this.rowData.unitCodeList = unitCodeList
-          console.log(this.rowData)
           this.setFormDetail()
           this.dialogInfo.fullscreen = true
           this.dialogInfo.dialogVisible = true
