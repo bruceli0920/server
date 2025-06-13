@@ -95,7 +95,8 @@ export default {
           label: '手机号',
           minWidth: '180',
           type: 'input',
-          config: { maxlength: 11 }
+          config: { maxlength: 11 },
+          disabled: true
         }
       ],
       searchData: {

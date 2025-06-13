@@ -345,3 +345,18 @@ export function checkImportAllSceneQuestions(data) {
     data
   })
 }
+// 获取组织单位信息
+export function queryUnitListApi() {
+  return request({
+    url: `/unitInformation/queryUnitList`,
+    method: 'get'
+  })
+}
+// 查询活动详情 localhost:8090/cloud/training/queryActivityById?id=273
+export function queryActivityByIdApi(params) {
+  return request({
+    url: `/training/queryActivityById`,
+    method: 'get',
+    params
+  })
+}

@@ -1,5 +1,5 @@
 <template>
-  <div class="myTask">
+  <div v-loading="pageLoading" class="myTask">
     <div class="search-form">
       <el-button
         size="mini"
@@ -141,7 +141,9 @@ import {
   getTaskList,
   addTask,
   updateTask,
-  deleteTask
+  deleteTask,
+  queryUnitListApi,
+  queryActivityByIdApi
 } from '@/api/task/index.js'
 import { mapGetters } from 'vuex'
 
@@ -242,7 +244,7 @@ export default {
         {
           span: 24,
           prop: 'trainingUnitName',
-          label: '活动单位',
+          label: '活动创建单位',
           type: 'input',
           config: { readonly: true },
           disabled: true
@@ -253,6 +255,15 @@ export default {
           label: '创建人姓名',
           type: 'input',
           config: { readonly: true },
+          disabled: true
+        },
+        {
+          span: 24,
+          prop: 'unitCodeList',
+          label: '活动参与单位',
+          type: 'select',
+          options: this.unitListOptions,
+          config: { filterable: true },
           disabled: true
         },
         {
@@ -323,6 +334,7 @@ export default {
         trainingName: '', // 活动名称
         // trainingUnitCode: '', // 活动创建单位
         trainingUnitName: '', // 活动创建单位
+        unitCodeList: [], // 活动参与单位
         createName: '', // 活动创建人
         describes: '', // 活动介绍
         trainingContexts: '', // 活动内容
@@ -344,6 +356,9 @@ export default {
           { required: true, message: '请选择活动结束时间', trigger: 'change' },
           { validator: this.checkEndTime, trigger: 'change' }
         ],
+        unitCodeList: [
+          { required: true, message: '请选择活动参与单位', trigger: 'blur' }
+        ],
         expirationTime: [
           {
             required: true,
@@ -352,7 +367,9 @@ export default {
           },
           { validator: this.checkExpirationTime, trigger: 'change' }
         ]
-      }
+      },
+      unitListOptions: [],
+      pageLoading: false
     }
   },
   computed: {
@@ -360,13 +377,21 @@ export default {
   },
   mounted() {
     this.initData()
-    // console.log(this, "MMMMMMMMMM", this.$uuid());
   },
   methods: {
     initData() {
+      this.getOptions()
       this.getTableList()
     },
+    getOptions() {
+      queryUnitListApi().then((res) => {
+        this.unitListOptions = (res.data || []).map(v => {
+          return { ...v, value: v.unitCode, label: v.unitName }
+        })
+      })
+    },
     getTableList() {
+      this.pageLoading = true
       const params = {
         flag: '1', // 我的实训活动页面标识 固定值
         roleId: this.nowRoleId || '',
@@ -382,6 +407,8 @@ export default {
         } else {
           this.$message.warning(res.msg)
         }
+      }).finally(() => {
+        this.pageLoading = false
       })
     },
     // 重置操作
@@ -421,6 +448,14 @@ export default {
           type: 'input',
           config: { readonly: true },
           disabled: true
+        },
+        {
+          span: 24,
+          prop: 'unitCodeList',
+          label: '活动参与单位',
+          type: 'select',
+          options: this.unitListOptions,
+          config: { filterable: true, clearable: true, multiple: true, collapseTags: true }
         },
         {
           span: 24,
@@ -490,7 +525,11 @@ export default {
       ]
       this.dialogInfo.data = null
       for (const key in this.rowData) {
-        this.rowData[key] = ''
+        if (key === 'unitCodeList') {
+          this.rowData[key] = []
+        } else {
+          this.rowData[key] = ''
+        }
       }
       this.setFormEdit()
       this.rowData.isTopping = '2' // 默认不置顶
@@ -584,6 +623,7 @@ export default {
     },
     // 修改当前行
     handleRowEdit(rowInfo) {
+      this.pageLoading = true
       const { row } = rowInfo
       this.dialogInfo.title = '修改活动'
       this.dialogInfo.type = 'update'
@@ -610,6 +650,14 @@ export default {
           type: 'input',
           config: { readonly: true },
           disabled: true
+        },
+        {
+          span: 24,
+          prop: 'unitCodeList',
+          label: '活动参与单位',
+          type: 'select',
+          options: this.unitListOptions,
+          config: { filterable: true, clearable: true, multiple: true, collapseTags: true }
         },
         {
           span: 24,
@@ -674,16 +722,34 @@ export default {
           }
         }
       ]
-      this.dialogInfo.data = _.cloneDeep(row)
-      for (const key in this.rowData) {
-        this.rowData[key] = this.dialogInfo.data[key]
-      }
-      this.setFormEdit()
-      this.dialogInfo.fullscreen = true
-      this.dialogInfo.dialogVisible = true
+      queryActivityByIdApi({ id: row.id }).then(res => {
+        if (res.code === 200) {
+          const trainingUnitObj = this.unitListOptions.find(v => v.value === res.data.trainingUnitCode)
+          res.data.trainingUnitName = trainingUnitObj ? trainingUnitObj.label : ''
+          this.dialogInfo.data = _.cloneDeep(res.data)
+          for (const key in this.rowData) {
+            const unitCodeList = (this.dialogInfo.data?.unitInformationList || []).map(v => v.unitCode)
+            if (key === 'unitCodeList') {
+              console.log(this.dialogInfo.data, unitCodeList, 'ooo')
+              this.rowData[key] = unitCodeList
+            } else {
+              this.rowData[key] = this.dialogInfo.data[key]
+            }
+          }
+          console.log(this.rowData)
+          this.setFormEdit()
+          this.dialogInfo.fullscreen = true
+          this.dialogInfo.dialogVisible = true
+        } else {
+          this.$message.error(res.msg)
+        }
+      }).finally(() => {
+        this.pageLoading = false
+      })
     },
     // 查看当前活动详情
-    handleRowDetail(rowInfo) {
+    async handleRowDetail(rowInfo) {
+      this.pageLoading = true
       const { row } = rowInfo
       this.dialogInfo.title = '活动详情'
       this.dialogInfo.type = 'detail'
@@ -699,14 +765,33 @@ export default {
       }
       this.rowFields.forEach((ele) => {
         this.$set(ele, 'disabled', true)
+        if (ele.prop === 'unitCodeList') {
+          ele.config.collapseTags = false
+          this.$set(ele, 'disabled', false)
+          ele.options = this.unitListOptions
+        }
       })
-      this.dialogInfo.data = _.cloneDeep(row)
-      for (const key in this.rowData) {
-        this.rowData[key] = this.dialogInfo.data[key]
-      }
-      this.setFormDetail()
-      this.dialogInfo.fullscreen = true
-      this.dialogInfo.dialogVisible = true
+      queryActivityByIdApi({ id: row.id }).then(res => {
+        if (res.code === 200) {
+          const trainingUnitObj = this.unitListOptions.find(v => v.value === res.data.trainingUnitCode)
+          res.data.trainingUnitName = trainingUnitObj ? trainingUnitObj.label : ''
+          this.dialogInfo.data = _.cloneDeep(res.data)
+          for (const key in this.rowData) {
+            this.rowData[key] = this.dialogInfo.data[key]
+          }
+          const unitCodeList = (this.dialogInfo.data?.unitInformationList || []).map(v => v.unitCode)
+          console.log(this.dialogInfo.data, unitCodeList, 'ooo')
+          this.rowData.unitCodeList = unitCodeList
+          console.log(this.rowData)
+          this.setFormDetail()
+          this.dialogInfo.fullscreen = true
+          this.dialogInfo.dialogVisible = true
+        } else {
+          this.$message.error(res.msg)
+        }
+      }).finally(() => {
+        this.pageLoading = false
+      })
     },
     setFormEdit() {
       this.rowFields.forEach((v) => {
@@ -862,6 +947,9 @@ export default {
 }
 ::v-deep .el-table th.el-table__cell.is-leaf {
     border-right: 1px solid #EBEEF5;
+}
+::v-deep .el-select {
+  width: 100%;
 }
 </style>
 
