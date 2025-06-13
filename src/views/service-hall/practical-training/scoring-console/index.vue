@@ -187,7 +187,8 @@ export default {
   },
   methods: {
     handleBack() {
-      this.$router.push("/sxfwdt/wdsx/sxpftlist");
+      // this.$router.push("/sxfwdt/wdsx/sxpftlist");
+      this.$router.go(-1);
     },
     async initData() {
       // const _tableData = await this.getTableList();
