@@ -172,6 +172,12 @@
       width="30%"
       center
     >
+      <template #title>
+        <div class="login-title">
+          <div class="login-title-item" :class="{isActived: loginType === '1'}" @click="changeLoginType('1')">账号登录</div>
+          <div class="login-title-item item-sign" :class="{isActived: loginType === '2'}" @click="changeLoginType('2')">考号登录</div>
+        </div>
+      </template>
       <el-form
         ref="loginForm"
         :model="loginForm"
@@ -180,7 +186,7 @@
         auto-complete="off"
         label-position="left"
       >
-        <el-form-item prop="account" label="账号" style="margin-top: 10px">
+        <el-form-item prop="account" :label="accountLabel" style="margin-top: 10px">
           <el-input
             v-model="loginForm.account"
             tabindex="1"
@@ -296,7 +302,8 @@ export default {
       },
       passwordType: 'password',
       loading: false,
-      visiblePopover: false
+      visiblePopover: false,
+      loginType: '1'
     }
   },
   computed: {
@@ -317,6 +324,9 @@ export default {
     nowRole() {
       const a = this.roles?.find((item) => item.id == this.nowRoleId)
       return a?.roleName || '--'
+    },
+    accountLabel() {
+      return this.loginType === '1' ? '账号' : '考号'
     }
   },
   watch: {
@@ -504,6 +514,7 @@ export default {
         params.account = data.account
         params.password = data.password
       }
+      params.loginType = this.loginType
       try {
         const res = await login(params)
         this.$message({
@@ -671,6 +682,12 @@ export default {
         clearTimeout(this.timer)
         this.timer = null
       }
+    },
+    changeLoginType(type) {
+      this.loginType = type
+      if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
+      if (type === '1') {}
+      if (type === '2') {}
     }
   }
 }
@@ -900,6 +917,33 @@ export default {
     height: 30px;
     margin-top: 5px;
     color: #c0c4cc;
+  }
+}
+.login-title {
+  display: flex;
+  align-items: center;
+  .login-title-item {
+    position: relative;
+    margin-right: 24px;
+    cursor: pointer;
+    &:hover {
+      color: #38cfaf;
+    }
+    &.isActived {
+      color: #38cfaf;
+    }
+  }
+  .item-sign {
+    &::before {
+      position: absolute;
+      left: -12px;
+      top: 1px;
+      content: ' ';
+      height: 16px;
+      width: 2px;
+      border-radius: 2px;
+      background-color: #38cfaf;
+    }
   }
 }
 </style>
