@@ -174,8 +174,8 @@
     >
       <template #title>
         <div class="login-title">
-          <div class="login-title-item" :class="{isActived: loginType === '1'}" @click="changeLoginType('1')">账号登录</div>
-          <div class="login-title-item item-sign" :class="{isActived: loginType === '2'}" @click="changeLoginType('2')">考号登录</div>
+          <div class="login-title-item" :class="{isActived: loginType === 2}" @click="changeLoginType(2)">账号登录</div>
+          <div class="login-title-item item-sign" :class="{isActived: loginType === 1}" @click="changeLoginType(1)">考号登录</div>
         </div>
       </template>
       <el-form
@@ -303,7 +303,7 @@ export default {
       passwordType: 'password',
       loading: false,
       visiblePopover: false,
-      loginType: '1'
+      loginType: 2
     }
   },
   computed: {
@@ -326,7 +326,7 @@ export default {
       return a?.roleName || '--'
     },
     accountLabel() {
-      return this.loginType === '1' ? '账号' : '考号'
+      return this.loginType === 1 ? '考号' : '账号'
     }
   },
   watch: {
@@ -686,8 +686,10 @@ export default {
     changeLoginType(type) {
       this.loginType = type
       if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
-      if (type === '1') {}
-      if (type === '2') {}
+      // 考号登录
+      if (type === 1) {}
+      // 账号登录
+      if (type === 2) {}
     }
   }
 }
