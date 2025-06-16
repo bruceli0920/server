@@ -20,6 +20,7 @@ const whiteList = [
 ]
 
 router.beforeEach(async(to, from, next) => {
+  debugger
   const isLogin = !!`${store?.state?.user?.userId ?? ''}`
   NProgress.start()
   // set page title
@@ -29,6 +30,9 @@ router.beforeEach(async(to, from, next) => {
     store.dispatch('permission/setRefreshStatus')
     store.dispatch('permission/setDynamicRouting', store?.getters?.currentMenus || [])
     return next(to.redirectedFrom)
+  }
+  if (to.path === '/404') {
+    next('/')
   }
   if (whiteList.findIndex(v => v === to.path) !== -1) {
     return next()

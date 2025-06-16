@@ -18,9 +18,9 @@ export default {
 
     if (icon) {
       if (icon.includes('el-icon')) {
-        vnodes.push(<i class={[icon, 'sub-el-icon']} />)
+        vnodes.push(<i title={title}><i class={[icon, 'sub-el-icon']} /></i>)
       } else {
-        vnodes.push(<svg-icon icon-class={icon}/>)
+        vnodes.push(<i title={title}><svg-icon icon-class={icon}/></i>)
       }
     }
 

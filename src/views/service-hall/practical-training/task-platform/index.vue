@@ -1,27 +1,30 @@
 <template>
   <div v-loading="loading" class="task-platform">
     <div class="list-main">
-      <div v-for="item,index in lists" :key="item.id" class="list-item" :class="[(index + 1) % 5 === 0 ? 'row-last-item' : '', `list-item-${item.trainingState || 1}`]">
-        <div class="item-top" :class="[`item-top-${item.trainingState || 1}`]">
-          <div class="info-name">{{ item.trainingName || '--' }}</div>
-          <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime) }}</div>
+      <template v-if="lists && lists.length">
+        <div v-for="item,index in lists" :key="item.id" class="list-item" :class="[(index + 1) % 5 === 0 ? 'row-last-item' : '', `list-item-${item.trainingState || 1}`]">
+          <div class="item-top" :class="[`item-top-${item.trainingState || 1}`]">
+            <div class="info-name">{{ item.trainingName || '--' }}</div>
+            <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime) }}</div>
+          </div>
+          <div class="item-center">
+            <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
+              <template #content>
+                <div class="item-tooltip">
+                  活活动介：{{ item.describes || '--' }}
+                </div>
+              </template>
+              <div class="item-center-desc">活活动介：{{ item.describes || '--' }}</div>
+            </el-tooltip>
+          </div>
+          <div class="item-bottom" :class="[`item-bottom-${item.trainingState || 1}`]">
+            <div>组织单位：{{ item.unitName || '--' }}</div>
+            <div>截止时间：{{ setDate(item.expirationTime) }}</div>
+            <div class="info-status" :class="[`info-status-${item.trainingState || 1}`]" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
+          </div>
         </div>
-        <div class="item-center">
-          <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
-            <template #content>
-              <div class="item-tooltip">
-                活活动介：{{ item.describes || '--' }}
-              </div>
-            </template>
-            <div class="item-center-desc">活活动介：{{ item.describes || '--' }}</div>
-          </el-tooltip>
-        </div>
-        <div class="item-bottom" :class="[`item-bottom-${item.trainingState || 1}`]">
-          <div>组织单位：{{ item.unitName || '--' }}</div>
-          <div>截止时间：{{ setDate(item.expirationTime) }}</div>
-          <div class="info-status" :class="[`info-status-${item.trainingState || 1}`]" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
-        </div>
-      </div>
+      </template>
+      <div v-else class="list-empty">暂无数据</div>
     </div>
     <el-dialog
       v-if="visibleSignUp"
@@ -337,6 +340,12 @@ $color3: #E6A23C;
             }
           }
         }
+      }
+      .list-empty {
+        height: 260px;
+        line-height: 260px;
+        text-align: center;
+        color: #606266;
       }
     }
 }

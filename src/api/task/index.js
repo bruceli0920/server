@@ -360,3 +360,12 @@ export function queryActivityByIdApi(params) {
     params
   })
 }
+
+// 查询活动详情 trainees/generate
+export function generateApi(data) {
+  return request({
+    url: `/trainees/generate`,
+    method: 'post',
+    data
+  })
+}

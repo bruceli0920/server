@@ -30,6 +30,7 @@
             <el-button type="primary" @click="handleBatchAdd">批量导入</el-button>
             <el-button type="primary" @click="handleExport">导出人员</el-button>
             <el-button type="primary" @click="handleReview">审核</el-button>
+            <el-button type="primary" @click="createExamNumber">生成考号</el-button>
             <el-button type="primary" @click="handleDelete">驳 回</el-button>
           </div>
         </div>
@@ -85,6 +86,7 @@
               v-model="searchData.userName"
               :fetch-suggestions="querySearchUser"
               @select="handleAutocompleteSelect"
+              @change="handleAutocompleteChange"
             />
           </el-form-item>
         </template>
@@ -142,7 +144,8 @@ import {
   activityPersonnelTemplate,
   batchAddActivityPersonnel,
   selectTraineesFormUser,
-  activityPersonnelExport
+  activityPersonnelExport,
+  generateApi
 } from '@/api/task'
 import _ from 'lodash'
 
@@ -189,16 +192,17 @@ export default {
       ],
       tableFileds: [
         // { prop: 'id', label: 'ID', columnConfig: {}},
-        { prop: 'userUnit', label: '单位名称', columnConfig: {}},
-        { prop: 'userName', label: '姓名', columnConfig: {}},
-        { prop: 'account', label: '账号', columnConfig: {}},
-        { prop: 'userPhone', label: '手机号码', columnConfig: {}},
-        { prop: 'isJudge', label: '是否评委', columnConfig: {}, slotName: 'isJudge' },
-        { prop: 'userStatusName', label: '审核状态', columnConfig: {}},
+        { prop: 'userUnit', label: '单位名称', columnConfig: { minWidth: '300' }},
+        { prop: 'userName', label: '姓名', columnConfig: { width: '200' }},
+        { prop: 'account', label: '账号', columnConfig: { width: '240' }},
+        { prop: 'examNumber', label: '考号', columnConfig: { width: '260' }},
+        { prop: 'userPhone', label: '手机号码', columnConfig: { width: '200' }},
+        { prop: 'isJudge', label: '是否评委', columnConfig: { width: '140' }, slotName: 'isJudge' },
+        { prop: 'userStatusName', label: '审核状态', columnConfig: { width: '140' }},
         {
           prop: '',
           label: '操作',
-          columnConfig: { width: '100px' },
+          columnConfig: { width: '120px' },
           slotName: 'btnSlot'
         }
       ],
@@ -361,6 +365,7 @@ export default {
       this.searchFields.forEach((v) => {
         this.$set(v.config, 'readonly', false)
       })
+      this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur'] }]
       this.dialogInfo.dialogFormVisible = true
     },
     handleUpdate(scoped) {
@@ -439,7 +444,7 @@ export default {
         userIds.push(item.id)
       })
       api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogFormVisible = false
 
@@ -484,7 +489,7 @@ export default {
         fileParams.append('file', item.raw)
       })
       batchAddActivityPersonnel(fileParams).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogFormVisible = false
           this.initData()
@@ -512,7 +517,7 @@ export default {
       this.info.auditor = this.userName
       this.info.traineesList = this.selectionData.map((v) => v.id).join(',')
       api.approveTraineesList(this.info).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.initData()
           //  this.$router.go(-1)
@@ -557,15 +562,52 @@ export default {
     handleAutocompleteSelect(data) {
       this.searchData.userPhone = data.phone || ''
       this.searchData.account = data.account || ''
+      this.searchFields.forEach((v) => {
+        if (v.prop === 'userPhone' || v.prop === 'account') {
+          this.$set(v.config, 'readonly', true)
+          this.$refs.systemForm?.clearValidate(v.prop)
+        } else {
+          this.$set(v.config, 'readonly', false)
+        }
+      })
+      this.rules.userPhone = []
     },
     userUnitChange(val) {
       selectTraineesFormUser({ unitId: val, name: '', isJudge: this.searchData?.isJudge || 0 }).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.selectUnitUserList = res.data || []
         } else {
           this.$message.error(res.msg)
         }
       })
+    },
+    // 创建考号
+    createExamNumber() {
+      if (!this.selectionData.length) {
+        return this.$message.warning('请选择人员')
+      }
+      const userIdList = this.selectionData.filter(v => v.userStatus === 0).map(v => v.userId || '')
+      const data = {
+        trainingId: this.$route.query?.trainingId || '',
+        userIdList
+      }
+      generateApi(data).then(res => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+          this.initData()
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    handleAutocompleteChange(value) {
+      console.log(value)
+      this.searchData.userPhone = ''
+      this.searchData.account = ''
+      this.searchFields.forEach((v) => {
+        this.$set(v.config, 'readonly', false)
+      })
+      this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur'] }]
     }
   }
 }
