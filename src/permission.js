@@ -20,7 +20,6 @@ const whiteList = [
 ]
 
 router.beforeEach(async(to, from, next) => {
-  debugger
   const isLogin = !!`${store?.state?.user?.userId ?? ''}`
   NProgress.start()
   // set page title

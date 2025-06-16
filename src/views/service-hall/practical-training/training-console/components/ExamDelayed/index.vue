@@ -160,7 +160,6 @@ export default {
       console.log(this.timeValue)
       this.tableData.forEach(t => {
         const selectItem = this.selection.find(v => v.id === t.id)
-        debugger
         if (selectItem) {
           const value = Number(this.timeValue)
           if (value > 0) {
