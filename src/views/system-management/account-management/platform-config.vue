@@ -10,7 +10,6 @@
     <div class="table-info">
       <ex-table
         row-type=" "
-        :dispaly-row-number="true"
         :dispaly-row-number="false"
         :column-config="columnConfig"
         :table-fileds="tableFileds"
@@ -108,6 +107,8 @@ export default {
       if (code === 200) {
         this.total = data.total
         this.tableData = data.list
+      } else {
+        this.$message.error(msg)
       }
     },
     handlePageChange() {
