@@ -1,5 +1,5 @@
 <template>
-  <el-dialog append-to-body title="观赛台详情" :fullscreen="true" :visible.sync="dialogVisible" custom-class="court-detail" center :show-close="false" @close="handleClose">
+  <el-dialog append-to-body title="观赛台详情" :fullscreen="true" :modal="false" :visible.sync="dialogVisible" custom-class="court-detail" center :show-close="false" @close="handleClose">
     <template #title>
       <div class="dialog-title">
         <div class="custom-title">{{ data.trainingName }}</div>
@@ -879,11 +879,5 @@ export default {
         font-size: 18px;
         cursor: pointer;
     }
-}
-</style>
-
-<style lang="scss">
-.v-modal {
-  background-color: transparent;
 }
 </style>

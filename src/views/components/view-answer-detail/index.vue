@@ -1,5 +1,5 @@
 <template>
-  <el-dialog append-to-body title="答题详情" :fullscreen="true" :visible.sync="dialogVisible" custom-class="answer-detail" center :show-close="false" @close="handleClose">
+  <el-dialog append-to-body title="答题详情" :fullscreen="true" :modal="false" :visible.sync="dialogVisible" custom-class="answer-detail" center :show-close="false" @close="handleClose">
     <template #title>
       <div class="dialog-title">
         <div class="custom-title">{{ data.trainingName }}</div>
@@ -327,12 +327,6 @@ export default {
     border-color: #ffffff;
 }
 ::v-deep .el-loading-mask {
-  background-color: transparent;
-}
-</style>
-
-<style lang="scss">
-.v-modal {
   background-color: transparent;
 }
 </style>
