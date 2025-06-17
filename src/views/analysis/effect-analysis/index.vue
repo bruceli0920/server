@@ -259,10 +259,10 @@ export default {
           // 课题实验类别分布
           const total = (res?.data?.topicCategoryDistributionVoList || []).reduce((sum, item) => sum + Number(item.ratio), 0);
           (res?.data?.topicCategoryDistributionVoList || []).forEach(v => {
-            if (v.type == 1) {
+            if (Number(v.type) === 1) {
               this.chartOptionsTopicCategory.operationValue = (Number(v.ratio) * 100 / total).toFixed(2) + '%' // 运营占比
             }
-            if (v.type == 2) {
+            if (Number(v.type) === 2) {
               this.chartOptionsTopicCategory.devopsValue = (Number(v.ratio) * 100 / total).toFixed(2) + '%' // 运维占比
             }
           })
@@ -272,7 +272,7 @@ export default {
       })
       // 获取活动列表
       getEffectivenessTrainings().then(async res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.dropdownOptions = (res.data || []).map(v => {
             return { value: v.trainingId, label: v.trainingName }
           })
@@ -284,7 +284,7 @@ export default {
     initTableInfo() {
       this.tableLoading = true
       getEffectivenessTrainingDetail({ trainingId: this.activityValue, topicId: '' }).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.tableInfo = res.data
           // this.chartOptionsScore = _.cloneDeep(this.chartOptions)
           // this.chartOptionsScore.series[0].data = (res?.data?.scoreDistributionVos || []).map(v => {
@@ -299,7 +299,7 @@ export default {
     initChartInfo() {
       this.chartLoading = true
       getEffectivenessTrainingDetail({ trainingId: this.activityValue, topicId: this.topicValue }).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           // this.tableInfo = res.data
           this.chartOptionsScore = _.cloneDeep(this.chartOptions)
           this.chartOptionsScore.series[0].data = (res?.data?.scoreDistributionVos || []).map(v => {

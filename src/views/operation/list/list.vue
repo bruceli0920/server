@@ -1,9 +1,9 @@
 <template>
   <div style="height: 100%">
-    <div class="list-panel" v-if="flag">
+    <div v-if="flag" class="list-panel">
       <!-- <div class="title">福建省公司比武活动：</div> -->
       <div class="list-content" :class="{ center: list && list.length > 2 }">
-        <div class="item-list" v-for="(item, index) in list" :key="index">
+        <div v-for="(item, index) in list" :key="index" class="item-list">
           <div class="title" :title="item.name">{{ item.name }}</div>
           <div class="content">{{ item.introduction }}</div>
           <el-button
@@ -11,113 +11,110 @@
             tclass="button-append"
             type="primary"
             plain
-            >下载实验报告</el-button
-          >
+          >下载实验报告</el-button>
           <el-button
             v-else
             tclass="button-append"
             type="primary"
             plain
             @click="goIn(item)"
-            >个人实验操作</el-button
-          >
+          >个人实验操作</el-button>
         </div>
       </div>
       <base-pagination
         slot="footer"
+        :total="total"
         @changePage="changePage"
         @changeSize="changeSize"
-        :total="total"
-      ></base-pagination>
+      />
     </div>
     <consoleIndex
       v-else
-      :itemDetail="itemDetail"
+      :item-detail="itemDetail"
       @changeFlag="changeFlag"
-    ></consoleIndex>
+    />
   </div>
 </template>
 
-
 <script>
-import basePagination from "@/components/basePagination/basePagination";
-import consoleIndex from "../list/consoleIndex.vue";
-import api from "@/api/list";
+import basePagination from '@/components/basePagination/basePagination'
+import consoleIndex from '../list/consoleIndex.vue'
+import api from '@/api/list'
 import { mapGetters } from 'vuex'
 
 export default {
-  name: "list",
+  name: 'List',
   components: {
     basePagination,
-    consoleIndex,
+    consoleIndex
   },
   data() {
     return {
       flag: true,
-      value: "",
+      value: '',
       list: [],
       params: {
         pageNum: 1,
-        userId: 1,
+        userId: 1
       },
-      total: 0, //总条数
+      total: 0, // 总条数
       itemDetail: {},
-      envOptions: [],
-    };
+      envOptions: []
+    }
   },
 
   computed: {
-    ...mapGetters(['userId']),
+    ...mapGetters(['userId'])
   },
 
   created() {
     this.params.userId = this.userId
-    this.pageTOpContent();
-    this.queryAllByCode();
+    this.pageTOpContent()
+    this.queryAllByCode()
   },
 
   methods: {
     async queryAllByCode() {
-      const { code, data } = await api.queryAllByCode("environment_type");
-      if (code == 200) {
-        this.envOptions = data;
+      const { code, data } = await api.queryAllByCode('environment_type')
+      if (code === 200) {
+        this.envOptions = data
       }
     },
     async pageTOpContent() {
-      const { code, data } = await api.pageTOpContent(this.params);
-      if (code == 200) {
-        this.list = data.list;
-        this.total = data.total;
+      const { code, data } = await api.pageTOpContent(this.params)
+      if (code === 200) {
+        this.list = data.list
+        this.total = data.total
       }
     },
-    //每页展示的条数
+    // 每页展示的条数
     changePage(page) {
-      this.formData.pagination.currentPage = page;
-      this.pageTOpContent();
+      this.formData.pagination.currentPage = page
+      this.pageTOpContent()
     },
 
-    //修改页数
+    // 修改页数
     changeSize(size) {
-      this.params.pageNum = size;
-      this.pageTOpContent();
+      this.params.pageNum = size
+      this.pageTOpContent()
     },
     goIn(item) {
-      this.itemDetail = item;
+      this.itemDetail = item
       if (this.itemDetail.envId) {
         this.envOptions.forEach((ele) => {
           if ((ele.code = this.itemDetail.envId)) {
-            this.itemDetail.operationType = ele.name;
+            this.itemDetail.operationType = ele.name
           }
-        });
-        this.flag = !this.flag;
+        })
+        this.flag = !this.flag
       }
     },
     changeFlag() {
-      this.flag = !this.flag;
-      this.pageTOpContent();
-    },
-  },
-};
+      this.flag = !this.flag
+      this.pageTOpContent()
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

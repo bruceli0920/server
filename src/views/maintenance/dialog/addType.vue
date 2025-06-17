@@ -165,7 +165,7 @@ export default {
     // 新增题目
     async insertTopic() {
       const { code, msg } = await api.addMaintenanceType(this.form)
-      if (code == 200) {
+      if (code === 200) {
         this.$message.success(msg)
         this.closeDialog()
       } else {

@@ -41,23 +41,23 @@
         </el-form-item>
         <el-form-item label="日期：" prop="date1">
           <el-date-picker
-            v-model="ruleForm.date1"
             :key="ruleForm.date1"
+            v-model="ruleForm.date1"
             type="datetimerange"
             range-separator="至"
             start-placeholder="开始日期"
             end-placeholder="结束日期"
             format="yyyy-MM-dd HH:mm:ss"
             value-format="yyyy-MM-dd HH:mm:ss"
-            @change="hanelChange(ruleForm.date1)"
             :picker-options="pickerOptions"
+            @change="hanelChange(ruleForm.date1)"
           />
         </el-form-item>
         <div class="steps">
           <el-steps :active="activeIndex" align-center>
-            <el-step title="选择试题"></el-step>
-            <el-step title="选择演练人员"></el-step>
-            <el-step title="选择评委"></el-step>
+            <el-step title="选择试题" />
+            <el-step title="选择演练人员" />
+            <el-step title="选择评委" />
           </el-steps>
         </div>
 
@@ -67,9 +67,9 @@
           >
             <el-row>
               <el-form-item
+                v-if="activeIndex == 2"
                 label="是否指定演练人员："
                 label-width="150px"
-                v-if="activeIndex == 2"
               >
                 <el-switch
                   v-model="ruleForm.havPlayer"
@@ -82,9 +82,9 @@
             </el-row>
             <el-row>
               <el-form-item
+                v-if="activeIndex == 3"
                 label="是否需要评委："
                 label-width="150px"
-                v-if="activeIndex == 3"
               >
                 <el-switch
                   v-model="ruleForm.havJudge"
@@ -149,15 +149,14 @@
                         v-else
                         type="primary"
                         @click="(e) => addPeople(e, item)"
-                        >添加</el-button
-                      >
+                      >添加</el-button>
                     </el-form-item>
                   </el-col>
                   <el-col :span="4" style="text-align: center">
                     <i
+                      v-if="activeIndex == 1"
                       class="el-icon-delete"
                       @click="handleDelete(index)"
-                      v-if="activeIndex == 1"
                     />
                     <i
                       v-if="index == 0 && activeIndex == 1"
@@ -178,9 +177,11 @@
                       }"
                     >
                       <div v-if="item.judgeNames">{{ item.judgeNames }}</div>
-                      <el-button v-else type="primary" @click="addJudge(item)"
-                        >添加</el-button
-                      >
+                      <el-button
+                        v-else
+                        type="primary"
+                        @click="addJudge(item)"
+                      >添加</el-button>
                     </el-form-item>
                   </el-col>
                   <el-col :span="6" style="margin-top: 20px">
@@ -224,23 +225,20 @@
         </el-form-item>
         <div style="margin-top: 20px; text-align: center">
           <el-button
+            v-if="activeIndex > 1"
             type="primary"
             @click="up(activeIndex)"
-            v-if="activeIndex > 1"
-            >上一步</el-button
-          >
+          >上一步</el-button>
           <el-button
+            v-if="activeIndex <= 2"
             type="primary"
             @click="next(activeIndex)"
-            v-if="activeIndex <= 2"
-            >下一步</el-button
-          >
+          >下一步</el-button>
           <el-button
             v-if="activeIndex == 3"
             type="primary"
             @click="submitForm('ruleForm')"
-            >确定</el-button
-          >
+          >确定</el-button>
         </div>
       </el-form>
     </main-layout>
@@ -264,17 +262,17 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import mainLayout from "@/components/mainLayout/mainLayout.vue";
-import AddJudge from "./dialog/addJudge.vue";
-import AddPeople from "./dialog/addPeople.vue";
-import api from "@/api/console";
+import { mapGetters } from 'vuex'
+import mainLayout from '@/components/mainLayout/mainLayout.vue'
+import AddJudge from './dialog/addJudge.vue'
+import AddPeople from './dialog/addPeople.vue'
+import api from '@/api/console'
 export default {
   components: { mainLayout, AddJudge, AddPeople },
-  props: ["detail"],
+  props: ['detail'],
   data() {
     return {
-      activeIndex: 1, //步骤进展变量
+      activeIndex: 1, // 步骤进展变量
       dialogVisible: false,
       dialogPeople: false,
       envOptions: [],
@@ -283,10 +281,10 @@ export default {
       itemDetail: null,
       savePepleList: [],
       savePepleIdList: [],
-      activeTab: "阿里云",
+      activeTab: '阿里云',
       ruleForm: {
         creatorName: null,
-        name: "", // 比武试题
+        name: '', // 比武试题
         cloudType: 1, // 平台（1阿里云 2华为云）
         envId: null, // 环境
         totalScore: null,
@@ -308,95 +306,95 @@ export default {
         opeContentName: null,
         savePepleIdList: [],
         savePepleList: [],
-        date1: [],
+        date1: []
       },
       pickerOptions: {
         disabledDate(time) {
-          return time.getTime() < Date.now() - 8.64e7;
-        },
+          return time.getTime() < Date.now() - 8.64e7
+        }
       },
 
       isListed: 1, // 1已上线 0 下线
       rules: {
         name: [
-          { required: true, message: "请输入比武试题名称", trigger: "blur" },
+          { required: true, message: '请输入比武试题名称', trigger: 'blur' }
         ],
-        envId: [{ required: true, message: "请选择环境", trigger: "change" }],
+        envId: [{ required: true, message: '请选择环境', trigger: 'change' }],
         date1: [
           {
             required: true,
-            message: "请选择日期",
-            trigger: "blur",
-          },
-        ],
-      },
-    };
+            message: '请选择日期',
+            trigger: 'blur'
+          }
+        ]
+      }
+    }
   },
   computed: {
-    ...mapGetters(["sidebar", "userName"]),
+    ...mapGetters(['sidebar', 'userName'])
   },
   watch: {
     userName: {
       handler() {
-        return (this.ruleForm.creatorName = this.userName);
+        return (this.ruleForm.creatorName = this.userName)
       },
-      immediate: true,
+      immediate: true
     },
-    "ruleForm.havPlayer": {
+    'ruleForm.havPlayer': {
       handler(nVal) {
         if (nVal == 1) {
-          this.ruleForm.savePepleIdList = [];
-          this.ruleForm.savePepleList = [];
-          this.ruleForm.playerIds = null;
-          this.ruleForm.players = null;
+          this.ruleForm.savePepleIdList = []
+          this.ruleForm.savePepleList = []
+          this.ruleForm.playerIds = null
+          this.ruleForm.players = null
         } else {
           this.ruleForm.opeScenesList.forEach((v) => {
-            v.savePepleIdList = [];
-            v.savePepleList = [];
-            v.playerIds = null;
-            v.players = null;
-          });
+            v.savePepleIdList = []
+            v.savePepleList = []
+            v.playerIds = null
+            v.players = null
+          })
         }
       },
-      deep: true,
+      deep: true
     },
-    "ruleForm.havJudge": {
+    'ruleForm.havJudge': {
       handler(nVal) {
         if (nVal == 2) {
           this.ruleForm.opeScenesList.forEach((v) => {
-            v.judgeNames = null;
-            v.judgeIds = null;
-          });
+            v.judgeNames = null
+            v.judgeIds = null
+          })
         }
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   mounted() {
-    this.queryAllByCode();
-    this.findAllListTOpeContent();
+    this.queryAllByCode()
+    this.findAllListTOpeContent()
     if (this.detail && this.detail.id) {
-      this.flag = false;
-      this.ruleForm = this.detail;
-      this.ruleForm.date1 = new Array();
-      this.$set(this.ruleForm.date1, 0, this.ruleForm.beginTime);
-      this.$set(this.ruleForm.date1, 1, this.ruleForm.endTime);
+      this.flag = false
+      this.ruleForm = this.detail
+      this.ruleForm.date1 = new Array()
+      this.$set(this.ruleForm.date1, 0, this.ruleForm.beginTime)
+      this.$set(this.ruleForm.date1, 1, this.ruleForm.endTime)
     }
   },
   methods: {
     async queryAllByCode() {
-      const { code, data } = await api.queryAllByCode("environment_type");
-      if (code == 200) {
-        this.envOptions = data;
+      const { code, data } = await api.queryAllByCode('environment_type')
+      if (code === 200) {
+        this.envOptions = data
       }
     },
     // 查询科目
     async findAllListTOpeContent() {
       const { code, data } = await api.findAllListTOpeContent({
-        isListed: this.isListed,
-      });
-      if (code == 200) {
-        this.opeContentOptions = data;
+        isListed: this.isListed
+      })
+      if (code === 200) {
+        this.opeContentOptions = data
       }
     },
     // 提交
@@ -404,158 +402,158 @@ export default {
       this.ruleForm.opeScenesList.forEach((ele) => {
         this.opeContentOptions.forEach((el) => {
           if (ele.opeContentId == el.id) {
-            ele.opeContentName = el.name;
+            ele.opeContentName = el.name
           }
-        });
-      });
-      const { savePepleList, savePepleIdList, ...data } = this.ruleForm;
-      const { code, msg } = await api.saveTOpeActivityp(data);
-      if (code == 200) {
-        this.$message.success(msg);
-        this.$emit("changeDialogVisible");
+        })
+      })
+      const { savePepleList, savePepleIdList, ...data } = this.ruleForm
+      const { code, msg } = await api.saveTOpeActivityp(data)
+      if (code === 200) {
+        this.$message.success(msg)
+        this.$emit('changeDialogVisible')
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     submitForm(formName) {
-      let flag01 = false;
-      let flag02 = true;
-      const opeScenesFormNodes = this.$refs.opeScenesForm;
+      let flag01 = false
+      let flag02 = true
+      const opeScenesFormNodes = this.$refs.opeScenesForm
       this.$refs[formName].validate((valid) => {
-        if (valid) flag01 = true;
-      });
-      if (!flag01) return false;
+        if (valid) flag01 = true
+      })
+      if (!flag01) return false
       if (opeScenesFormNodes) {
         for (let i = 0, len = opeScenesFormNodes.length; i < len; i++) {
           opeScenesFormNodes[i].validate((valid) => {
-            if (!valid) flag02 = false;
-          });
-          if (!flag02) return;
+            if (!valid) flag02 = false
+          })
+          if (!flag02) return
         }
       }
-      this.saveTOpeActivityp();
+      this.saveTOpeActivityp()
     },
     resetForm(formName) {
-      this.$refs[formName].resetFields();
+      this.$refs[formName].resetFields()
     },
     hanelChange(val) {
       if (val) {
-        this.ruleForm.beginTime = val[0];
-        this.ruleForm.endTime = val[1];
+        this.ruleForm.beginTime = val[0]
+        this.ruleForm.endTime = val[1]
       }
     },
     handleDelete(index) {
-      this.ruleForm.opeScenesList.splice(index, 1);
+      this.ruleForm.opeScenesList.splice(index, 1)
     },
     handleAdd() {
       this.ruleForm.opeScenesList.push({
-        opeContentId: "",
+        opeContentId: '',
         opeContentName: null,
         judgeIds: null,
-        judgeNames: "",
+        judgeNames: '',
         highestScore: null,
         playerIds: null, // 演练人
         players: null, // 演练人名
         savePepleIdList: [],
-        savePepleList: [],
-      });
+        savePepleList: []
+      })
     },
     addJudge(val) {
-      this.itemDetail = val;
+      this.itemDetail = val
       if (this.itemDetail.opeContentId) {
-        this.dialogVisible = !this.dialogVisible;
+        this.dialogVisible = !this.dialogVisible
       } else {
-        this.$message.error("请选择科目！");
+        this.$message.error('请选择科目！')
       }
     },
     closeDialog(val) {
       this.ruleForm.opeScenesList.forEach((ele) => {
         if (ele.opeContentId == val.opeContentId) {
-          ele.judgeNames = val.judgeNames.join(",");
-          ele.judgeIds = val.judgeIds.join(",");
+          ele.judgeNames = val.judgeNames.join(',')
+          ele.judgeIds = val.judgeIds.join(',')
         }
-      });
-      this.dialogVisible = !this.dialogVisible;
+      })
+      this.dialogVisible = !this.dialogVisible
     },
     addPeople(e, val) {
       if (val) {
-        this.itemDetail = val;
+        this.itemDetail = val
         if (!this.itemDetail.opeContentId) {
-          return this.$message.error("请选择科目！");
+          return this.$message.error('请选择科目！')
         }
       } else {
-        let count = 0;
+        let count = 0
         this.ruleForm.opeScenesList.forEach((v) => {
           if (v.opeContentId) {
-            count++;
+            count++
           }
-        });
-        if (!count) return this.$message.error("请选择科目！");
+        })
+        if (!count) return this.$message.error('请选择科目！')
       }
-      this.dialogPeople = !this.dialogPeople;
+      this.dialogPeople = !this.dialogPeople
       if (val) {
-        this.savePepleIdList = this.itemDetail.savePepleIdList;
-        this.savePepleList = this.itemDetail.savePepleList;
+        this.savePepleIdList = this.itemDetail.savePepleIdList
+        this.savePepleList = this.itemDetail.savePepleList
       } else {
-        this.savePepleIdList = this.ruleForm.savePepleIdList;
-        this.savePepleList = this.ruleForm.savePepleList;
+        this.savePepleIdList = this.ruleForm.savePepleIdList
+        this.savePepleList = this.ruleForm.savePepleList
       }
     },
     closePeople(val) {
       if (this.ruleForm.havPlayer == 1) {
-        this.itemDetail.savePepleIdList = this.savePepleIdList;
-        this.itemDetail.savePepleList = this.savePepleList;
+        this.itemDetail.savePepleIdList = this.savePepleIdList
+        this.itemDetail.savePepleList = this.savePepleList
         this.ruleForm.opeScenesList.forEach((ele) => {
           if (ele.opeContentId == val.opeContentId) {
-            ele.players = this.savePepleList.join("");
-            ele.playerIds = this.savePepleIdList.join("");
+            ele.players = this.savePepleList.join('')
+            ele.playerIds = this.savePepleIdList.join('')
           }
-        });
+        })
 
-        this.itemDetail.playerIds = this.savePepleIdList.join("");
-        this.itemDetail.players = this.savePepleList.join("");
+        this.itemDetail.playerIds = this.savePepleIdList.join('')
+        this.itemDetail.players = this.savePepleList.join('')
       } else {
-        this.ruleForm.savePepleIdList = this.savePepleIdList;
-        this.ruleForm.savePepleList = this.savePepleList;
-        this.ruleForm.playerIds = this.savePepleIdList.join("");
-        this.ruleForm.players = this.savePepleList.join("");
+        this.ruleForm.savePepleIdList = this.savePepleIdList
+        this.ruleForm.savePepleList = this.savePepleList
+        this.ruleForm.playerIds = this.savePepleIdList.join('')
+        this.ruleForm.players = this.savePepleList.join('')
       }
-      this.dialogPeople = !this.dialogPeople;
+      this.dialogPeople = !this.dialogPeople
     },
     handleBack() {
-      this.$emit("changeDialogVisible");
+      this.$emit('changeDialogVisible')
     },
     handleChangeopeCont(val) {},
     handleEnv() {},
     handleTab(item) {
-      if (item == "阿里云平台") {
-        this.ruleForm.cloudType = 1;
+      if (item == '阿里云平台') {
+        this.ruleForm.cloudType = 1
       } else {
-        this.ruleForm.cloudType = 2;
+        this.ruleForm.cloudType = 2
       }
     },
     next(val) {
-      let flag03 = true;
-      const opeScenesFormNodes = this.$refs.opeScenesForm;
+      let flag03 = true
+      const opeScenesFormNodes = this.$refs.opeScenesForm
       if (opeScenesFormNodes) {
         for (let i = 0, len = opeScenesFormNodes.length; i < len; i++) {
           opeScenesFormNodes[i].validate((valid) => {
-            if (!valid) flag03 = false;
-          });
-          if (!flag03) return;
+            if (!valid) flag03 = false
+          })
+          if (!flag03) return
         }
       }
       if (val < 3) {
-        this.activeIndex++;
+        this.activeIndex++
       }
     },
     up(val) {
       if (val <= 3) {
-        this.activeIndex--;
+        this.activeIndex--
       }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

@@ -3,18 +3,20 @@
     <main-layout
       v-if="
         !dialogScore &&
-        !dialogAppraisal &&
-        !dialogScreen &&
-        !dialogCompetition &&
-        !dialogOpertion
+          !dialogAppraisal &&
+          !dialogScreen &&
+          !dialogCompetition &&
+          !dialogOpertion
       "
     >
       <header style="margin: 20px 0">
         <div class="dispose">
           <div>
-            <el-button type="primary" @click="goCompetition" v-permission="'222'"
-              >实验比武</el-button
-            >
+            <el-button
+              v-permission="'222'"
+              type="primary"
+              @click="goCompetition"
+            >实验比武</el-button>
           </div>
         </div>
       </header>
@@ -27,17 +29,17 @@
           prop="opeContentName"
           label="实验场景"
           width="300"
-        ></el-table-column>
+        />
         <el-table-column
           prop="beginTime"
           label="开始时间"
           width="150"
-        ></el-table-column>
+        />
         <el-table-column
           prop="endTime"
           label="结束时间"
           width="150"
-        ></el-table-column>
+        />
         <el-table-column prop="bastion_nick" label="实验状态" width="100">
           <template slot-scope="scope">
             <div
@@ -46,7 +48,7 @@
                 { color2: scope.row.status == 2 },
               ]"
             >
-              <span class="circle"></span>
+              <span class="circle" />
               <span v-if="scope.row.status == 1">
                 {{ scope.row.status == 1 ? "未开始" : "" }}
               </span>
@@ -61,83 +63,93 @@
         <el-table-column prop="plantform_type" label="操作" width="800">
           <template slot-scope="scope">
             <div class="tableClass">
-              <el-button type="text" size="small" v-if="scope.row.status == 1"
-                >开始比武</el-button
-              >
-              <el-button type="text" size="small" v-if="scope.row.status == 3"
-                >结束比武</el-button
-              >
+              <el-button
+                v-if="scope.row.status == 1"
+                type="text"
+                size="small"
+              >开始比武</el-button>
+              <el-button
+                v-if="scope.row.status == 3"
+                type="text"
+                size="small"
+              >结束比武</el-button>
               <el-button type="text" size="small">发布分数</el-button>
-              <el-button type="text" size="small" @click="goScore"
-                >评分排名</el-button
-              >
-              <el-button type="text" size="small" @click="goAppraisal"
-                >评分台</el-button
-              >
+              <el-button
+                type="text"
+                size="small"
+                @click="goScore"
+              >评分排名</el-button>
+              <el-button
+                type="text"
+                size="small"
+                @click="goAppraisal"
+              >评分台</el-button>
               <el-button type="text" size="small">评分记录</el-button>
-              <el-button type="text" size="small" @click="goOperating"
-                >实操台</el-button
-              >
+              <el-button
+                type="text"
+                size="small"
+                @click="goOperating"
+              >实操台</el-button>
               <el-button type="text" size="small">实验记录</el-button>
-              <el-button type="text" size="small" @click="goScreen"
-                >观测大屏</el-button
-              >
+              <el-button
+                type="text"
+                size="small"
+                @click="goScreen"
+              >观测大屏</el-button>
               <el-button
                 type="text"
                 size="small"
                 @click="goCompetition(scope.row)"
-                >设置</el-button
-              >
+              >设置</el-button>
               <el-button
                 type="text"
                 size="small"
                 @click="handleDelete(scope.row.id)"
-                >删除</el-button
-              >
+              >删除</el-button>
             </div>
           </template>
         </el-table-column>
       </el-table>
       <base-pagination
         slot="footer"
+        :total="total"
         @changePage="changePage"
         @changeSize="changeSize"
-        :total="total"
-      ></base-pagination>
+      />
     </main-layout>
-    <score-ranking v-if="dialogScore" @changeFlag="changeFlag"></score-ranking>
+    <score-ranking v-if="dialogScore" @changeFlag="changeFlag" />
     <judges-appraisal
       v-if="dialogAppraisal"
       @changeAppraisal="changeAppraisal"
-    ></judges-appraisal>
+    />
     <viewing-screen
       v-if="dialogScreen"
       @changeScreen="changeScreen"
-    ></viewing-screen>
+    />
     <experimental-competition
       v-if="dialogCompetition"
       :detail="detail"
       @changeDialogVisible="changeDialogVisible"
-    ></experimental-competition>
+    />
     <console-opertion
       v-if="dialogOpertion"
       @changeOpertion="changeOpertion"
-    ></console-opertion>
+    />
   </div>
 </template>
 
 <script>
-import basePagination from "@/components/basePagination/basePagination";
-import mainLayout from "@/components/mainLayout/mainLayout";
-import api from "@/api/console";
-import ScoreRanking from "./scoreRanking.vue";
-import JudgesAppraisal from "./judgesAppraisal.vue";
-import ViewingScreen from "./viewingScreen.vue";
-import experimentalCompetition from "./experimentalCompetition.vue";
-import ConsoleOpertion from "./consoleOpertion.vue";
+import basePagination from '@/components/basePagination/basePagination'
+import mainLayout from '@/components/mainLayout/mainLayout'
+import api from '@/api/console'
+import ScoreRanking from './scoreRanking.vue'
+import JudgesAppraisal from './judgesAppraisal.vue'
+import ViewingScreen from './viewingScreen.vue'
+import experimentalCompetition from './experimentalCompetition.vue'
+import ConsoleOpertion from './consoleOpertion.vue'
 
 export default {
-  name: "console",
+  name: 'Console',
   components: {
     basePagination,
     mainLayout,
@@ -145,7 +157,7 @@ export default {
     JudgesAppraisal,
     ViewingScreen,
     experimentalCompetition,
-    ConsoleOpertion,
+    ConsoleOpertion
   },
   data() {
     return {
@@ -154,8 +166,8 @@ export default {
       selectData: [],
       nameList: [],
       opeContentOptions: [],
-      value: "",
-      isListed: 1, //1已上线 0 下线
+      value: '',
+      isListed: 1, // 1已上线 0 下线
       tableData: [
         // {
         //   create_user_id: 1, //创建用户的id
@@ -218,109 +230,109 @@ export default {
       dialogScreen: false,
       dialogCompetition: false,
       dialogOpertion: false,
-      pageNum: "1",
+      pageNum: '1',
       parmas: {
-        id: null, //用户id
-        roleId: null, //用户角色id（通过角色接口获取）
-        roleName: null, //角色名称
-      },
-    };
+        id: null, // 用户id
+        roleId: null, // 用户角色id（通过角色接口获取）
+        roleName: null // 角色名称
+      }
+    }
   },
   created() {
     if (this.$route.query.flag) {
-      this.dialogCompetition = true;
+      this.dialogCompetition = true
     }
   },
   mounted() {
-    this.findAllListTOpeContent();
-    this.pageTOpeActivity();
+    this.findAllListTOpeContent()
+    this.pageTOpeActivity()
   },
 
   methods: {
     async findAllListTOpeContent() {
       const { code, data } = await api.findAllListTOpeContent({
-        isListed: this.isListed,
-      });
-      if (code == 200) {
-        this.opeContentOptions = data;
+        isListed: this.isListed
+      })
+      if (code === 200) {
+        this.opeContentOptions = data
       }
     },
     async pageTOpeActivity() {
-      const { code, data } = await api.pageTOpeActivity(this.pageNum);
-      if (code == 200) {
+      const { code, data } = await api.pageTOpeActivity(this.pageNum)
+      if (code === 200) {
         if (data.list && data.list.length > 0) {
           this.$nextTick(() => {
             data.list.forEach((ele) => {
-              const newAarry = [];
+              const newAarry = []
               ele.opeScenesList.forEach((item) => {
                 this.opeContentOptions.forEach((el) => {
-                  if (item.opeContentId == el.id) {
-                    ele.opeContentName = el.name;
-                    newAarry.push(ele.opeContentName);
+                  if (Number(item.opeContentId) === Number(el.id)) {
+                    ele.opeContentName = el.name
+                    newAarry.push(ele.opeContentName)
                   }
-                });
-              });
-              ele.opeContentName = newAarry.join("/");
-            });
-            this.tableData = data.list;
-            this.total = data.total;
-          });
+                })
+              })
+              ele.opeContentName = newAarry.join('/')
+            })
+            this.tableData = data.list
+            this.total = data.total
+          })
         }
       }
     },
     changePage(page) {
-      this.pageNum = page;
-      this.pageTOpeActivity();
+      this.pageNum = page
+      this.pageTOpeActivity()
     },
     changeSize(size) {
-      this.pageTOpeActivity();
+      this.pageTOpeActivity()
     },
     goScore() {
-      this.dialogScore = !this.dialogScore;
+      this.dialogScore = !this.dialogScore
     },
     goAppraisal() {
-      this.dialogAppraisal = !this.dialogAppraisal;
+      this.dialogAppraisal = !this.dialogAppraisal
     },
     goScreen() {
-      this.dialogScreen = !this.dialogScreen;
+      this.dialogScreen = !this.dialogScreen
     },
     goCompetition(val) {
-      this.detail = val;
-      this.dialogCompetition = !this.dialogCompetition;
+      this.detail = val
+      this.dialogCompetition = !this.dialogCompetition
     },
 
     changeFlag(data) {
-      this.dialogScore = !this.dialogScore;
+      this.dialogScore = !this.dialogScore
     },
     changeAppraisal() {
-      this.dialogAppraisal = !this.dialogAppraisal;
+      this.dialogAppraisal = !this.dialogAppraisal
     },
     changeScreen() {
-      this.dialogScreen = !this.dialogScreen;
+      this.dialogScreen = !this.dialogScreen
     },
     changeDialogVisible() {
-      this.dialogCompetition = !this.dialogCompetition;
-      this.pageTOpeActivity();
+      this.dialogCompetition = !this.dialogCompetition
+      this.pageTOpeActivity()
     },
     goOperating() {
-      this.dialogOpertion = !this.dialogOpertion;
+      this.dialogOpertion = !this.dialogOpertion
     },
     changeOpertion() {
-      this.dialogOpertion = !this.dialogOpertion;
+      this.dialogOpertion = !this.dialogOpertion
     },
     handleDelete(id) {
-      this.$open("删除确认", "是否确认删除当前试题", async () => {
-        const { msg, code } = await api.deleteTOpeActivity(id);
+      this.$open('删除确认', '是否确认删除当前试题', async() => {
+        const { msg, code } = await api.deleteTOpeActivity(id)
         if (code == 200) {
-          this.$message.success(msg);
-          this.pageTOpeActivity();
+          this.$message.success(msg)
+          this.pageTOpeActivity()
         } else {
-          this.$message.error(msg);
+          this.$message.error(msg)
         }
-      });
-    },
-  },
-};
+      })
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

@@ -6,9 +6,9 @@
     :before-close="handleClose"
   >
     <el-form
+      ref="ruleForm"
       :model="ruleForm"
       :rules="rules"
-      ref="ruleForm"
       label-width="100px"
       class="demo-ruleForm"
     >
@@ -23,7 +23,7 @@
             :key="item.id + 'i'"
             :label="item.groupName"
             :value="item.id"
-          ></el-option>
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="评委列表" prop="judgeIds">
@@ -33,8 +33,7 @@
             :key="item.user_id"
             :label="item.user_id"
             :value="item.user_id"
-            >{{ item.user_name }}</el-checkbox
-          >
+          >{{ item.user_name }}</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
     </el-form>
@@ -45,84 +44,84 @@
 </template>
 
 <script>
-import api from "@/api/group";
+import api from '@/api/group'
 export default {
-  props: ["dialogVisible", "itemDetail"],
+  props: ['dialogVisible', 'itemDetail'],
   data() {
     return {
       groupList: [],
       judgeList: [],
-      roleId: 3, //1管理员 2普通用户 3评委 4 演练操作人员 5 演练管理员 6 演练观摩员
+      roleId: 3, // 1管理员 2普通用户 3评委 4 演练操作人员 5 演练管理员 6 演练观摩员
       ruleForm: {
         opeContentId: null,
-        groups: "",
+        groups: '',
         judgeIds: [],
-        judgeNames: [],
+        judgeNames: []
       },
       groupId: null,
       rules: {
         groups: [
-          { required: true, message: "请选择人员群组", trigger: "change" },
+          { required: true, message: '请选择人员群组', trigger: 'change' }
         ],
         judgeIds: [
           {
-            type: "array",
+            type: 'array',
             required: true,
-            message: "请至少选择一个评委",
-            trigger: "change",
-          },
-        ],
-      },
-    };
+            message: '请至少选择一个评委',
+            trigger: 'change'
+          }
+        ]
+      }
+    }
   },
   created() {
-    this.queryGroups();
-    this.ruleForm.opeContentId = this.itemDetail.opeContentId;
+    this.queryGroups()
+    this.ruleForm.opeContentId = this.itemDetail.opeContentId
   },
   methods: {
     // 查询评委
     async queryUserInfoByRole() {
-      this.judgeList = [];
+      this.judgeList = []
       const { msg, code, data } = await api.queryUserInfoByRole(
         this.groupId,
         this.roleId
-      );
-      if (code == 200) {
-        this.judgeList = data;
+      )
+      if (code === 200) {
+        this.judgeList = data
       }
     },
-    //查询所有的群组
+    // 查询所有的群组
     async queryGroups() {
-      const { msg, code, data } = await api.queryGroups();
-      if (code == 200) {
-        this.groupList = data;
+      const { msg, code, data } = await api.queryGroups()
+      if (code === 200) {
+        this.groupList = data
       }
     },
     handleClick(item) {
-      this.ruleForm.judgeIds = item;
+      this.ruleForm.judgeIds = item
     },
     handleClose(done) {
-      this.$emit("closeDialog", this.ruleForm);
+      this.$emit('closeDialog', this.ruleForm)
     },
     confirm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.ruleForm.judgeIds.forEach((el) => {
-            const data = this.judgeList.find((item) => item.user_id == el);
-            this.ruleForm.judgeNames.push(data.user_name);
-          });
-          this.handleClose();
+            const data = this.judgeList.find((item) => item.user_id == el)
+            this.ruleForm.judgeNames.push(data.user_name)
+          })
+          this.handleClose()
         } else {
-          return false;
+          return false
         }
-      });
+      })
     },
     handleChange(item) {
-      this.groupId = item;
-      this.queryUserInfoByRole();
-    },
-  },
-};
+      this.groupId = item
+      this.queryUserInfoByRole()
+    }
+  }
+}
 </script>
 
 <style>

@@ -28,9 +28,9 @@ function setRouteItem(v) {
     component: pageComponents[v.title] || pageComponents.Layout,
     redirect: v?.children?.[0]?.path || null,
     meta: { title: v.name || '', icon: v.icon || '' },
-    hidden: v?.hidden == 1, // 1-隐藏 2-显示
+    hidden: Number(v?.hidden) === 1, // 1-隐藏 2-显示
     children: children,
-    alwaysShow: children && children.length == 1 ? true : false  // 只有一个子路由时 防止子路由变成1级菜单
+    alwaysShow: !!(children && children.length === 1) // 只有一个子路由时 防止子路由变成1级菜单
   }
 }
 
@@ -76,7 +76,7 @@ const state = {
   roleMenuList: JSON.parse(localStorage.getItem('role_meun_list') || '[]'),
   permissionButtons: JSON.parse(localStorage.getItem('permission_buttons') || '[]'),
   currentMenuList: JSON.parse(localStorage.getItem('current_menu_list') || '[]'),
-  currentMenus: JSON.parse(localStorage.getItem('current_menus') || '[]'),
+  currentMenus: JSON.parse(localStorage.getItem('current_menus') || '[]')
 }
 
 const mutations = {

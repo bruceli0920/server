@@ -7,18 +7,18 @@
       </el-col>
     </el-row>
     <el-table
+      ref="table"
       :data="tableList"
       style="width: 100%"
       stripe
       center
-      ref="table"
       class="table"
       max-height="500"
       :row-class-name="row_class_name"
       @selection-change="selectionChange"
       @row-click="rowClick"
     >
-      <el-table-column type="selection" width="55" left></el-table-column>
+      <el-table-column type="selection" width="55" left />
       <el-table-column label="群组" center>
         <template slot-scope="scope">
           <span>{{ scope.row.groupName }}</span>
@@ -34,7 +34,7 @@
         <template slot-scope="scope">
           <span>
             {{
-            scope.row.scheduleName ? scope.row.scheduleName : "暂无排期"
+              scope.row.scheduleName ? scope.row.scheduleName : "暂无排期"
             }}
           </span>
         </template>
@@ -54,15 +54,15 @@
         <template slot-scope="scope">
           <span @click.stop>
             <el-switch
+              v-model="scope.row.status"
               disabled
               :width="50"
               inline-prompt
-              v-model="scope.row.status"
               :active-value="1"
               :inactive-value="0"
               active-color="#1ABC9C"
               inactive-color="#CCCCCC"
-            ></el-switch>
+            />
           </span>
         </template>
       </el-table-column>
@@ -79,11 +79,11 @@
     <!-- 修改弹窗 -->
     <template v-if="dialogVisible">
       <AddDialog
-        :dialogVisible="dialogVisible"
+        :dialog-visible="dialogVisible"
+        :detail-data="detailData"
         @closeDialog1="closeDialog1"
-        :detailData="detailData"
         @resetList="resetList"
-      ></AddDialog>
+      />
     </template>
   </div>
 </template>
@@ -93,28 +93,19 @@ import { parseTime } from '@/utils/index.js'
 import AddDialog from './dialog/addDialog.vue'
 import api from '@/api/group'
 export default {
-  name: 'logMain',
+  name: 'LogMain',
 
   components: { AddDialog },
 
   props: {
-    tableList: Array,
-  },
-
-  computed: {
-    // 格式化时间
-    formatDate() {
-      return (date) => {
-        return parseTime(date)
-      }
-    },
+    tableList: Array
   },
 
   data() {
     return {
       selection: [],
       dialogVisible: false,
-      detailData: null,
+      detailData: null
     }
   },
 
@@ -124,7 +115,16 @@ export default {
       return (date) => {
         return parseTime(date)
       }
-    },
+    }
+  },
+
+  computed: {
+    // 格式化时间
+    formatDate() {
+      return (date) => {
+        return parseTime(date)
+      }
+    }
   },
 
   watch: {},
@@ -144,7 +144,7 @@ export default {
       this.$emit('resetList')
     },
 
-    //新增群组
+    // 新增群组
     handleAdd() {
       this.detailData = null
       this.dialogVisible = true
@@ -165,9 +165,9 @@ export default {
       this.$open(
         '删除确认',
         '是否确认删除当前群组，该群组下人员会同时删除',
-        async () => {
+        async() => {
           const { msg, code } = await api.deleteUserGroup(groupIds)
-          if (code == 200) {
+          if (code === 200) {
             this.$message.success(msg)
             this.$emit('resetList')
           } else {
@@ -177,7 +177,7 @@ export default {
       )
     },
     row_class_name({ row }) {
-      return this.selection.find((v) => v.id == row.id) ? 'selected' : ''
+      return this.selection.find((v) => Number(v.id) === Number(row.id)) ? 'selected' : ''
     },
     selectionChange(selection) {
       this.selection = selection
@@ -192,8 +192,8 @@ export default {
     },
     resetList() {
       this.$emit('resetList')
-    },
-  },
+    }
+  }
 }
 </script>
 

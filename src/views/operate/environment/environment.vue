@@ -38,8 +38,7 @@
               size="small"
               :disabled="scope.row.assignmentStatus == 2"
               @click="handleClick(scope.row)"
-              >分配完成</el-button
-            >
+            >分配完成</el-button>
           </div>
         </template>
       </el-table-column>
@@ -53,14 +52,14 @@
   </main-layout>
 </template>
 <script>
-import mainLayout from "@/components/mainLayout/mainLayout";
-import basePagination from "@/components/basePagination/basePagination";
-import api from "@/api/environment";
+import mainLayout from '@/components/mainLayout/mainLayout'
+import basePagination from '@/components/basePagination/basePagination'
+import api from '@/api/environment'
 export default {
-  name: "Environment",
+  name: 'Environment',
   components: {
     mainLayout,
-    basePagination,
+    basePagination
   },
   data() {
     return {
@@ -69,45 +68,45 @@ export default {
       total: 0,
       searchParams: {
         pageNum: 1,
-        pageSize: 10,
-      },
-    };
+        pageSize: 10
+      }
+    }
   },
   mounted() {
-    this.getTableData();
+    this.getTableData()
   },
   methods: {
     // 查询表格数据
     async getTableData() {
       const { code, data } = await api.pageTOpeEnviManage(
         this.searchParams.pageNum
-      );
+      )
       if (code === 200) {
-        this.tableData = data.list || [];
-        this.total = data.total;
+        this.tableData = data.list || []
+        this.total = data.total
       }
     },
     changeSize() {
-      this.getTableData();
+      this.getTableData()
     },
     changePage(page) {
-      this.searchParams.pageNum = page;
-      this.getTableData();
+      this.searchParams.pageNum = page
+      this.getTableData()
     },
     handleClick(row) {
-      row.assignmentStatus = 2;
+      row.assignmentStatus = 2
       // 更新当前数据分配状态
-      this.updateTOpeEnviManage(row);
+      this.updateTOpeEnviManage(row)
     },
     async updateTOpeEnviManage(val) {
-      const { code, msg } = await api.updateTOpeEnviManage(val);
-      if (code == 200) {
-        this.$message.success(msg);
-        this.getTableData();
+      const { code, msg } = await api.updateTOpeEnviManage(val)
+      if (code === 200) {
+        this.$message.success(msg)
+        this.getTableData()
       }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 
 <style scoped>

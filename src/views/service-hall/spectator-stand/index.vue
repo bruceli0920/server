@@ -133,7 +133,7 @@ export default {
         trainingId: row.id
       }
       const res = await queryPracticeStatus(params)
-      if (res.code == 200) {
+      if (res.code === 200) {
         window.open(`/sxgst?trainingId=${row.id}`, '_blank')
       } else {
         Message.warning(res.msg)

@@ -9,21 +9,23 @@
         <el-select
           v-model="value"
           placeholder="请选择"
-          @change="handleChange"
           disabled
+          @change="handleChange"
         >
           <el-option
             v-for="item in options"
             :key="item.id"
             :label="item.groupName"
             :value="item.id"
-          ></el-option>
+          />
         </el-select>
       </div>
       <div style="display: flex">
-        <el-button type="primary" @click="userExport" style="margin: 0 2px"
-          >导出模板</el-button
-        >
+        <el-button
+          type="primary"
+          style="margin: 0 2px"
+          @click="userExport"
+        >导出模板</el-button>
         <el-upload
           accept=".excel"
           class="upload-demo"
@@ -48,9 +50,11 @@
       <div class="dispose">
         <div>
           <el-button type="primary" @click="handleClick">新建账号</el-button>
-          <el-button type="primary" plain @click="handleDelete"
-            >批量删除</el-button
-          >
+          <el-button
+            type="primary"
+            plain
+            @click="handleDelete"
+          >批量删除</el-button>
         </div>
         <div>
           <el-button type="primary" @click="handleRelease">环境释放</el-button>
@@ -64,7 +68,7 @@
       max-height="500"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55"></el-table-column>
+      <el-table-column type="selection" width="55" />
       <el-table-column label="账号" width="120">
         <template slot-scope="scope">{{ scope.row.user_name }}</template>
       </el-table-column>
@@ -72,15 +76,15 @@
         prop="user_nick_name"
         label="昵称"
         width="120"
-      ></el-table-column>
+      />
       <el-table-column
         prop="effect_time"
         label="账号生效时间"
-      ></el-table-column>
+      />
       <el-table-column
         prop="expire_time"
         label="账号失效时间"
-      ></el-table-column>
+      />
       <el-table-column prop="tenant_nick" label="租户（ascm）">
         <template slot-scope="scope">{{
           scope.row.tenant_nic ? scope.row.tenant_nic : "暂无"
@@ -101,13 +105,13 @@
           <el-dropdown trigger="click">
             <span class="el-dropdown-link">
               {{ scope.row.role_name }}
-              <i class="el-icon-arrow-down el-icon--right"></i>
+              <i class="el-icon-arrow-down el-icon--right" />
             </span>
             <el-dropdown-menu slot="dropdown" :placement="'top'">
               <el-dropdown-item v-for="(item, index) in roleList" :key="index">
                 <el-popconfirm
                   icon="el-icon-info"
-                  iconColor="red"
+                  icon-color="red"
                   title="确定切换该角色吗？"
                   @click.stop
                   @confirm="changeRole(item, scope.row)"
@@ -122,46 +126,46 @@
     </el-table>
     <base-pagination
       slot="footer"
+      :total="total"
       @changePage="changePage"
       @changeSize="changeSize"
-      :total="total"
-    ></base-pagination>
+    />
     <employee
       v-if="dialogStatus"
-      :dialogStatus="dialogStatus"
-      :roleList="roleList"
+      :dialog-status="dialogStatus"
+      :role-list="roleList"
       :options="options"
-      :currentGroup="currentGroup"
+      :current-group="currentGroup"
       @closeDialog="closeDialog"
       @resetList="resetList"
-    ></employee>
+    />
     <lead-dialog
       v-if="dialogLeadStatus"
-      :dialogLeadStatus="dialogLeadStatus"
+      :dialog-lead-status="dialogLeadStatus"
       @closeDialog="closeDialog"
       @resetList="resetList"
-    ></lead-dialog>
+    />
   </main-layout>
 </template>
 
 <script>
-import basePagination from "@/components/basePagination/basePagination";
-import mainLayout from "@/components/mainLayout/mainLayout";
-import employee from "./employee";
-import api from "@/api/group";
-import LeadDialog from "./leadDialog.vue";
-import { downloadFile } from "@/api/public";
+import basePagination from '@/components/basePagination/basePagination'
+import mainLayout from '@/components/mainLayout/mainLayout'
+import employee from './employee'
+import api from '@/api/group'
+import LeadDialog from './leadDialog.vue'
+import { downloadFile } from '@/api/public'
 import { mapGetters } from 'vuex'
 
 export default {
-  name: "personnel",
-  props: ["currentGroup"],
+  name: 'Personnel',
   components: {
     basePagination,
     mainLayout,
     employee,
-    LeadDialog,
+    LeadDialog
   },
+  props: ['currentGroup'],
   data() {
     return {
       total: 0,
@@ -169,207 +173,207 @@ export default {
       selectData: [],
       roleList: [
         {
-          id: 1, //组织id
-          roleCode: null, //角色编码
-          roleName: "普通", //角色名称
-          createTime: 1706235311000, //创建时间
+          id: 1, // 组织id
+          roleCode: null, // 角色编码
+          roleName: '普通', // 角色名称
+          createTime: 1706235311000 // 创建时间
         },
         {
-          id: 2, //组织id
-          roleCode: null, //角色编码
-          roleName: "研发", //角色名称
-          createTime: 1706235320000, //创建时间
-        },
+          id: 2, // 组织id
+          roleCode: null, // 角色编码
+          roleName: '研发', // 角色名称
+          createTime: 1706235320000 // 创建时间
+        }
       ], // 所有角色列表
-      value: "",
+      value: '',
       tableData: [
         {
-          create_user_id: 1, //创建用户的id
-          create_time: 1706146521000, //创建时间
-          group_name: "测试1", //群组名称
-          user_name: "张三", //用户名称
-          expire_time: 1706630400000, //失效时间
-          user_nick_name: "用户1", //用户昵称
-          role_name: "普通", //角色名称
-          update_time: 1706147516000, //更新时间
-          update_user_id: 1, //更新者
-          user_id: 1, //用户ID
-          role_id: 1, //角色Id
-          id: 1, //组织id
-          isdelete: 0, //是否是删除
-          status: true, //群组状态
-          effect_time: 1706630400000, //生效时间
-        },
+          create_user_id: 1, // 创建用户的id
+          create_time: 1706146521000, // 创建时间
+          group_name: '测试1', // 群组名称
+          user_name: '张三', // 用户名称
+          expire_time: 1706630400000, // 失效时间
+          user_nick_name: '用户1', // 用户昵称
+          role_name: '普通', // 角色名称
+          update_time: 1706147516000, // 更新时间
+          update_user_id: 1, // 更新者
+          user_id: 1, // 用户ID
+          role_id: 1, // 角色Id
+          id: 1, // 组织id
+          isdelete: 0, // 是否是删除
+          status: true, // 群组状态
+          effect_time: 1706630400000 // 生效时间
+        }
       ],
       dialogStatus: false,
-      pageNum: "1",
+      pageNum: '1',
       dialogLeadStatus: false,
-      uploadUrl: "",
+      uploadUrl: '',
       filePactList: [],
       myHeaders: null,
       // userId: 0, //当前登录进来的用户id
       parmas: {
-        id: null, //用户账户id
-        roleId: null, //用户角色id（通过角色接口获取）
-        roleName: null, //角色名称
-      },
-    };
+        id: null, // 用户账户id
+        roleId: null, // 用户角色id（通过角色接口获取）
+        roleName: null // 角色名称
+      }
+    }
   },
   computed: {
-    ...mapGetters(['userId']),
+    ...mapGetters(['userId'])
   },
   mounted() {
-    this.queryUserGroups();
+    this.queryUserGroups()
     this.uploadUrl =
       process.env.VUE_APP_BASE_API +
-      `/excel/import?groupId=${this.currentGroup.id}`;
+      `/excel/import?groupId=${this.currentGroup.id}`
   },
 
   methods: {
-    //群组管理页面列表查询
+    // 群组管理页面列表查询
     async queryUserGroups() {
-      const { msg, code, data } = await api.queryUserGroups(this.pageNum);
+      const { msg, code, data } = await api.queryUserGroups(this.pageNum)
       if (code === 200) {
-        this.options = data.list;
-        this.value = this.currentGroup.id; // 群组回显示
-        this.getUserList(this.value, this.pageNum);
-        this.getRoles();
+        this.options = data.list
+        this.value = this.currentGroup.id // 群组回显示
+        this.getUserList(this.value, this.pageNum)
+        this.getRoles()
       } else {
-        this.options = [];
-        this.$message.error(msg);
+        this.options = []
+        this.$message.error(msg)
       }
     },
 
     // 获取所有角色列表
     async getRoles() {
-      const { msg, code, data } = await api.findAllRole(this.pageNum);
+      const { msg, code, data } = await api.findAllRole(this.pageNum)
       if (code === 200) {
-        this.roleList = data.list;
+        this.roleList = data.list
       } else {
-        this.roleList = [];
-        this.$message.error(msg);
+        this.roleList = []
+        this.$message.error(msg)
       }
     },
 
     // 选择群组
     handleChange(val) {
-      const id = this.options.find((item) => item.id === val);
-      this.getUserList(id);
+      const id = this.options.find((item) => item.id === val)
+      this.getUserList(id)
     },
 
     // 获取人员列表
     async getUserList(groupId, pageNum) {
-      const { code, data } = await api.queryUserInfo(groupId, pageNum);
+      const { code, data } = await api.queryUserInfo(groupId, pageNum)
       if (code === 200) {
-        this.tableData = data.list;
-        this.total = data.total;
+        this.tableData = data.list
+        this.total = data.total
       } else {
-        this.tableData = [];
+        this.tableData = []
       }
     },
     handleClick() {
-      this.dialogStatus = true;
+      this.dialogStatus = true
     },
     closeDialog() {
-      this.dialogStatus = false;
-      this.dialogLeadStatus = false;
+      this.dialogStatus = false
+      this.dialogLeadStatus = false
     },
     resetList() {
-      this.getUserList(this.value, this.pageNum);
+      this.getUserList(this.value, this.pageNum)
     },
     changePage(page) {
-      this.pageNum = page;
-      this.getUserList(this.value, this.pageNum);
+      this.pageNum = page
+      this.getUserList(this.value, this.pageNum)
     },
     changeSize(size) {
-      this.getUserList(this.value, this.pageNum);
+      this.getUserList(this.value, this.pageNum)
     },
     handleSelectionChange(val) {
-      this.selectData = val;
+      this.selectData = val
     },
 
     // 环境释放
     handleRelease() {
-      this.$open("提示", "确认对选中用户进行环境释放吗？", async () => {
+      this.$open('提示', '确认对选中用户进行环境释放吗？', async() => {
         if (this.selectData.length <= 0) {
-          this.$message.error("请选择要释放的用户!");
+          this.$message.error('请选择要释放的用户!')
         } else {
-          const tenants = this.selectData.map((item) => item.id).join(",");
+          const tenants = this.selectData.map((item) => item.id).join(',')
           const { msg, code } = await api.releasetenant({
             tenants,
-            groupId: this.value,
-          });
+            groupId: this.value
+          })
           if (code === 200) {
-            this.$message.success(msg);
-            this.getUserList(this.value, this.pageNum);
+            this.$message.success(msg)
+            this.getUserList(this.value, this.pageNum)
           } else {
-            this.$message.error(msg);
+            this.$message.error(msg)
           }
         }
-      });
+      })
     },
 
     // 删除用户
     async handleDelete() {
       if (this.selectData.length <= 0) {
-        this.$message.error("请选择需要删除的用户!");
+        this.$message.error('请选择需要删除的用户!')
       } else {
-        const userId = this.selectData.map((item) => item.user_id).join(",");
+        const userId = this.selectData.map((item) => item.user_id).join(',')
         const { msg, code } = await api.deleteUser({
           userId,
-          groupId: this.value,
-        });
+          groupId: this.value
+        })
         if (code === 200) {
-          this.$message.success(msg);
-          this.getUserList(this.value, this.pageNum);
+          this.$message.success(msg)
+          this.getUserList(this.value, this.pageNum)
         } else {
-          this.$message.error(msg);
+          this.$message.error(msg)
         }
       }
     },
 
     handleBack() {
-      this.$emit("changeFlag");
-      this.$emit("resetList");
+      this.$emit('changeFlag')
+      this.$emit('resetList')
     },
-    //导入弹窗
+    // 导入弹窗
     toLead() {
-      this.dialogLeadStatus = true;
+      this.dialogLeadStatus = true
     },
-    //选择角色
+    // 选择角色
     clickChange(val) {},
     // 确定修改角色
     changeRole(val, item) {
-      this.parmas.id = item.user_id;
-      this.parmas.roleId = val.id;
-      this.parmas.roleName = val.roleName;
-      this.updateUserRole(this.parmas);
+      this.parmas.id = item.user_id
+      this.parmas.roleId = val.id
+      this.parmas.roleName = val.roleName
+      this.updateUserRole(this.parmas)
     },
-    //修改角色信息
+    // 修改角色信息
     async updateUserRole(parmas) {
-      const { msg, code, data } = await api.updateUserRole(this.userId, parmas);
-      if (code == 200) {
-        this.$message.success(msg);
-        this.getUserList(this.value, this.pageNum);
+      const { msg, code, data } = await api.updateUserRole(this.userId, parmas)
+      if (code === 200) {
+        this.$message.success(msg)
+        this.getUserList(this.value, this.pageNum)
       }
     },
-    //导出
+    // 导出
     userExport() {
-      const url = process.env.VUE_APP_BASE_API + `/excel/export`;
+      const url = process.env.VUE_APP_BASE_API + `/excel/export`
       // downloadFile(url)
-      window.location.href = url;
+      window.location.href = url
     },
     beforeRemove() {},
     handlePactRemove() {},
     handlePactSuccess(response, file, fileList) {
-      if (response.code == 200) {
-        this.getUserList(this.value, this.pageNum);
+      if (response.code === 200) {
+        this.getUserList(this.value, this.pageNum)
       }
     },
     beforeAvatarUpload() {},
-    handleExceed() {},
-  },
-};
+    handleExceed() {}
+  }
+}
 </script>
 
 <style lang="scss" scoped>

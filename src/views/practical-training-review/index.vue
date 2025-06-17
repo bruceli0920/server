@@ -258,7 +258,7 @@ export default {
         pageNum
       }
       getCourtList(params).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           // 设置当前日期时间
           this.setCurrentDateTime(res.data)
           this.tableData = (res.data?.practiceDtos?.list || []).map(v => {

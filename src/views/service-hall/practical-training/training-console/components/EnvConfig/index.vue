@@ -21,10 +21,10 @@
         </div> -->
       </div>
       <el-table
+        ref="multipleTable"
         :data="tableData"
         style="width: 100%"
         row-key="id"
-        ref="multipleTable"
       >
         <!-- <el-table-column
           type="selection"
@@ -37,8 +37,7 @@
           :key="idx"
           :label="column.label"
           :prop="column.prop"
-        >
-        </el-table-column>
+        />
 
         <!-- <el-table-column width="180" label="操作" prop="name"
           ><template slot-scope="scope">
@@ -76,54 +75,57 @@
 </template>
 
 <script>
-import { tableFileds } from "./data";
-import { selectSupports } from "@/api/task/index.js";
-import EnvConfigDialog from "@/views/task/task-config/components/env-config-dialog.vue";
-import { mapGetters } from "vuex";
+import { tableFileds } from './data'
+import { selectSupports } from '@/api/task/index.js'
+import EnvConfigDialog from '@/views/task/task-config/components/env-config-dialog.vue'
+import { mapGetters } from 'vuex'
 export default {
-  name: "",
+  name: '',
   components: {
-    EnvConfigDialog,
+    EnvConfigDialog
   },
   props: {
     visiable: {
-      type: Boolean,
+      type: Boolean
     },
     // dataList: [],
-    curRow: { type: Object },
+    curRow: { type: Object }
   },
 
   computed: {
-    ...mapGetters(["userOrgName", "userName", "nowRoleId", "userOrgId"]),
+    ...mapGetters(['userOrgName', 'userName', 'nowRoleId', 'userOrgId'])
   },
   data() {
     return {
       tableFileds,
-      title: "环境配置信息",
+      title: '环境配置信息',
       disabledBtn: true,
       rowInfo: {},
-      tableData: [],
+      tableData: []
       // selection: [],
       // envDialogVisible: false,
       // selectPersonnel: {},
       // basicData: {},
-    };
+    }
   },
 
   watch: {
     curRow: {
       handler(nval, oval) {
         if (nval?.userId !== oval?.userId) {
-          this.rowInfo = nval;
+          this.rowInfo = nval
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
+  },
+  mounted() {
+    this.initData()
   },
 
   methods: {
     initData() {
-      this.fetchSelectSupports();
+      this.fetchSelectSupports()
     },
 
     async fetchSelectSupports() {
@@ -131,14 +133,14 @@ export default {
       const params = {
         trainingId: this.rowInfo.trainingId,
         userId: this.rowInfo.userId,
-        topicId: this.rowInfo.topicId,
-      };
+        topicId: this.rowInfo.topicId
+      }
 
-      const res = await selectSupports(params);
-      if (res.code == 200) {
-        this.tableData = res?.data || [];
+      const res = await selectSupports(params)
+      if (res.code === 200) {
+        this.tableData = res?.data || []
       } else {
-        Message.warning(res.msg);
+        Message.warning(res.msg)
       }
     },
 
@@ -161,22 +163,22 @@ export default {
     // handleSetPerson() {},
     numToChinese(num) {
       const chineseNumbers = [
-        "一",
-        "二",
-        "三",
-        "四",
-        "五",
-        "六",
-        "七",
-        "八",
-        "九",
-        "十",
-      ];
-      return chineseNumbers[num];
+        '一',
+        '二',
+        '三',
+        '四',
+        '五',
+        '六',
+        '七',
+        '八',
+        '九',
+        '十'
+      ]
+      return chineseNumbers[num]
     },
     handleClose() {
-      this.$emit("close", false);
-    },
+      this.$emit('close', false)
+    }
 
     // submit() {
     //   if (this.selection.length) {
@@ -184,11 +186,8 @@ export default {
     //     this.$emit("submitForm", data);
     //   }
     // },
-  },
-  mounted() {
-    this.initData();
-  },
-};
+  }
+}
 </script>
 
 <style lang="scss" scoped>

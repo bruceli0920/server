@@ -178,10 +178,10 @@ export default {
   },
   computed: {
     showAnswer() {
-      return this.infos?.userTopicVo?.answerSwitch == 2
+      return Number(this.infos?.userTopicVo?.answerSwitch) === 2
     },
     titleString() {
-      if (this.infos?.userTopicVo?.isInjectionFault == 1) {
+      if (Number(this.infos?.userTopicVo?.isInjectionFault) === 1) {
         return '步骤'
       }
       return '题目'
@@ -195,12 +195,12 @@ export default {
       (this.infos?.sceneList || []).forEach((s, sIndex) => {
         (s.questionsVos || []).forEach((q, qIndex) => {
           q.orderNum = qIndex + 1
-          if (sIndex == 0 && qIndex == 0) {
+          if (sIndex === 0 && qIndex === 0) {
             this.currentQuestion = q
             this.currentQuestionId = q.questionsId
           }
         })
-        if (sIndex == 0) {
+        if (sIndex === 0) {
           this.curRow = s
         }
       })
@@ -218,7 +218,7 @@ export default {
       this.currentQuestion = question
       // 切换场景
       if (beforScene.id !== this.curRow.id) {
-        if (this.infos?.userTopicVo?.status == 2 || !this.disabledExam) {
+        if (Number(this.infos?.userTopicVo?.status) === 2 || !this.disabledExam) {
           this.$emit('toggleScene', {
             currentAnswer: beforQuestion.studentAnswer || '',
             sceneId: beforScene.id,
@@ -269,7 +269,7 @@ export default {
     questionTitle(item, i) {
       const isInjectionFault = this.infos?.userTopicVo?.isInjectionFault
       // 如果是故障注入
-      if (isInjectionFault && isInjectionFault == 1) {
+      if (isInjectionFault && Number(isInjectionFault) === 1) {
         // return `步骤${i + 1}：${item.title}(${item.score}分)`
         return `步骤${i + 1}`
       }

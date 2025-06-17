@@ -1,6 +1,6 @@
 <template>
   <div class="box">
-    <img src="~@/assets/image/home-banner.png" alt style="width: 100%; height: 100%" />
+    <img src="~@/assets/image/home-banner.png" alt style="width: 100%; height: 100%">
 
     <!-- <navbar /> -->
     <!-- <el-carousel class="carousel">
@@ -77,58 +77,58 @@
 </template>
 
 <script>
-import { navbar } from "@/layout/components";
-import { listTrainessApi } from "@/api/home";
-import dayjs from "dayjs";
+import { navbar } from '@/layout/components'
+import { listTrainessApi } from '@/api/home'
+import dayjs from 'dayjs'
 export default {
   components: {
-    navbar,
+    navbar
   },
   data() {
     return {
-      activeName: "first",
+      activeName: 'first',
       tabsList: [
         {
           val: 1,
-          name: "实操培训",
-          index: "first",
-          description: "提供云平台各种组件的使用培训与平台运维实验培训",
+          name: '实操培训',
+          index: 'first',
+          description: '提供云平台各种组件的使用培训与平台运维实验培训',
           contentOne:
-            "计划性培训，进行主动式服务，如版本升级之后进行全网的培训或技术学院培训",
+            '计划性培训，进行主动式服务，如版本升级之后进行全网的培训或技术学院培训',
           contentTwo:
-            "响应式培训，需先建立科目清单，之后各单位基于科目清单中的题目去选择，进行针对性的培训",
-          image: require("@/assets/image/scpx.png"),
+            '响应式培训，需先建立科目清单，之后各单位基于科目清单中的题目去选择，进行针对性的培训',
+          image: require('@/assets/image/scpx.png')
         },
         {
           val: 2,
-          name: "故障演练",
-          index: "second",
-          description: "提供全网历史与新生故障演练课题及环境",
-          contentOne: "梳理国网云历史经典故障与国网新生故障形成课题进行演练",
+          name: '故障演练',
+          index: 'second',
+          description: '提供全网历史与新生故障演练课题及环境',
+          contentOne: '梳理国网云历史经典故障与国网新生故障形成课题进行演练',
           contentTwo:
-            "梳理公有云厂商历史典型故障，与新发重大影响故障形成课题进行演练",
-          yuan: "对云平台各项应急演练预案进行验证",
-          image: require("@/assets/image/gzyl.png"),
+            '梳理公有云厂商历史典型故障，与新发重大影响故障形成课题进行演练',
+          yuan: '对云平台各项应急演练预案进行验证',
+          image: require('@/assets/image/gzyl.png')
         },
         {
           val: 3,
-          name: "技能比武",
-          index: "third",
-          description: "支撑国网公司举办的各种云技能比武活动",
-          contentOne: "省公司侧采用租借环境的模式进行比武",
-          contentTwo: "支撑全网级别比武",
-          image: require("@/assets/image/jnbw.png"),
+          name: '技能比武',
+          index: 'third',
+          description: '支撑国网公司举办的各种云技能比武活动',
+          contentOne: '省公司侧采用租借环境的模式进行比武',
+          contentTwo: '支撑全网级别比武',
+          image: require('@/assets/image/jnbw.png')
         },
         {
           val: 4,
-          name: "检修验证",
-          index: "fourth",
+          name: '检修验证',
+          index: 'fourth',
           description:
-            "支撑总部组织的云平台大规模版本升级或核心组件升级的验证工作",
-          contentOne: "提供大范围组件升级",
-          contentTwo: "核心重点组件升级",
-          image: require("@/assets/image/jxyz.png"),
-        },
+            '支撑总部组织的云平台大规模版本升级或核心组件升级的验证工作',
+          contentOne: '提供大范围组件升级',
+          contentTwo: '核心重点组件升级',
+          image: require('@/assets/image/jxyz.png')
+        }
       ],
       photoList: [
         {
@@ -139,10 +139,10 @@ export default {
         },
         {
           // image: require("@/assets/image/3.png"),
-        },
+        }
       ],
-      lists: [],
-    };
+      lists: []
+    }
   },
   created() {
     // this.getActivityList();
@@ -156,26 +156,26 @@ export default {
         //   startTime: "2024-04-17",
         //   endTime: "2024-04-20",
         // },
-      ];
+      ]
       const params = {
-        trainingStatus: "",
-        trainingUnitCode: "",
-        trainingName: "",
+        trainingStatus: '',
+        trainingUnitCode: '',
+        trainingName: '',
         pageNum: 1,
-        pageSize: 10,
-      };
+        pageSize: 10
+      }
       listTrainessApi(params)
         .then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.lists = (res.data?.list || []).map((v) => {
-              const releaseTime = dayjs(v.createTime).format("YYYY-MM-DD");
-              return { ...v, releaseTime };
-            });
+              const releaseTime = dayjs(v.createTime).format('YYYY-MM-DD')
+              return { ...v, releaseTime }
+            })
           }
         })
         .catch((err) => {
-          console.error(err, "00000000000000");
-        });
+          console.error(err, '00000000000000')
+        })
     },
     handleClick(tab, event) {
       // this.$router.push({
@@ -184,22 +184,22 @@ export default {
     },
     handleClickMore() {
       this.$router.push({
-        path: "/activitylist",
-      });
+        path: '/activitylist'
+      })
     },
     handleClickDetail(item) {
       this.$router.push({
-        path: "/activitydetail",
+        path: '/activitydetail',
         query: {
-          id: item.id || "123",
-        },
-      });
+          id: item.id || '123'
+        }
+      })
     },
     formatTime(timeStamp) {
-      return dayjs(timeStamp).format("YYYY-MM-DD");
-    },
-  },
-};
+      return dayjs(timeStamp).format('YYYY-MM-DD')
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

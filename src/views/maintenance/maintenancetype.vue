@@ -148,7 +148,7 @@ export default {
         pageNum: this.pageInfo.currentPage
       }
       const { code, msg, data } = await api.maintenanceTypeList(params)
-      if (code == 200) {
+      if (code === 200) {
         this.total = data.total
         this.tableData = data.list
       }
@@ -177,7 +177,7 @@ export default {
     handleDelete(row) {
       this.$open('删除确认', '是否确认删除当前检修类型', async() => {
         const { msg, code } = await api.deleteMaintenanceType({ maintenanceTypeId: row.id })
-        if (code == 200) {
+        if (code === 200) {
           this.$message.success(msg)
           this.getTableList()
         } else {

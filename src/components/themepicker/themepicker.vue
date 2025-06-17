@@ -17,44 +17,44 @@
 
 <script>
 export default {
-  name: "themepicker",
+  name: 'Themepicker',
   data() {
     return {
       droplist: [
-        " 主题一(蓝田生玉) ",
-        " 主题二(紫气东来) ",
-        " 主题三(绿草如茵) ",
-        " 主题四(青出于蓝) "
+        ' 主题一(蓝田生玉) ',
+        ' 主题二(紫气东来) ',
+        ' 主题三(绿草如茵) ',
+        ' 主题四(青出于蓝) '
       ],
       theme1: {
-        "--menuActiveText": "#B06AB3",
-        "--subMenuActiveText": "#4568DC",
-        "--transColor1": "#4568DC",
-        "--transColor2": "#B06AB3"
+        '--menuActiveText': '#B06AB3',
+        '--subMenuActiveText': '#4568DC',
+        '--transColor1': '#4568DC',
+        '--transColor2': '#B06AB3'
       },
       theme2: {
-        "--menuActiveText": "#80B0D8",
-        "--subMenuActiveText": "#BF74B7",
-        "--transColor1": "#BF74B7",
-        "--transColor2": "#80B0D8"
+        '--menuActiveText': '#80B0D8',
+        '--subMenuActiveText': '#BF74B7',
+        '--transColor1': '#BF74B7',
+        '--transColor2': '#80B0D8'
       },
       theme3: {
-        "--menuActiveText": "#60C363",
-        "--subMenuActiveText": "#2E61BF",
-        "--transColor1": "#2E61BF",
-        "--transColor2": "#60C363"
+        '--menuActiveText': '#60C363',
+        '--subMenuActiveText': '#2E61BF',
+        '--transColor1': '#2E61BF',
+        '--transColor2': '#60C363'
       },
       theme4: {
-        "--menuActiveText": "#97DEE7",
-        "--subMenuActiveText": "#ACB6E5",
-        "--transColor1": "#ACB6E5",
-        "--transColor2": "#97DEE7"
+        '--menuActiveText': '#97DEE7',
+        '--subMenuActiveText': '#ACB6E5',
+        '--transColor1': '#ACB6E5',
+        '--transColor2': '#97DEE7'
       }
     }
   },
   computed: {
     elColor() {
-      return document.getElementsByTagName("body")[0]
+      return document.getElementsByTagName('body')[0]
     }
   },
   methods: {
@@ -63,7 +63,7 @@ export default {
         summary:
           将css的属性值，转变为rgb格式的对像
         "#fff"  -> 0xfff
-        长度为4， 一个字符占用代表一个属性, 0x10 == 16（2的4次方，即1后面4个0) === 1 0000, 那么一个f 为 1111
+        长度为4， 一个字符占用代表一个属性, 0x10 === 16（2的4次方，即1后面4个0) === 1 0000, 那么一个f 为 1111
         占位符为 mask = 1111, 用于占住后四位(&用于保留后四位的值), 其它高位清零
         每一次遍历都从后四位开始，所以先获取到 b值，难后移动4位，在获取到 g, 在移动4位，获取到 r
         获取b属性：
@@ -96,7 +96,7 @@ export default {
 
     themeChoose(index) {
       index++
-      const theme = eval("this.theme" + index)
+      const theme = eval('this.theme' + index)
       const rgba1 = this.fromHexToRgba(theme['--transColor1'], 1)
       const rgba2 = this.fromHexToRgba(theme['--transColor2'], 1)
       this.copyToTheme(theme, rgba1, rgba2)

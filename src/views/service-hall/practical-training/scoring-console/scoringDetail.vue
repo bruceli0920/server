@@ -454,7 +454,7 @@ export default {
         });
       });
       const { code, msg } = await api.scoringsubmit(questionInfo);
-      if (code == 200) {
+      if (code === 200) {
         Message.success(msg);
         this.$router.push({
           path: "/sxfwdt/wdsx/sxpft",
@@ -490,7 +490,7 @@ export default {
         });
       });
       const { code, msg } = await api.scoringsave(questionInfo);
-      if (code == 200) {
+      if (code === 200) {
         Message.success(msg);
       } else {
         Message.warning(msg);

@@ -322,7 +322,7 @@ export default {
       return !this.$route?.meta?.hideMenu
     },
     nowRole() {
-      const a = this.roles?.find((item) => item.id == this.nowRoleId)
+      const a = this.roles?.find((item) => Number(item.id) === Number(this.nowRoleId))
       return a?.roleName || '--'
     },
     accountLabel() {
@@ -340,9 +340,9 @@ export default {
   created() {},
   methods: {
     handleClickControl() {
-      if (this.nowRoleId == 16) {
+      if (Number(this.nowRoleId) === 16) {
         this.$router.push('/sxfwdt/wdsx/sxczt')
-      } else if (this.nowRoleId == 15) {
+      } else if (Number(this.nowRoleId) === 15) {
         this.$router.push('/sxfwdt/wdsx/sxpftlist')
       } else {
         this.$router.push('/sxfwdt/wdsx/sxkztList')
@@ -360,7 +360,7 @@ export default {
         account: this.account
       }
       chooseRole(info).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$store.dispatch(
             'permission/setCurrentMenus',
             _.cloneDeep(res?.data?.menus || [])
@@ -483,7 +483,7 @@ export default {
         phone: this.phone,
         account: this.account
       })
-      if (code == 200) {
+      if (code === 200) {
         this.logout()
       }
     },
@@ -644,18 +644,19 @@ export default {
       this.loading = false
     },
     goPage(isLogin) {
+      const numberNowRoleId = Number(this.nowRoleId)
       // 平台管理员
-      if (this.nowRoleId == 13) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
+      if (numberNowRoleId === 13) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
       // 实训管理员
-      if (this.nowRoleId == 14) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
+      if (numberNowRoleId === 14) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
       // 评委
-      if (this.nowRoleId == 15) { return this.$router.push('/sxfwdt/wdsx/sxpftlist') }
+      if (numberNowRoleId === 15) { return this.$router.push('/sxfwdt/wdsx/sxpftlist') }
       // 实训人员
-      if (this.nowRoleId == 16) return this.$router.push('/sxfwdt/wdsx/sxczt')
+      if (numberNowRoleId === 16) return this.$router.push('/sxfwdt/wdsx/sxczt')
       // 观摩人员
-      if (this.nowRoleId == 17) return this.$router.push('/sxfwdt/gst')
+      if (numberNowRoleId === 17) return this.$router.push('/sxfwdt/gst')
       // 调度员角色
-      if (this.nowRoleId == 18) return this.$router.push('/sxfwdt/wdsx/dispatchplatformList')
+      if (numberNowRoleId === 18) return this.$router.push('/sxfwdt/wdsx/dispatchplatformList')
       if (isLogin) {
         this.$router.push('/')
       } else {
@@ -687,9 +688,13 @@ export default {
       this.loginType = type
       if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
       // 考号登录
-      if (type === 1) {}
+      if (type === 1) {
+        return
+      }
       // 账号登录
-      if (type === 2) {}
+      if (type === 2) {
+        return
+      }
     }
   }
 }

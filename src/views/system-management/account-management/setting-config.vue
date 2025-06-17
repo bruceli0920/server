@@ -1,27 +1,27 @@
 <template>
   <div class="setting-config">
     <div class="tags">
-      <el-tabs :tab-position="tabPosition" @tab-click="handleTab" v-model="activeName">
+      <el-tabs v-model="activeName" :tab-position="tabPosition" @tab-click="handleTab">
         <el-tab-pane
-          :label="item.name"
-          :name="String(index)"
           v-for="(item,index) in tabList"
           :key="index"
-        ></el-tab-pane>
+          :label="item.name"
+          :name="String(index)"
+        />
       </el-tabs>
       <el-button size="mini" type="primary" class="button" @click="handleAdd">新增平台信息</el-button>
     </div>
     <div class="right">
       <el-form
+        ref="ruleForm"
         :model="ruleForm"
         :rules="rules"
-        ref="ruleForm"
         label-width="150px"
         class="demo-ruleForm"
       >
         <div class="title">基本信息</div>
         <el-form-item label="环境名称" prop="name">
-          <el-input v-model="ruleForm.name" placeholder="请输入环境名称"></el-input>
+          <el-input v-model="ruleForm.name" placeholder="请输入环境名称" />
         </el-form-item>
         <el-form-item label="云平台" prop="type" class="select">
           <el-select
@@ -34,47 +34,47 @@
               :key="item.value"
               :label="item.label"
               :value="item.value"
-            ></el-option>
+            />
           </el-select>
         </el-form-item>
         <div class="title">运维侧信息</div>
         <el-form-item label="运维侧登录地址" prop="opsAddr">
-          <el-input v-model="ruleForm.opsAddr" placeholder="请输入平台侧登录地址"></el-input>
+          <el-input v-model="ruleForm.opsAddr" placeholder="请输入平台侧登录地址" />
         </el-form-item>
         <div class="title">运营侧信息</div>
         <el-form-item label="运营侧登录地址" prop="opeationAddr">
-          <el-input v-model="ruleForm.opeationAddr" placeholder="请输入租户侧登录地址"></el-input>
+          <el-input v-model="ruleForm.opeationAddr" placeholder="请输入租户侧登录地址" />
         </el-form-item>
         <el-form-item label="运营侧接口调用地址" prop="opeationApiUrl">
-          <el-input v-model="ruleForm.opeationApiUrl" placeholder="请输入平台接口调用地址"></el-input>
+          <el-input v-model="ruleForm.opeationApiUrl" placeholder="请输入平台接口调用地址" />
         </el-form-item>
         <el-form-item label="AccessKey" prop="opeationAk">
-          <el-input v-model="ruleForm.opeationAk" placeholder="请输入AccessKey"></el-input>
+          <el-input v-model="ruleForm.opeationAk" placeholder="请输入AccessKey" />
         </el-form-item>
         <el-form-item label="AccessKeySecret" prop="opeationSk">
-          <el-input v-model="ruleForm.opeationSk" placeholder="请输入AccessKeySecret"></el-input>
+          <el-input v-model="ruleForm.opeationSk" placeholder="请输入AccessKeySecret" />
         </el-form-item>
         <el-form-item label="regionId" prop="regionId">
-          <el-input v-model="ruleForm.regionId" placeholder="请输入regionId"></el-input>
+          <el-input v-model="ruleForm.regionId" placeholder="请输入regionId" />
         </el-form-item>
         <el-form-item label="zoneId" prop="azoneId">
-          <el-input v-model="ruleForm.azoneId" placeholder="请输入zoneId"></el-input>
+          <el-input v-model="ruleForm.azoneId" placeholder="请输入zoneId" />
         </el-form-item>
         <div class="title">堡垒机信息</div>
         <el-form-item label="堡垒机登录地址" prop="bastionAddr">
-          <el-input v-model="ruleForm.bastionAddr" placeholder="请输入堡垒机登录地址"></el-input>
+          <el-input v-model="ruleForm.bastionAddr" placeholder="请输入堡垒机登录地址" />
         </el-form-item>
         <el-form-item label="bastionUrl" prop="bastionUrl">
-          <el-input v-model="ruleForm.bastionUrl" placeholder="请输入bastionUrl"></el-input>
+          <el-input v-model="ruleForm.bastionUrl" placeholder="请输入bastionUrl" />
         </el-form-item>
         <el-form-item label="bastionAk" prop="bastionAk">
-          <el-input v-model="ruleForm.bastionAk" placeholder="请输入bastionAk"></el-input>
+          <el-input v-model="ruleForm.bastionAk" placeholder="请输入bastionAk" />
         </el-form-item>
         <el-form-item label="bastionSk" prop="bastionSk">
-          <el-input v-model="ruleForm.bastionSk" placeholder="请输入bastionSk"></el-input>
+          <el-input v-model="ruleForm.bastionSk" placeholder="请输入bastionSk" />
         </el-form-item>
         <el-form-item label="bastionInstanceId" prop="bastionInstanceId">
-          <el-input v-model="ruleForm.bastionInstanceId" placeholder="请输入bastionInstanceId"></el-input>
+          <el-input v-model="ruleForm.bastionInstanceId" placeholder="请输入bastionInstanceId" />
         </el-form-item>
         <el-form-item class="footer">
           <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
@@ -87,7 +87,7 @@
 <script>
 import api from '@/api/setting'
 export default {
-  name: 'settingconfig',
+  name: 'Settingconfig',
 
   data() {
     return {
@@ -96,12 +96,12 @@ export default {
       options: [
         {
           value: 1,
-          label: '国网云(阿里)',
+          label: '国网云(阿里)'
         },
         {
           value: 2,
-          label: '国网云(华为)',
-        },
+          label: '国网云(华为)'
+        }
       ],
       value: '',
       tabList: [],
@@ -121,30 +121,30 @@ export default {
         opeationSk: 'aaaa',
         opsAddr: 'aa',
         regionId: 'bjdc-1',
-        type: 1, //1阿里 2华为
+        type: 1 // 1阿里 2华为
       },
       rules: {
         name: [{ required: true, message: '请输入活动名称', trigger: 'blur' }],
         type: [
-          { required: true, message: '请选择云平台类型', trigger: 'blur' },
+          { required: true, message: '请选择云平台类型', trigger: 'blur' }
         ],
         opsAddr: [
-          { required: true, message: '请输入运维侧登录地址', trigger: 'blur' },
+          { required: true, message: '请输入运维侧登录地址', trigger: 'blur' }
         ],
         opeationApiUrl: [
           {
             required: true,
             message: '请输入运营侧接口调用地址',
-            trigger: 'blur',
-          },
+            trigger: 'blur'
+          }
         ],
         bastionAddr: [
-          { required: true, message: '请输入堡垒机登录地址', trigger: 'blur' },
+          { required: true, message: '请输入堡垒机登录地址', trigger: 'blur' }
         ],
         opeationAddr: [
-          { required: true, message: '请输入运营侧登录地址', trigger: 'blur' },
-        ],
-      },
+          { required: true, message: '请输入运营侧登录地址', trigger: 'blur' }
+        ]
+      }
     }
   },
   mounted() {
@@ -165,10 +165,10 @@ export default {
     handleTab(tab) {
       this.ruleForm = JSON.parse(JSON.stringify(this.tabList[tab._props.name]))
     },
-    //新增
+    // 新增
     async addPlantform() {
       const { code, msg } = await api.addPlantform(this.ruleForm)
-      if (code == 200) {
+      if (code === 200) {
         this.$message.success(msg)
         this.findAllplantform()
       }
@@ -195,7 +195,7 @@ export default {
           opsAddr: 'aa',
           regionId: 'bjdc-1',
           type: 1,
-          updateTime: null,
+          updateTime: null
         },
         {
           azoneId: 'bjdc-1-region',
@@ -216,13 +216,13 @@ export default {
           opsAddr: 'aa',
           regionId: 'bjdc-1',
           type: 2,
-          updateTime: null,
-        },
+          updateTime: null
+        }
       ]
       this.tabList = newData
       this.ruleForm = JSON.parse(JSON.stringify(this.tabList[this.activeName]))
       // const { code, msg, data } = await api.findAllplantform()
-      // if (code == 200) {
+      // if (code === 200) {
       //   // if (data) {
       //   console.log(data, 'data')
       //     for (const key in this.ruleForm) {
@@ -233,10 +233,10 @@ export default {
       //   }
       // }
     },
-    //修改
+    // 修改
     async updatePlantform() {
       const { code, msg, data } = await api.updatePlantform(this.ruleForm)
-      if (code == 200) {
+      if (code === 200) {
         this.$message.success(msg)
         this.findAllplantform()
       }
@@ -249,8 +249,8 @@ export default {
           return false
         }
       })
-    },
-  },
+    }
+  }
 }
 </script>
 <style lang="scss" scoped>

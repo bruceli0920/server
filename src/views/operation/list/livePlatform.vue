@@ -33,74 +33,77 @@
         *请按实验手册要求步骤完成操作，并将关键内容回填到下方答题区中保存提交
       </div>
       <editor-vue
-        class="editor"
         ref="editorVue"
+        class="editor"
         :content="content"
         @changeData="hChangeData"
       />
       <div style="text-align: center">
-        <span class="hint" style="margin: 0 10px"
-          >*请注意及时保存，防止丢失</span
-        >
-        <el-button class="button-append" type="primary" @click="save"
-          >保存</el-button
-        >
+        <span
+          class="hint"
+          style="margin: 0 10px"
+        >*请注意及时保存，防止丢失</span>
+        <el-button
+          class="button-append"
+          type="primary"
+          @click="save"
+        >保存</el-button>
         <el-button class="button-append" type="primary">提交</el-button>
       </div>
     </div>
     <handbook
-      :dialogVisible="dialogVisible"
+      :dialog-visible="dialogVisible"
       @closeDialog="closeDialog"
-    ></handbook>
+    />
   </div>
 </template>
 
 <script>
-import editorVue from "./editor.vue";
-import Handbook from "./handbook.vue";
-import api from "@/api/list";
+import editorVue from './editor.vue'
+import Handbook from './handbook.vue'
+import api from '@/api/list'
 export default {
-  props: ["itemDetail"],
   components: { editorVue, Handbook },
+  props: ['itemDetail'],
   data() {
     return {
       content: null,
       dialogVisible: false,
       manualList: [
         {
-          title: "步骤一",
+          title: '步骤一',
           content:
-            "对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。我们准备了有保障的联机加速服务，让玩家们在每场游戏竞技中斩获高分。我们不止于认真，更在乎你的输赢。对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。",
+            '对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。我们准备了有保障的联机加速服务，让玩家们在每场游戏竞技中斩获高分。我们不止于认真，更在乎你的输赢。对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。'
         },
         {
-          title: "步骤二",
+          title: '步骤二',
           content:
-            "对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。我们准备了有保障的联机加速服务，让玩家们在每场游戏竞技中斩获高分。我们不止于认真，更在乎你的输赢。对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。",
+            '对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。我们准备了有保障的联机加速服务，让玩家们在每场游戏竞技中斩获高分。我们不止于认真，更在乎你的输赢。对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。'
         },
         {
-          title: "步骤三",
+          title: '步骤三',
           content:
-            "对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。我们准备了有保障的联机加速服务，让玩家们在每场游戏竞技中斩获高分。我们不止于认真，更在乎你的输赢。对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。",
-        },
-      ],
-    };
+            '对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。我们准备了有保障的联机加速服务，让玩家们在每场游戏竞技中斩获高分。我们不止于认真，更在乎你的输赢。对游戏玩家来说，无论是团队FPS、MOBA竞技还是生存类游戏，稳定、低延迟是获胜的关键。'
+        }
+      ]
+    }
   },
   mounted() {},
   methods: {
-    //获取到富文本编辑器的内容
+    // 获取到富文本编辑器的内容
     hChangeData(editDataHtml) {
       // 获取最新的html数据
-      this.content = editDataHtml;
-      this.itemDetail.answerContent = this.content;
+      this.content = editDataHtml
+      this.itemDetail.answerContent = this.content
     },
     handleBack() {
-      this.$emit("changeFlag");
+      this.$emit('changeFlag')
     },
     check() {
-      this.dialogVisible = !this.dialogVisible;
+      this.dialogVisible = !this.dialogVisible
     },
     closeDialog() {
-      this.dialogVisible = !this.dialogVisible;
+      this.dialogVisible = !this.dialogVisible
     },
     async savePersonContent() {
       const {
@@ -111,22 +114,22 @@ export default {
         name,
         operationType,
         ...data
-      } = this.itemDetail;
-      const { code, msg } = await api.savePersonContent(data);
-      if (code == 200) {
-        this.$message.success(msg);
-        this.$emit("changeFlag",true);
+      } = this.itemDetail
+      const { code, msg } = await api.savePersonContent(data)
+      if (code === 200) {
+        this.$message.success(msg)
+        this.$emit('changeFlag', true)
       }
     },
     save() {
       if (this.content) {
-        this.savePersonContent();
+        this.savePersonContent()
       } else {
-        this.$message.error("请完成答题区内容！");
+        this.$message.error('请完成答题区内容！')
       }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

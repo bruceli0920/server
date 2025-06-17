@@ -158,13 +158,13 @@ export default {
     },
     // 新增题目
     async addUser() {
-      if (this.nowRoleId == 14) {
+      if (Number(this.nowRoleId) === 14) {
         this.form.userOrgName = this.unitList.find((v) => {
-          return v.value == this.form.userOrgId
+          return Number(v.value) === Number(this.form.userOrgId)
         })?.label
       }
       const { code, msg } = await api.addUser(this.form)
-      if (code == 200) {
+      if (code === 200) {
         this.$message.success(msg)
         this.closeDialog()
       } else {

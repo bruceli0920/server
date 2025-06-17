@@ -332,7 +332,7 @@ export default {
         // userId: 124
       }
       queryUserCourtDetail(params).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.detailInfo = res.data
           // 设置基本信息
           this.detailList.push({ key: 'baseInfo', data: res.data, refreshKey: this.$uuid() })

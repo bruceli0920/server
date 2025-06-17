@@ -6,7 +6,7 @@
           <span @click="handleStart">开始</span>
         </template></el-step>
       <el-step
-        v-for="(step, idx) in steps"
+        v-for="(step) in steps"
         :key="step.nodeCode"
         :title="step.nodeName"
         icon="el-icon-check"
@@ -26,8 +26,8 @@
       </el-step>
       <el-step
         :class="{
-          step_item_right: curStep == 10,
-          isFnish: status == 2,
+          step_item_right: Number(curStep) === 10,
+          isFnish: Number(status) === 2,
         }"
       >
         <template v-slot:title>
@@ -52,7 +52,6 @@
 </template>
 
 <script>
-import { Message } from 'element-ui'
 import { popInfos, popInfos2 } from './data.js'
 
 const obg = {
@@ -119,7 +118,7 @@ export default {
   },
   computed: {
     popLabel() {
-      if (this.popCode == 1) {
+      if (Number(this.popCode) === 1) {
         const popLabelArray = [
           this.popInfos2[this.platform]?.[this.popCode]?.label,
           this.popInfos2[this.platform]?.[this.popCode]?.label2
@@ -131,14 +130,14 @@ export default {
       }
     },
     popText() {
-      if (this.popCode == 1) {
+      if (Number(this.popCode) === 1) {
         const popTextArray = [
           this.popInfos2[this.platform]?.[this.popCode]?.text,
           this.popInfos2[this.platform]?.[this.popCode]?.text2
         ]
         return popTextArray
         // return this.popInfos2[this.platform]?.[this.popCode]?.text2;
-      } else if (this.popCode == 4) {
+      } else if (Number(this.popCode) === 4) {
         const text =
           this.popInfos2[this.platform]?.[this.popCode]?.text +
           `${this.thirdDrillId},
@@ -191,13 +190,13 @@ export default {
             }
           })
           const curClickNode = nSteps?.filter(
-            (v) => v.nodeCode == this.clickStep.nodeCode
+            (v) => Number(v.nodeCode) === Number(this.clickStep.nodeCode)
           )
           this.curCodeStatus = curClickNode?.[0]?.nodeStatus
           this.steps = nSteps
           // 查询是否有节点未完成
           const selectNode = nSteps.find(v => v.nodeStatus === 0)
-          if (this.status == 0) {
+          if (Number(this.status) === 0) {
             this.curStep = 0
             return
           } else if (this.status == 2 && !selectNode) {

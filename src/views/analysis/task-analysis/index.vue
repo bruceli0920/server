@@ -137,20 +137,18 @@ export default {
 
     getTableList() {
       this.loading = true
-
       findAllTrainerPointList(this.value)
         .then((res) => {
           const { msg, code, data } = res || {}
           this.loading = false
           if (code === 200) {
             this.trainingIds = data?.map((v) => v.trainingId)
-
             this.dealTable(data)
           } else {
             Message.warning(msg)
           }
         })
-        .catch((err) => {
+        .catch(() => {
           this.loading = false
         })
     },
@@ -166,7 +164,7 @@ export default {
             Message.warning(msg)
           }
         })
-        .catch((err) => {
+        .catch(() => {
           this.loading = false
         })
     },
@@ -174,7 +172,7 @@ export default {
     getTrainingIdRowArray(data) {
       this.rowArray = []
       for (let i = 0; i < data.length; i++) {
-        if (i == 0) {
+        if (i === 0) {
           this.rowArray.push(1)
           this.pos = 0
         } else {
@@ -244,7 +242,7 @@ export default {
     },
 
     ObjectSpanMethod({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex == 1) {
+      if (columnIndex === 1) {
         const _row = this.rowArray[rowIndex]
         const _col = _row ? 1 : 0
         return {

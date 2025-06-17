@@ -505,7 +505,7 @@ export default {
         trainingId,
       })
         .then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.startLoading = false;
             this.startBtnShow = false;
             this.fetchOperateConsoleDetail();
@@ -572,7 +572,7 @@ export default {
         .then((res) => {
           const { data = {} } = res;
           this.saveloading = false;
-          if (res.code == 200) {
+          if (res.code === 200) {
             if (data.status == 4) {
               this.$confirm("考试已被终止", "提示", {
                 confirmButtonText: "确认提交",

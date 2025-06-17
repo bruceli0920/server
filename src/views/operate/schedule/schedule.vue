@@ -6,15 +6,17 @@
           <el-radio-button
             label="阿里云平台"
             name="阿里云平台"
-          ></el-radio-button>
+          />
           <el-radio-button
             label="华为云平台"
             name="华为云平台"
-          ></el-radio-button>
+          />
         </el-radio-group>
-        <el-button class="button-append" type="primary" @click="handleAdd"
-          >创建排期</el-button
-        >
+        <el-button
+          class="button-append"
+          type="primary"
+          @click="handleAdd"
+        >创建排期</el-button>
       </el-col>
     </el-row>
     <div class="custome-canlendar">
@@ -25,7 +27,7 @@
               class="month-btn"
               icon="el-icon-arrow-left"
               @click="changeMonthByBtn('prev')"
-            ></el-button>
+            />
             <el-date-picker
               v-model="calendarValue"
               type="month"
@@ -33,12 +35,12 @@
               value-format="yyyy-MM"
               placeholder="选择月"
               @change="changeMonth"
-            ></el-date-picker>
+            />
             <el-button
               class="month-btn"
               icon="el-icon-arrow-right"
               @click="changeMonthByBtn('next')"
-            ></el-button>
+            />
           </div>
           <el-calendar v-model="calendarValue">
             <!--选中小红点-->
@@ -52,7 +54,7 @@
                     <div
                       v-if="
                         (item.dayInfo && item.scheduleType != 1) ||
-                        !item.scheduleType
+                          !item.scheduleType
                       "
                       is-item
                       class="itemNum"
@@ -69,7 +71,7 @@
     </div>
     <!-- 日程安排 -->
     <div class="schedule-list">
-      <div class="item" v-for="(item, index) in scheduleList" :key="index">
+      <div v-for="(item, index) in scheduleList" :key="index" class="item">
         <div>排期名称：{{ item.scheduleName }}</div>
         <div>申请单位: {{ item.company }}</div>
         <div>申请人: {{ item.createName }}</div>
@@ -79,41 +81,41 @@
     </div>
     <template v-if="dialogVisible">
       <add-dialog
-        :dialogVisible="dialogVisible"
-        @closeDialog="closeDialog"
+        :dialog-visible="dialogVisible"
         :platform="platform"
-      ></add-dialog>
+        @closeDialog="closeDialog"
+      />
     </template>
   </div>
 </template>
 
 <script>
-import addDialog from "../schedule/addDialog.vue";
-import api from "@/api/schedule";
+import addDialog from '../schedule/addDialog.vue'
+import api from '@/api/schedule'
 export default {
+  name: 'Schedule',
   components: { addDialog },
-  name: "schedule",
   props: {},
 
   data() {
     return {
-      activeTab: "阿里云平台",
-      platform: 1, //平台（1阿里云 2华为云）
-      calendarValue: "",
+      activeTab: '阿里云平台',
+      platform: 1, // 平台（1阿里云 2华为云）
+      calendarValue: '',
       activeday: [
-        { dayInfo: "2024-03-01", scheduleType: 2, residue: 10 },
-        { dayInfo: "2024-03-02", scheduleType: 2, residue: 20 },
-        { dayInfo: "2024-03-03", scheduleType: 2, residue: 30 },
-        { dayInfo: "2024-03-04", scheduleType: 1, residue: 40 },
-        { dayInfo: "2024-03-05", scheduleType: 1, residue: 50 },
-        { dayInfo: "2024-03-15", scheduleType: 2, residue: 50 },
-        { dayInfo: "2024-03-18", scheduleType: null, residue: 60 },
+        { dayInfo: '2024-03-01', scheduleType: 2, residue: 10 },
+        { dayInfo: '2024-03-02', scheduleType: 2, residue: 20 },
+        { dayInfo: '2024-03-03', scheduleType: 2, residue: 30 },
+        { dayInfo: '2024-03-04', scheduleType: 1, residue: 40 },
+        { dayInfo: '2024-03-05', scheduleType: 1, residue: 50 },
+        { dayInfo: '2024-03-15', scheduleType: 2, residue: 50 },
+        { dayInfo: '2024-03-18', scheduleType: null, residue: 60 }
       ], // 日历组件选中的日期，小红点，时间格式必须为yyyy-MM-dd，比如3月5号要写成03-05而不是3-5
       dialogVisible: false,
       model: {},
-      source: "add",
-      scheduleList: [],
-    };
+      source: 'add',
+      scheduleList: []
+    }
   },
 
   computed: {},
@@ -121,46 +123,46 @@ export default {
   watch: {},
 
   created() {
-    this.init();
+    this.init()
   },
 
   mounted() {},
 
   methods: {
     handleAdd() {
-      this.dialogVisible = true;
+      this.dialogVisible = true
     },
     handleTab(item) {
-      if (item == "阿里云平台") {
-        this.platform = 1;
-        this.init();
+      if (item === '阿里云平台') {
+        this.platform = 1
+        this.init()
       } else {
-        this.platform = 2;
-        this.init();
+        this.platform = 2
+        this.init()
       }
     },
     closeDialog() {
-      this.dialogVisible = false;
-      this.init();
+      this.dialogVisible = false
+      this.init()
     },
     // 获取系统当前月
     init() {
-      let cur = new Date();
+      const cur = new Date()
       this.calendarValue =
         cur.getFullYear() +
-        "-" +
+        '-' +
         this.formatDate(cur.getMonth() + 1) +
-        "-" +
-        this.formatDate(cur.getDate());
+        '-' +
+        this.formatDate(cur.getDate())
 
       // this.getCurMonthCanlendar();
-      this.getScheduleByDate(this.calendarValue, this.platform);
+      this.getScheduleByDate(this.calendarValue, this.platform)
     },
     // 获取选中日期所有日程
     async getScheduleByDate(day, item) {
-      const { msg, code, data } = await api.findAllScheduleInfo(day, item);
-      if (code == 200) {
-        this.scheduleList = data;
+      const { msg, code, data } = await api.findAllScheduleInfo(day, item)
+      if (code === 200) {
+        this.scheduleList = data
       }
     },
     // 获取选中月所有日程
@@ -168,82 +170,82 @@ export default {
       const { msg, code, data } = await api.findAllSchedule(
         this.calendarValue.slice(0, 7),
         this.platform
-      );
-      if (code == 200) {
-        this.activeday = data;
+      )
+      if (code === 200) {
+        this.activeday = data
       }
     },
     // 点击日历中的日期
     handleClickDate(data) {
-      this.getScheduleByDate(data.day, this.platform);
+      this.getScheduleByDate(data.day, this.platform)
     },
     formatDate(m) {
-      return m < 10 ? "0" + m : m;
+      return m < 10 ? '0' + m : m
     },
     // 月份切换
     changeMonth(val) {
       // 如果是当前月选择=当天日期
       // 如果是其他月=1号
-      let selval = new Date(val);
-      let selMon = selval.getMonth() + 1;
-      let cur = new Date();
-      let curMon = cur.getMonth() + 1;
+      const selval = new Date(val)
+      const selMon = selval.getMonth() + 1
+      const cur = new Date()
+      const curMon = cur.getMonth() + 1
       if (selMon === curMon) {
         this.calendarValue =
           cur.getFullYear() +
-          "-" +
+          '-' +
           this.formatDate(cur.getMonth() + 1) +
-          "-" +
-          this.formatDate(cur.getDate());
+          '-' +
+          this.formatDate(cur.getDate())
       } else {
-        this.calendarValue = val + "-" + "01";
+        this.calendarValue = val + '-' + '01'
       }
-      this.getCurMonthCanlendar();
-      this.getScheduleByDate(this.calendarValue, this.platform);
+      this.getCurMonthCanlendar()
+      this.getScheduleByDate(this.calendarValue, this.platform)
     },
     // 自定义切换上月下月
     changeMonthByBtn(txt) {
-      let realDate = new Date();
-      let realMonth = realDate.getMonth();
-      let cur = new Date(this.calendarValue);
-      let curM = cur.getMonth();
-      let curY = cur.getFullYear();
-      let resultM = "";
-      let resultY = "";
-      if (txt === "prev") {
+      const realDate = new Date()
+      const realMonth = realDate.getMonth()
+      const cur = new Date(this.calendarValue)
+      const curM = cur.getMonth()
+      const curY = cur.getFullYear()
+      let resultM = ''
+      let resultY = ''
+      if (txt === 'prev') {
         if (curM === 0) {
-          resultY = curY - 1;
-          resultM = 11;
+          resultY = curY - 1
+          resultM = 11
         } else {
-          resultY = curY;
-          resultM = curM - 1;
+          resultY = curY
+          resultM = curM - 1
         }
-      } else if (txt === "next") {
+      } else if (txt === 'next') {
         if (curM === 11) {
-          resultY = curY + 1;
-          resultM = 0;
+          resultY = curY + 1
+          resultM = 0
         } else {
-          resultY = curY;
-          resultM = curM + 1;
+          resultY = curY
+          resultM = curM + 1
         }
       }
-      let resultDate = resultM === realMonth ? realDate.getDate() : "01";
+      const resultDate = resultM === realMonth ? realDate.getDate() : '01'
       this.calendarValue =
-        resultY + "-" + this.formatDate(resultM + 1) + "-" + resultDate;
-      this.getCurMonthCanlendar();
-      this.getScheduleByDate(this.calendarValue, this.platform);
+        resultY + '-' + this.formatDate(resultM + 1) + '-' + resultDate
+      this.getCurMonthCanlendar()
+      this.getScheduleByDate(this.calendarValue, this.platform)
     },
     getClass(data, arr) {
-      const select = arr.find((v) => v.dayInfo === data.day);
+      const select = arr.find((v) => v.dayInfo === data.day)
       if (select) {
-        if (select.scheduleType === 2) return "color1";
-        if (select.scheduleType === 1) return "color2";
-        return "spandate";
+        if (select.scheduleType === 2) return 'color1'
+        if (select.scheduleType === 1) return 'color2'
+        return 'spandate'
       }
-      return "";
-    },
-  },
-};
+      return ''
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

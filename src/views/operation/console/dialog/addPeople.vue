@@ -33,8 +33,7 @@
             :key="item.user_id"
             :label="item.user_id"
             :value="item.user_id"
-            >{{ item.user_name }}</el-checkbox
-          >
+          >{{ item.user_name }}</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
       <!-- <el-form-item label="确认添加人员:">
@@ -53,9 +52,9 @@
 </template>
 
 <script>
-import api from "@/api/group";
+import api from '@/api/group'
 export default {
-  props: ["dialogPeople", "value", "label", "itemDetail"],
+  props: ['dialogPeople', 'value', 'label', 'itemDetail'],
 
   data() {
     return {
@@ -85,106 +84,106 @@ export default {
       playersData: [],
       ruleForm: {
         opeContentId: null,
-        groups: "",
+        groups: '',
         players: [],
-        playerIds: [],
+        playerIds: []
       },
       groupId: null,
       rules: {
         groups: [
-          { required: true, message: "请选择人员群组", trigger: "change" },
+          { required: true, message: '请选择人员群组', trigger: 'change' }
         ],
         playerIds: [
           {
-            type: "array",
+            type: 'array',
             required: true,
-            message: "请至少选择一个演练人员",
-            trigger: "change",
-          },
-        ],
-      },
-    };
+            message: '请至少选择一个演练人员',
+            trigger: 'change'
+          }
+        ]
+      }
+    }
   },
   watch: {
     value: {
       handler(nVal) {
-        this.ruleForm.playerIds = nVal;
+        this.ruleForm.playerIds = nVal
       },
       deep: true,
-      immediate: true,
+      immediate: true
     },
     label: {
       handler(nVal) {
-        this.ruleForm.players = nVal || [];
+        this.ruleForm.players = nVal || []
       },
       deep: true,
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   created() {
-    this.queryGroups();
-    this.ruleForm.opeContentId = this.itemDetail.opeContentId;
+    this.queryGroups()
+    this.ruleForm.opeContentId = this.itemDetail.opeContentId
   },
   methods: {
     // 查询演练人员
     async queryUserInfoByRole() {
-      this.peopleList = [];
+      this.peopleList = []
       const { msg, code, data } = await api.queryUserInfoByRole(
         this.groupId,
         this.roleId
-      );
-      if (code == 200) {
-        this.peopleList = data;
-        const selectGroup = this.groupList.find((v) => v.id === this.groupId);
-        selectGroup.peopleList = data;
-        this.peopleList = selectGroup.peopleList || [];
+      )
+      if (code === 200) {
+        this.peopleList = data
+        const selectGroup = this.groupList.find((v) => v.id === this.groupId)
+        selectGroup.peopleList = data
+        this.peopleList = selectGroup.peopleList || []
       }
     },
     // 查询所有的群组
     async queryGroups() {
-      const { msg, code, data } = await api.queryGroups();
-      if (code == 200) {
+      const { msg, code, data } = await api.queryGroups()
+      if (code === 200) {
         this.groupList = data.map((v) => {
-          return { ...v, peopleList: [], peoples: [] };
-        });
+          return { ...v, peopleList: [], peoples: [] }
+        })
       }
     },
     handleClose(done) {
-      this.$emit("closePeople", this.ruleForm);
+      this.$emit('closePeople', this.ruleForm)
     },
     confirm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          let allPeoples = [];
+          let allPeoples = []
           this.groupList.forEach((g) => {
-            allPeoples = [...allPeoples, ...g.peopleList];
-          });
-          const names = [];
+            allPeoples = [...allPeoples, ...g.peopleList]
+          })
+          const names = []
           this.ruleForm.playerIds.forEach((el) => {
-            const data = allPeoples.find((item) => item.user_id == el);
-            names.push(data.user_name);
+            const data = allPeoples.find((item) => item.user_id == el)
+            names.push(data.user_name)
             // if (!this.playersData.includes(data)) {
             //   this.playersData.push(data)
             // }
-          });
-          this.ruleForm.players = names;
-          this.$emit("input", this.ruleForm.playerIds);
-          this.$emit("update:label", this.ruleForm.players);
-          this.handleClose();
+          })
+          this.ruleForm.players = names
+          this.$emit('input', this.ruleForm.playerIds)
+          this.$emit('update:label', this.ruleForm.players)
+          this.handleClose()
         } else {
-          return false;
+          return false
         }
-      });
+      })
     },
     handleChange(item) {
-      this.groupId = item;
-      this.queryUserInfoByRole();
+      this.groupId = item
+      this.queryUserInfoByRole()
     },
     handleClick(item) {
-      this.ruleForm.playerIds = item;
-    },
-  },
-};
+      this.ruleForm.playerIds = item
+    }
+  }
+}
 </script>
 
 <style scoped>

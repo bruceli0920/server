@@ -378,7 +378,7 @@ export default {
       }
 
       const res = await queryPracticeStatus(params)
-      if (res.code == 200) {
+      if (res.code === 200) {
         // this.$router.push({
         //   path: "/sxgst",
         //   query: { trainingId: this.activityInfo.id },
@@ -393,7 +393,7 @@ export default {
       const trainingId = this.activityInfo.id
 
       const res = await queryPracticeStatusToPft(trainingId)
-      if (res.code == 200) {
+      if (res.code === 200) {
         this.$router.push({
           path: '/sxfwdt/wdsx/sxpft',
           query: { trainingId: trainingId }

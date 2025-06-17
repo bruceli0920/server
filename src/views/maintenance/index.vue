@@ -509,7 +509,7 @@ export default {
     // 删除数据
     handleDeleteItem(row) {
       api.deleteMaintenanceVersion({ id: row.componentId }).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           api.selectComponentInfo({
             moduleName: row.moduleName,
@@ -586,7 +586,7 @@ export default {
         ...this.addRowData
       }
       api.insertCloudVersion(formData).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
           api.platformVersionList({ platformType: '' }).then(res => {
@@ -612,7 +612,7 @@ export default {
         ...this.addItemData
       }
       api.addMaintenanceVersion(formData).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
           this.getTableList()
@@ -626,7 +626,7 @@ export default {
         ...this.addItemData
       }
       api.addMaintenanceVersion(formData).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
           this.getTableList()
@@ -643,7 +643,7 @@ export default {
         idList: (idLists || []).join(',')
       }
       api.deleteComponent(data).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
           this.getTableList()
