@@ -186,15 +186,15 @@ export default {
   border: 1px solid #ccc;
   margin-bottom: 5px;
   &.edit-content-readonly {
-    background-color: #F5F7FA;
+    // background-color: #F5F7FA;
     border-color: #E4E7ED;
-    color: #C0C4CC;
-    cursor: not-allowed;
+    // color: #C0C4CC;
+    // cursor: not-allowed;
     ::v-deep .w-e-text-container {
-      background-color: #F5F7FA;
+      // background-color: #F5F7FA;
       border-color: #E4E7ED;
-      color: #C0C4CC;
-      cursor: not-allowed;
+      // color: #C0C4CC;
+      // cursor: not-allowed;
     }
   }
 }
