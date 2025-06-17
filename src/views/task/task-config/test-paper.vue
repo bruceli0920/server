@@ -8,7 +8,7 @@
         <div class="topic-info">
           <div class="topic-info-item item-30">{{ `课题${index + 1}：${item.name}` }}</div>
           <!-- <div class="topic-info-item item-25">{{`（共计${setTotalScore(item)}分，考试时间${setTotalTimeConsuming(item)}min）`}}</div> -->
-          <div class="topic-info-item item-25">{{ `（共计${setTotalScore(item)}分，考试时间${item.duration || 0}min）` }}</div>
+          <div class="topic-info-item item-25">{{ `（共计${setTotalScore(item)}分，考试时间${item.duration || 0}分钟）` }}</div>
           <div class="topic-info-item item-15">{{ `课题分类：${item.topicTypeName}` }}</div>
           <div class="topic-info-item item-15">{{ `云平台：${item.platformName}` }}</div>
           <div class="topic-info-item item-15">{{ `场景类别：${item.categoryName}` }}</div>
