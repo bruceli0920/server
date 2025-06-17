@@ -187,7 +187,7 @@ export default {
     getOptions() {
       // 获取标签列表
       api.sceneLabelList().then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.searchFields[1].options = (res.data || []).map(v => {
             return { id: v.id, name: v.label }
           })

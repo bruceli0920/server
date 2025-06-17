@@ -147,7 +147,7 @@ export default {
         pageNum: this.pageInfo.currentPage
       }
       const { code, msg, data } = await api.pageTopicType(params)
-      if (code == 200) {
+      if (code === 200) {
         this.total = data.total
         this.tableData = data.list
       }
@@ -176,7 +176,7 @@ export default {
     handleDelete(row) {
       this.$open('删除确认', '是否确认删除当前课题分类', async() => {
         const { msg, code } = await api.deleteTopicType(row.id)
-        if (code == 200) {
+        if (code === 200) {
           this.$message.success(msg)
           this.getTableList()
         } else {
@@ -190,7 +190,7 @@ export default {
         params.isListed = 2
         this.$open('下架确认', '是否确认下架当前试题', async() => {
           const { msg, code } = await api.putOrOffTOpContent(params)
-          if (code == 200) {
+          if (code === 200) {
             this.$message.success(msg)
             this.getTableList()
           } else {
@@ -201,7 +201,7 @@ export default {
         params.isListed = 1
         this.$open('上架确认', '是否确认上架当前试题', async() => {
           const { msg, code } = await api.putOrOffTOpContent(params)
-          if (code == 200) {
+          if (code === 200) {
             this.$message.success(msg)
             this.getTableList()
           } else {

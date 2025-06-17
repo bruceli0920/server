@@ -6,9 +6,9 @@
     :before-close="closeDialog"
   >
     <el-form
+      ref="ruleForm"
       :model="form"
       :rules="rules"
-      ref="ruleForm"
       label-width="130px"
       label-position="left"
     >
@@ -17,14 +17,14 @@
           v-model="form.name"
           placeholder="请输入名称"
           :disabled="titleData == 2"
-        ></el-input>
+        />
       </el-form-item>
       <el-form-item label="简介：" prop="describes">
         <el-input
           v-model="form.describes"
           type="textarea"
           :disabled="titleData == 2"
-        ></el-input>
+        />
       </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer">
@@ -35,28 +35,28 @@
 </template>
 
 <script>
-import api from "@/api/topic";
-import { mapGetters } from "vuex";
+import api from '@/api/topic'
+import { mapGetters } from 'vuex'
 export default {
-  props: ["detailData", "dialogVisible", "titleData"],
+  props: ['detailData', 'dialogVisible', 'titleData'],
   computed: {
-    ...mapGetters(["userName"]),
+    ...mapGetters(['userName'])
   },
   watch: {
     userName: {
       handler() {
-        return (this.form.createName = this.userName);
+        return (this.form.createName = this.userName)
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   data() {
     return {
       durationList: [
-        { id: 1, name: "90分钟" },
-        { id: 2, name: "60分钟" },
+        { id: 1, name: '90分钟' },
+        { id: 2, name: '60分钟' }
       ],
-      title: ["新增课题分类", "修改课题分类", "查看课题分类"],
+      title: ['新增课题分类', '修改课题分类', '查看课题分类'],
       form: {
         name: null,
         // duration: null,
@@ -65,32 +65,32 @@ export default {
         createTime: null,
         updateTime: null,
         createName: null,
-        updateName: null,
+        updateName: null
       },
       rules: {
-        name: [{ required: true, message: "请输入名称", trigger: "blur" }],
-        describes: [{ required: true, message: "请输入简介", trigger: "blur" }],
+        name: [{ required: true, message: '请输入名称', trigger: 'blur' }],
+        describes: [{ required: true, message: '请输入简介', trigger: 'blur' }],
         status: [
-          { required: true, message: "请选择是否上下架", trigger: "change" },
+          { required: true, message: '请选择是否上下架', trigger: 'change' }
         ],
         duration: [
-          { required: true, message: "请填写课时时间", trigger: "change" },
-        ],
-      },
-    };
+          { required: true, message: '请填写课时时间', trigger: 'change' }
+        ]
+      }
+    }
   },
   mounted() {
-    this.echoData();
+    this.echoData()
   },
   methods: {
-    //新增题目
+    // 新增题目
     async insertTopic() {
-      const { code, msg } = await api.insertTopicType(this.form);
-      if (code == 200) {
-        this.$message.success(msg);
-        this.closeDialog();
+      const { code, msg } = await api.insertTopicType(this.form)
+      if (code === 200) {
+        this.$message.success(msg)
+        this.closeDialog()
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     // 编辑数据回显
@@ -98,8 +98,8 @@ export default {
       if (this.detailData) {
         for (const key in this.form) {
           if (Object.hasOwnProperty.call(this.detailData, key)) {
-            this.form[key] = this.detailData[key];
-            this.form.id = this.detailData.id;
+            this.form[key] = this.detailData[key]
+            this.form.id = this.detailData.id
           }
         }
       }
@@ -107,31 +107,31 @@ export default {
     confirm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.detailData ? this.updateTopic() : this.insertTopic(); // 判断是编辑还是新增
+          this.detailData ? this.updateTopic() : this.insertTopic() // 判断是编辑还是新增
         } else {
-          return false;
+          return false
         }
-      });
+      })
     },
 
     // 修改
     async updateTopic() {
-      this.form.updateName = this.form.createName;
-      const { msg, code } = await api.updateTopicType(this.form);
+      this.form.updateName = this.form.createName
+      const { msg, code } = await api.updateTopicType(this.form)
       if (code === 200) {
-        this.$message.success(msg);
-        this.closeDialog();
+        this.$message.success(msg)
+        this.closeDialog()
       } else {
-        this.$message.error(msg);
+        this.$message.error(msg)
       }
     },
     // 关闭弹窗
     closeDialog() {
-      this.$refs["ruleForm"].resetFields();
-      this.$emit("closeDialog", false);
-    },
-  },
-};
+      this.$refs['ruleForm'].resetFields()
+      this.$emit('closeDialog', false)
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>

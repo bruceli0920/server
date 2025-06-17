@@ -245,7 +245,7 @@ export default {
       }
       const questionsFun = this.editType === 'add' ? addQuestions : updateQuestions
       questionsFun(params).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.questionConfigVisible = false
           this.$message.success(res.msg)
           this.getQuestionsList()
@@ -274,7 +274,7 @@ export default {
     handleDelete(qs, index) {
       this.$open('删除确认', '确定删除题目？', () => {
         deleteQuestions({ id: qs.id || '' }).then(res => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             this.getQuestionsList()
           } else {
@@ -305,7 +305,7 @@ export default {
         formData.append('excel', item.raw)
       })
       importQuestions(formData).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.displayFileImport = false
           this.$message.success(res.msg)
           this.getQuestionsList()

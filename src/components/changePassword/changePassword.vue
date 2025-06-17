@@ -258,7 +258,7 @@ export default {
       this.ruleForm.newPassword = this.ruleForm.newPassword.replace(/\s/g, '')
     },
     togglePasswordVisibility(val) {
-      if (val == 1) {
+      if (val === 1) {
         this.passwordVisible = !this.passwordVisible
       } else if (val === 2) {
         this.passwordVisibleN = !this.passwordVisibleN

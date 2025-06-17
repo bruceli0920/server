@@ -275,7 +275,7 @@ export default {
   methods: {
     async trainingconfigdetails(id) {
       const { code, msg, data } = await api.trainingconfigdetails(this.training_id, 3)
-      if (code == 200 && data) {
+      if (code === 200 && data) {
         Object.keys(data).forEach((i) => {
           this.detailInfo[i] = data[i]
         })
@@ -331,7 +331,7 @@ export default {
       //   }
       // })
       // api.configtopic(params).then((res) => {
-      //   if (res.code == 200) {
+      //   if (res.code === 200) {
       //     this.$message.success(res.msg)
       //     this.trainingconfigdetails(this.selectTopic.id)
       //   } else {
@@ -364,7 +364,7 @@ export default {
           sceneId: el.id
         }
         api.deletetopicscene(data).then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             this.tableData.forEach((v) => {
               if (v.id === item.id) {
@@ -410,7 +410,7 @@ export default {
           topicId: topicItem.id || ''
         })
         .then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.sceneData = _.cloneDeep(res.data || [])
             this.visibleTestInfo.tableData = this.sceneData.filter(
               (v) => v.name.indexOf(this.keyWords) !== -1
@@ -516,7 +516,7 @@ export default {
         }
       })
       api.configtopic(params).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           if (!flag) {
             this.$message.success(res.msg)
           }

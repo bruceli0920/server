@@ -241,7 +241,7 @@ export default {
     initData() {
       // 获取成效分析信息
       getEffectivenessAnalysisDetail().then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.totalPeopleNum = res?.data?.totalPeopleNum ?? 0 // 人员数量
           this.totalTrainingNum = res?.data?.totalTrainingNum ?? 0 // 活动数量
           this.totalTopicNum = res?.data?.totalTopicNum ?? 0 // 课题数量

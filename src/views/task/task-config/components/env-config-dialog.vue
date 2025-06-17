@@ -1,198 +1,198 @@
 <template>
-    <el-dialog title="环境配置信息" width="50%" :visible.sync="dialogVisible" @close="handleClose" :modal="modal">
-        <el-row class="row-item header">
-            <div class="title">人员：{{ data.userName }}</div>
-            <el-button @click="handleAddConfig" type="primary">新 增</el-button>
-        </el-row>
-        <el-row class="row-item main">
-            <div v-if="!personnelConfigList || !personnelConfigList.length" class="is-empty">暂无数据</div>
-            <div v-for="(item,index) in personnelConfigList" :key="index" class="config-list">
-                <div class="config-content">
-                    <el-form :model="item" :rules="rules" ref="ruleForm" label-width="100px">
-                        <el-row>
-                            <el-form-item prop="supportsSystemId" label="涉及资源">
-                                <el-select v-model="item.supportsSystemId" placeholder="请选择资源类型">
-                                    <el-option v-for="op in resourcesTypeList" :key="op.id" :label="op.name" :value="op.id" :disabled="setDisabled(op)"></el-option>
-                                </el-select>
-                            </el-form-item>
-                        </el-row>
-                        <el-row>
-                            <el-col :span="12">
-                                <el-form-item prop="accountName" label="账号">
-                                    <el-input v-model="item.accountName" placeholder="请输入账号"></el-input>
-                                </el-form-item>
-                            </el-col>
-                            <el-col :span="12">
-                                <el-form-item prop="accountPassword" label="密码">
-                                    <el-input v-model="item.accountPassword" placeholder="请输入密码"></el-input>
-                                </el-form-item>
-                            </el-col>
-                        </el-row>
-                    </el-form>
-                </div>
-                <div class="config-btn">
-                    <div class="config-btn-item">
-                        <el-button type="primary" @click="handleUpdate(item, index)">{{ setBtnName(item) }}</el-button>
-                    </div>
-                    <div class="config-btn-item">
-                        <el-button type="primary" @click="handleDelete(item, index)">删 除</el-button>
-                    </div>
-                </div>
-            </div>
-        </el-row>
-        <!-- <span slot="footer" class="dialog-footer">
+  <el-dialog title="环境配置信息" width="50%" :visible.sync="dialogVisible" :modal="modal" @close="handleClose">
+    <el-row class="row-item header">
+      <div class="title">人员：{{ data.userName }}</div>
+      <el-button type="primary" @click="handleAddConfig">新 增</el-button>
+    </el-row>
+    <el-row class="row-item main">
+      <div v-if="!personnelConfigList || !personnelConfigList.length" class="is-empty">暂无数据</div>
+      <div v-for="(item,index) in personnelConfigList" :key="index" class="config-list">
+        <div class="config-content">
+          <el-form ref="ruleForm" :model="item" :rules="rules" label-width="100px">
+            <el-row>
+              <el-form-item prop="supportsSystemId" label="涉及资源">
+                <el-select v-model="item.supportsSystemId" placeholder="请选择资源类型">
+                  <el-option v-for="op in resourcesTypeList" :key="op.id" :label="op.name" :value="op.id" :disabled="setDisabled(op)" />
+                </el-select>
+              </el-form-item>
+            </el-row>
+            <el-row>
+              <el-col :span="12">
+                <el-form-item prop="accountName" label="账号">
+                  <el-input v-model="item.accountName" placeholder="请输入账号" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item prop="accountPassword" label="密码">
+                  <el-input v-model="item.accountPassword" placeholder="请输入密码" />
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+        </div>
+        <div class="config-btn">
+          <div class="config-btn-item">
+            <el-button type="primary" @click="handleUpdate(item, index)">{{ setBtnName(item) }}</el-button>
+          </div>
+          <div class="config-btn-item">
+            <el-button type="primary" @click="handleDelete(item, index)">删 除</el-button>
+          </div>
+        </div>
+      </div>
+    </el-row>
+    <!-- <span slot="footer" class="dialog-footer">
             <el-button @click="handleClose">取 消</el-button>
             <el-button type="primary" @click="handleSubmit">确 定</el-button>
         </span> -->
-    </el-dialog>
+  </el-dialog>
 </template>
 <script>
 import { mapGetters } from 'vuex'
 import { selectSupports, addSupports, updateSupports, deleteSupports } from '@/api/task/index.js'
-import _ from "lodash";
+import _ from 'lodash'
 
 const resourcesTypeList = [
-    { id: 1, name: '运营侧账号' },
-    { id: 2, name: '堡垒机账号' },
-    { id: 3, name: '运维侧账号' }
+  { id: 1, name: '运营侧账号' },
+  { id: 2, name: '堡垒机账号' },
+  { id: 3, name: '运维侧账号' }
 ]
 export default {
-    name: 'PersonnelConfigDialog',
-    props: {
-        value: {
-            type: Boolean,
-            default: false
-        },
-        modal: {
-            type: Boolean,
-            default: true
-        },
-        data: {
-            type: Object,
-            default: () =>{}
-        }
+  name: 'PersonnelConfigDialog',
+  props: {
+    value: {
+      type: Boolean,
+      default: false
     },
-    data() {
-        return {
-            dialogVisible: false,
-            resourcesTypeList,
-            personnelConfigList: [],
-            rowData: {
-                supportsSystemId: '',
-                accountName: '',
-                accountPassword: ''
-            },
-            rules: {
-                supportsSystemId:  [{ required: true, message: "请选择资源类型", trigger: "chenge" }],
-                accountName: [{ required: true, message: "请输入账号", trigger: "blur" }],
-                accountPassword: [{ required: true, message: "请输入密码", trigger: "blur" }],
-            }
-        }
+    modal: {
+      type: Boolean,
+      default: true
     },
-    watch: {
-        value: {
-            handler(nVal) {
-                this.dialogVisible = nVal
-            },
-            immediate: true
-        }
-    },
-    computed: {
-        ...mapGetters(["userId", "userName"])
-    },
-    mounted() {
-        this.initData()
-    },
-    methods: {
-        initData() {
-            this.getSupportsList()
-        },
-        getSupportsList() {
-            selectSupports({trainingId: this.data?.trainingId || '', userId: this.data?.userId || ''}).then(res => {
-                if (res.code == 200) {
-                    this.personnelConfigList = res.data || []
-                } else {
-                    this.$message.warning(res.msg)
-                }
-            })
-        },
-        handleClose() {
-            this.$emit('input', false)
-        },
-        handleDelete(item, index) {
-            if (!item.id) return this.personnelConfigList.splice(index, 1)
-            deleteSupports({ supportId: item.id }).then(res => {
-                if (res.code == 200) {
-                    this.$message.success(res.msg)
-                    this.getSupportsList()
-                } else {
-                     this.$message.error(res.msg)
-                }
-            })
-        },
-        handleUpdate(item, index) {
-            const ruleFormNodes = this.$refs.ruleForm
-            let flag = false
-            ruleFormNodes[index].validate(val => {
-                if (val) flag = val
-            })
-            if (!flag) return
-            const params = {
-                userId: this.data?.userId || '',
-                trainingId: this.data?.trainingId || '',
-                supportsSystemId: item.supportsSystemId,
-                accountName: item.accountName,
-                accountPassword: item.accountPassword,
-                operator: this.userId,
-                operatorName: this.userName,
-            }
-            if (item.id) {
-                params.id = item.id
-                updateSupports(params).then(res => {
-                    if (res.code == 200) {
-                        this.$message.success(res.msg)
-                        this.getSupportsList()
-                    } else {
-                        this.$message.error(res.msg)
-                    }
-                })
-            } else {
-                addSupports(params).then(res => {
-                    if (res.code == 200) {
-                        this.$message.success(res.msg)
-                        this.getSupportsList()
-                    } else {
-                        this.$message.error(res.msg)
-                    }
-                })
-            }
-        },
-        handleAddConfig() {
-            const item = _.cloneDeep(this.rowData)
-            this.personnelConfigList.push(item)
-        },
-        handleSubmit() {
-            let count = 0
-            const ruleFormNodes = this.$refs.ruleForm
-            ruleFormNodes.forEach(v => {
-                v.validate(val => {
-                    if (val) count++
-                })
-            })
-            // 如果校验全部通过
-            if (count === ruleFormNodes.length) {
-                this.$emit('input', false)
-            }
-        },
-        setDisabled(op) {
-            const select = this.personnelConfigList.find(v => v.supportsSystemId === op.id )
-            return !!select 
-        },
-        setBtnName(item) {
-            if (item.id) return '修 改'
-            return '确 定'
-        }
+    data: {
+      type: Object,
+      default: () => {}
     }
+  },
+  data() {
+    return {
+      dialogVisible: false,
+      resourcesTypeList,
+      personnelConfigList: [],
+      rowData: {
+        supportsSystemId: '',
+        accountName: '',
+        accountPassword: ''
+      },
+      rules: {
+        supportsSystemId: [{ required: true, message: '请选择资源类型', trigger: 'chenge' }],
+        accountName: [{ required: true, message: '请输入账号', trigger: 'blur' }],
+        accountPassword: [{ required: true, message: '请输入密码', trigger: 'blur' }]
+      }
+    }
+  },
+  watch: {
+    value: {
+      handler(nVal) {
+        this.dialogVisible = nVal
+      },
+      immediate: true
+    }
+  },
+  computed: {
+    ...mapGetters(['userId', 'userName'])
+  },
+  mounted() {
+    this.initData()
+  },
+  methods: {
+    initData() {
+      this.getSupportsList()
+    },
+    getSupportsList() {
+      selectSupports({ trainingId: this.data?.trainingId || '', userId: this.data?.userId || '' }).then(res => {
+        if (res.code === 200) {
+          this.personnelConfigList = res.data || []
+        } else {
+          this.$message.warning(res.msg)
+        }
+      })
+    },
+    handleClose() {
+      this.$emit('input', false)
+    },
+    handleDelete(item, index) {
+      if (!item.id) return this.personnelConfigList.splice(index, 1)
+      deleteSupports({ supportId: item.id }).then(res => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+          this.getSupportsList()
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    handleUpdate(item, index) {
+      const ruleFormNodes = this.$refs.ruleForm
+      let flag = false
+      ruleFormNodes[index].validate(val => {
+        if (val) flag = val
+      })
+      if (!flag) return
+      const params = {
+        userId: this.data?.userId || '',
+        trainingId: this.data?.trainingId || '',
+        supportsSystemId: item.supportsSystemId,
+        accountName: item.accountName,
+        accountPassword: item.accountPassword,
+        operator: this.userId,
+        operatorName: this.userName
+      }
+      if (item.id) {
+        params.id = item.id
+        updateSupports(params).then(res => {
+          if (res.code === 200) {
+            this.$message.success(res.msg)
+            this.getSupportsList()
+          } else {
+            this.$message.error(res.msg)
+          }
+        })
+      } else {
+        addSupports(params).then(res => {
+          if (res.code === 200) {
+            this.$message.success(res.msg)
+            this.getSupportsList()
+          } else {
+            this.$message.error(res.msg)
+          }
+        })
+      }
+    },
+    handleAddConfig() {
+      const item = _.cloneDeep(this.rowData)
+      this.personnelConfigList.push(item)
+    },
+    handleSubmit() {
+      let count = 0
+      const ruleFormNodes = this.$refs.ruleForm
+      ruleFormNodes.forEach(v => {
+        v.validate(val => {
+          if (val) count++
+        })
+      })
+      // 如果校验全部通过
+      if (count === ruleFormNodes.length) {
+        this.$emit('input', false)
+      }
+    },
+    setDisabled(op) {
+      const select = this.personnelConfigList.find(v => v.supportsSystemId === op.id)
+      return !!select
+    },
+    setBtnName(item) {
+      if (item.id) return '修 改'
+      return '确 定'
+    }
+  }
 }
 </script>
 <style lang="scss" scoped>

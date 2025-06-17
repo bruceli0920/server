@@ -61,7 +61,7 @@ export function fileCheck(file, arr, str, size) {
   var extarr = arr
   let flag = true
 
-  if (extarr.indexOf(ext) == -1) {
+  if (extarr.indexOf(ext) === -1) {
     flag = false
     Message.error(str)
   }

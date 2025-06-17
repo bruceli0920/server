@@ -567,7 +567,7 @@ export default {
         '确定回退课题？',
         () => {
           api.resetTopic({ topicId: item.id }).then(res => {
-            if (res.code == 200) {
+            if (res.code === 200) {
               this.$message.success(res.msg)
               this.initData()
             }
@@ -604,7 +604,7 @@ export default {
     // 保存扭转状态
     handleSave() {
       confirmTraining({ id: this.basicData?.id || '' }).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.$router.push({
             path: '/topic/sxrwpz'
@@ -622,7 +622,7 @@ export default {
         operator: this.userName
       }
       topicconfigsubmit(params).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.$router.push({
             path: '/topic/sxrwpz'
@@ -652,7 +652,7 @@ export default {
     handleQuestionDelete(row) {
       this.$open('删除确认', '确定删除当前题目？', () => {
         deleteQuestions({ id: row.id || '' }).then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             queryQuestionByScene({ sceneId: row.sceneId || '' }).then((res) => {
               this.tableData.forEach((t) => {
@@ -676,7 +676,7 @@ export default {
       }
       const questionsFun = updateQuestions
       questionsFun(params).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           queryQuestionByScene({
             sceneId: this.questionItem?.sceneId || ''
@@ -703,7 +703,7 @@ export default {
           topicId: row.topicId || ''
         }
         removeActivityPersonnel(params).then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             this.initData(this.currentCollapseKey)
           } else {
@@ -787,7 +787,7 @@ export default {
         formData.append('trainingId', String(this.trainingId))
       })
       importTraineesSupport(formData).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.displayFileImport = false
           this.$message.success(res.msg)
           this.initData(this.selectTopic?.id)
@@ -806,7 +806,7 @@ export default {
         formData.append('userId', String(this.userId))
       })
       importAllSceneQuestions(formData).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.displayFileImport = false
           this.$message.success(res.msg)
           this.initData(this.selectTopic?.id)
@@ -825,7 +825,7 @@ export default {
         formData.append('userId', String(this.userId))
       })
       checkImportAllSceneQuestions(formData).then(async(res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.displayFileImport = false
           this.$message.success(res.msg)
           if (this.selectTopic) {
@@ -877,7 +877,7 @@ export default {
         formData.append('userName', this.userName)
       })
       uploadTrainFiles(formData).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.handbookUpload = false
           this.$message.success(res.msg)
           this.initData(this.currentCollapseKey)
@@ -894,7 +894,7 @@ export default {
       }
       this.$open('删除确认', '确认删除该文件？', () => {
         deleteTrainFiles(params).then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             this.initData(this.currentCollapseKey)
           } else {

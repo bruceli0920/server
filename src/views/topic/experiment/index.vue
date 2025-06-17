@@ -343,7 +343,7 @@ export default {
         })
       })
       api.sceneLabelList().then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.allTagList = res.data
         }
       })
@@ -445,7 +445,7 @@ export default {
         userId: this.userId
       }
       api.syncthirdscenes(params).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.handleReset()
         } else {
@@ -479,7 +479,7 @@ export default {
         ...this.addRowData
       }
       api.addscene(formData).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
           this.handleReset()
@@ -494,7 +494,7 @@ export default {
         sceneId: this.dialogInfo.data?.id || ''
       }
       api.deletescene(data).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogVisible = false
           this.handleReset()
@@ -525,7 +525,7 @@ export default {
           sceneId: row.id || '',
           onOrOff: row.onOffStatus == 1 ? 0 : 1 // 0：下架  1：上架
         }).then(res => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             this.getTableList()
           } else {
@@ -550,7 +550,7 @@ export default {
       this.indeterminate = null
       this.checkAll = false
       api.sceneLabel({ id: row.id }).then(res => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.tagInfo.list = res?.data?.labelId || []
           this.tagInfo.difficulty = res?.data?.difficulty || ''
           this.indeterminate = this.tagInfo.list.length > 0 && this.tagInfo.list.length < this.allTagList.length
@@ -576,7 +576,7 @@ export default {
         sceneId: this.tagInfo.sceneId
       })
         .then(res => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$message.success(res.msg)
             this.dialogInfo.dialogVisible = false
           } else {

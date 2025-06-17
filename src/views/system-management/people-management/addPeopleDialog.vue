@@ -138,7 +138,7 @@ export default {
         unitId: this.nowRoleId == 13 ? '' : this.userOrgId // 公司code（平台管理员：unitId为空，查询所有 ；实训管理员：unitId必传）
       }
       const { code, msg, data } = await api.selectUsersUnit(params)
-      if (code == 200) {
+      if (code === 200) {
         this.unitList = data?.map((v) => {
           return { value: Number(v.unitCode), label: v.unitName }
         })
@@ -150,7 +150,7 @@ export default {
         roleId: this.nowRoleId || '' // 角色id
       }
       const { code, msg, data } = await api.selectUsersRole(params)
-      if (code == 200) {
+      if (code === 200) {
         this.roleList = data.map((v) => {
           return { value: v.id, label: v.roleName }
         })

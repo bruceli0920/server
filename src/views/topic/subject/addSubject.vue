@@ -214,7 +214,7 @@ export default {
         pageSize: this.pagination.pageSize || 10
       }
       const { code, msg, data } = await api.selectTrainingList(params)
-      if (code == 200) {
+      if (code === 200) {
         this.total = data.total
         this.tableData = data.list
       }
@@ -226,7 +226,7 @@ export default {
     },
     handleUpdate(row, flag) {
       api.allTopic(row?.id).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$set(row, 'child', res.data)
           this.detailInfo = row
           if (flag) {
@@ -250,7 +250,7 @@ export default {
     },
     rowClick(row, event, column) {
       api.allTopic(row?.id).then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           this.$set(row, 'child', res.data)
         }
       })
@@ -298,7 +298,7 @@ export default {
     handleExpandChange(row, expandRows) {
       if (expandRows?.length) {
         api.allTopic(row?.id).then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             this.$set(row, 'child', res.data)
           }
         })
