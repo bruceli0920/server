@@ -499,7 +499,7 @@ export default {
     // 撤销
     revokeRow() {
       const userIds = [this.dialogInfo.data.id]
-      api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
+      api.revokeTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
         if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogFormVisible = false

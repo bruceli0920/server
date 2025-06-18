@@ -159,6 +159,14 @@ export default {
       params
     })
   },
+  // 人员审核-撤销人员
+  revokeTrainees(params) {
+    return request({
+      url: '/trainees/revokeTrainees',
+      method: 'GET',
+      params
+    })
+  },
   // 人员配置-审核完成
   approveTraineesList(params) {
     return request({
