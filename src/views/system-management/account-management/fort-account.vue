@@ -179,16 +179,16 @@ export default {
         setting: [{ required: true, message: '请选择所属环境', trigger: 'change' }]
       },
       updateRowFields: [
-        { span: 24, prop: 'oldPassWord', label: '原密码', type: 'input', config: {}},
-        { span: 24, prop: 'newPassWord', label: '新密码', type: 'input', config: {}}
+        { span: 24, prop: 'old', label: '原密码', type: 'input', config: {}},
+        { span: 24, prop: 'new', label: '新密码', type: 'input', config: {}}
       ],
       updateRowData: {
-        oldPassWord: '',
-        newPassWord: ''
+        old: null,
+        new: null
       },
       updateRules: {
-        oldPassWord: [{ required: true, message: '请输入旧密码', trigger: 'blur' }],
-        newPassWord: [{ required: true, message: '请输入新密码', trigger: 'blur' }]
+        old: [{ required: true, message: '请输入旧密码', trigger: 'blur' }],
+        new: [{ required: true, message: '请输入新密码', trigger: 'blur' }]
       },
       importFields: [
         { span: 24, prop: 'file', label: '文件', slotName: 'fileImport' }

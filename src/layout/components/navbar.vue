@@ -646,13 +646,13 @@ export default {
     goPage(isLogin) {
       const numberNowRoleId = Number(this.nowRoleId)
       // 平台管理员
-      if (numberNowRoleId === 13) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
+      if (numberNowRoleId === 13) { return this.$router.push('/sxfwdt/sxkztList') }
       // 实训管理员
-      if (numberNowRoleId === 14) { return this.$router.push('/sxfwdt/wdsx/sxkztList') }
+      if (numberNowRoleId === 14) { return this.$router.push('/sxfwdt/sxkztList') }
       // 评委
-      if (numberNowRoleId === 15) { return this.$router.push('/sxfwdt/wdsx/sxpftlist') }
+      if (numberNowRoleId === 15) { return this.$router.push('/sxfwdt/sxpftlist') }
       // 实训人员
-      if (numberNowRoleId === 16) return this.$router.push('/sxfwdt/wdsx/sxczt')
+      if (numberNowRoleId === 16) return this.$router.push('/sxfwdt/sxczt')
       // 观摩人员
       if (numberNowRoleId === 17) return this.$router.push('/sxfwdt/gst')
       // 调度员角色
@@ -667,7 +667,13 @@ export default {
       this.$router.push('/')
     },
     enterInto() {
-      this.$router.push('/sxfwdt')
+      if (this.menuList && this.menuList.length) {
+        this.$router.push({
+          path: this.menuList[0]?.path || '/'
+        })
+      } else {
+        this.$router.push('/')
+      }
     },
     togglePasswordVisibility() {
       this.passwordVisible = !this.passwordVisible
