@@ -50,9 +50,15 @@
           </template>
           <template #btnSlot="scoped">
             <el-button
+              v-if="scoped.row.userStatus && scoped.row.userStatus === 9"
               type="text"
               @click="handleUpdate(scoped)"
             >修 改</el-button>
+            <el-button
+              v-else
+              type="text"
+              @click="handleReject(scoped)"
+            >驳 回</el-button>
           </template>
         </ex-table>
         <!-- <div class="table-footer">
@@ -396,6 +402,13 @@ export default {
       this.filePactList = []
       this.dialogInfo.dialogFormVisible = true
     },
+    handleReject(scoped) {
+      this.dialogInfo.data = scoped.row
+      this.dialogInfo.type = 'reject'
+      this.dialogInfo.title = '确认驳回'
+      this.dialogInfo.dialogWidth = '25%'
+      this.dialogInfo.dialogFormVisible = true
+    },
     // 删除人员
     handleDelete() {
       if (!this.selectionData.length) { return this.$message.warning('请选择需要驳回的人员') }
@@ -409,6 +422,7 @@ export default {
       if (this.dialogInfo.type === 'delete') return this.deleteRow()
       if (this.dialogInfo.type === 'update') return this.updateRow()
       if (this.dialogInfo.type === 'batchAdd') return this.batchAddRow()
+      if (this.dialogInfo.type === 'reject') return this.rejectRow()
     },
     addRow() {
       const refNode = this.$refs?.systemForm?.getRef()
@@ -447,7 +461,18 @@ export default {
         if (res.code === 200) {
           this.$message.success(res.msg)
           this.dialogInfo.dialogFormVisible = false
-
+          this.initData()
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    rejectRow() {
+      const userIds = [this.dialogInfo.data.id]
+      api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+          this.dialogInfo.dialogFormVisible = false
           this.initData()
         } else {
           this.$message.error(res.msg)
