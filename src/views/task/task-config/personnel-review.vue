@@ -53,12 +53,17 @@
               v-if="scoped.row.userStatus && scoped.row.userStatus === 9"
               type="text"
               @click="handleUpdate(scoped)"
-            >修 改</el-button>
-            <el-button
-              v-else
-              type="text"
-              @click="handleReject(scoped)"
-            >驳 回</el-button>
+            >修改</el-button>
+            <template v-else>
+              <el-button
+                type="text"
+                @click="handleReject(scoped)"
+              >驳回</el-button>
+              <el-button
+                type="text"
+                @click="handleRevoke(scoped)"
+              >撤销</el-button>
+            </template>
           </template>
         </ex-table>
         <!-- <div class="table-footer">
@@ -123,6 +128,7 @@
         </div>
         <el-button type="text" @click="handleDownload">下载模板</el-button>
       </div>
+      <div v-else-if="dialogInfo.type === 'revoke'">确认撤销所选人员？</div>
       <div v-else>确认驳回所选人员？</div>
       <div slot="footer" class="dialog-footer">
         <el-button
@@ -153,7 +159,7 @@ import {
   activityPersonnelExport,
   generateApi
 } from '@/api/task'
-import _ from 'lodash'
+// import _ from 'lodash'
 
 const validatePhone = (rule, value, callback) => {
   const phoneReg = /^1[3|4|5|6|7|8|9][0-9]{9}$/g
@@ -208,7 +214,8 @@ export default {
         {
           prop: '',
           label: '操作',
-          columnConfig: { width: '120px' },
+          columnConfig: { width: '170px' },
+          align: 'left',
           slotName: 'btnSlot'
         }
       ],
@@ -409,6 +416,13 @@ export default {
       this.dialogInfo.dialogWidth = '25%'
       this.dialogInfo.dialogFormVisible = true
     },
+    handleRevoke(scoped) {
+      this.dialogInfo.data = scoped.row
+      this.dialogInfo.type = 'revoke'
+      this.dialogInfo.title = '确认撤销'
+      this.dialogInfo.dialogWidth = '25%'
+      this.dialogInfo.dialogFormVisible = true
+    },
     // 删除人员
     handleDelete() {
       if (!this.selectionData.length) { return this.$message.warning('请选择需要驳回的人员') }
@@ -423,6 +437,7 @@ export default {
       if (this.dialogInfo.type === 'update') return this.updateRow()
       if (this.dialogInfo.type === 'batchAdd') return this.batchAddRow()
       if (this.dialogInfo.type === 'reject') return this.rejectRow()
+      if (this.dialogInfo.type === 'revoke') return this.revokeRow()
     },
     addRow() {
       const refNode = this.$refs?.systemForm?.getRef()
@@ -452,6 +467,7 @@ export default {
           }
         })
     },
+    // 批量驳回
     deleteRow() {
       const userIds = []
       this.selectionData?.forEach((item) => {
@@ -467,7 +483,21 @@ export default {
         }
       })
     },
+    // 驳回
     rejectRow() {
+      const userIds = [this.dialogInfo.data.id]
+      api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+          this.dialogInfo.dialogFormVisible = false
+          this.initData()
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    // 撤销
+    revokeRow() {
       const userIds = [this.dialogInfo.data.id]
       api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
         if (res.code === 200) {
