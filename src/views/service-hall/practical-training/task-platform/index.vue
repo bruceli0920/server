@@ -4,8 +4,17 @@
       <template v-if="lists && lists.length">
         <div v-for="item,index in lists" :key="item.id" class="list-item" :class="[(index + 1) % 5 === 0 ? 'row-last-item' : '', `list-item-${item.trainingState || 1}`]">
           <div class="item-top" :class="[`item-top-${item.trainingState || 1}`]">
-            <div class="info-name">{{ item.trainingName || '--' }}</div>
-            <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime) }}</div>
+            <div class="info-name">
+              <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
+                <template #content>
+                  <div class="item-tooltip">
+                    {{ item.trainingName || '--' }}
+                  </div>
+                </template>
+                <span>{{ item.trainingName || '--' }}</span>
+              </el-tooltip>
+            </div>
+            <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime, 'MM月DD日') }}</div>
           </div>
           <div class="item-center">
             <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
@@ -157,7 +166,10 @@ export default {
       //     return { id: id + 1 }
       //   })
     },
-    setDate(dateStr) {
+    setDate(dateStr, formatStr) {
+      if (formatStr) {
+        return dayjs(dateStr).format(formatStr)
+      }
       return dayjs(dateStr).format('YYYY年MM月DD日') || '--年--月--日'
     },
     getStatuLabel(statu) {
@@ -168,7 +180,6 @@ export default {
       return '--'
     },
     handleClick(item) {
-      console.log(item)
       if (item.trainingState && item.trainingState === 1) {
         this.searchData.userUnitId = this.userOrgName
         this.searchData.account = this.account
@@ -223,8 +234,7 @@ $color3: #E6A23C;
       width: 100%;
       .list-item {
         position: relative;
-        width: calc((100% - 4 * 16px) / 5);
-        height: 320px;
+        width: calc((100% - 4 * 20px) / 5);
         min-width: 320px;
         margin-bottom: 16px;
         margin-right: 16px;
@@ -234,7 +244,7 @@ $color3: #E6A23C;
         justify-content: space-between;
         border: 1px solid $color1;
         &.row-last-item {
-          margin-right: 0;
+          margin-right: 16px;
         }
         &.list-item-1 {
           border-color: $color1;
@@ -246,7 +256,6 @@ $color3: #E6A23C;
           border-color: $color3;
         }
         .item-top {
-          flex: 1;
           background-color: $color1;
           display: flex;
           flex-direction: column;
@@ -262,11 +271,17 @@ $color3: #E6A23C;
             background-color: $color3;
           }
           .info-name {
-            flex: 1;
+            height: 80px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #ffffff;
+            span {
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              overflow: hidden;
+              padding: 4px 8px;
+            }
           }
           .info-date {
             height: 28px;
@@ -280,9 +295,9 @@ $color3: #E6A23C;
         }
         .item-center {
           position: relative;
-          height: 50px;
-          margin: 12px 6px;
-          line-height: 24px;
+          height: 40px;
+          margin: 6px;
+          line-height: 22px;
           /*将元素内部的子元素按照垂直方向排列*/
           display: -webkit-box;
           -webkit-box-orient: vertical;
@@ -292,19 +307,21 @@ $color3: #E6A23C;
           -webkit-line-clamp: 2; // 限制元素内部的文本行数。
           text-overflow: ellipsis; // 将超出元素高度的文本内容显示为省略号
           color: #606266;
+          font-size: 14px;
           .item-center-desc {
             height: 100%;
           }
         }
         .item-bottom {
           position: relative;
-          height: 60px;
-          padding: 8px;
+          height: 48px;
+          padding: 4px 8px;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
           border-top: 1px solid $color1;
           color: $color1;
+          font-size: 14px;
           &.item-bottom-1 {
             border-top: 1px solid $color1;
             color: $color1;
@@ -319,10 +336,10 @@ $color3: #E6A23C;
           }
           .info-status {
             position: absolute;
-            bottom: 8px;
+            bottom: 4px;
             right: 8px;
             border: 1px solid $color1;
-            padding: 8px 12px;
+            padding: 4px 12px;
             color: $color1;
             border-radius: 4px;
             cursor: pointer;
@@ -333,10 +350,12 @@ $color3: #E6A23C;
             &.info-status-2 {
               border-color: $color2;
               color: $color2;
+              cursor: not-allowed;
             }
             &.info-status-3 {
               border-color: $color3;
               color: $color3;
+              cursor: not-allowed;
             }
           }
         }
