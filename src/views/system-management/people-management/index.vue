@@ -53,7 +53,7 @@
         <el-table-column prop="userOrgName" label="所在单位" />
         <el-table-column prop="roleName" label="人员角色">
           <template slot-scope="scope">
-            {{ scope.row.roleName.join(",") }}</template>
+            {{ setRoleName(scope.row) }}</template>
         </el-table-column>
         <el-table-column prop="account" label="账号" />
         <el-table-column prop="status" label="人员状态">
@@ -62,13 +62,18 @@
           ><span :class="[scope.row.status == 0 ? '' : 'color']">
             {{ scope.row.status == 0 ? "正常" : "禁用" }}</span></template>
         </el-table-column>
-        <el-table-column label="操作">
+        <el-table-column label="操作" width="200">
           <template slot-scope="scope">
             <el-button
               type="text"
               size="mini"
               @click="handleUpdate(scope.row)"
             >编辑</el-button>
+            <el-button
+              type="text"
+              size="mini"
+              @click="handleUpdatePhone(scope.row)"
+            >更换手机号</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -87,6 +92,23 @@
       :detail-info="detailInfo"
       @closeDialog="closeDialog"
     />
+    <!-- 更换手机号码 -->
+    <el-dialog
+      v-if="dialogVisiblePhone"
+      title="更换手机号码"
+      :visible.sync="dialogVisiblePhone"
+      width="30%"
+    >
+      <el-form ref="formPhone" :model="formData" label-width="80px" :rules="formRules">
+        <el-form-item label="手机号码" prop="phone">
+          <el-input v-model="formData.phone" />
+        </el-form-item>
+      </el-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisiblePhone = false">取 消</el-button>
+        <el-button type="primary" @click="commitPhone">确 定</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -96,7 +118,17 @@ import AddPeopleDialog from './addPeopleDialog.vue'
 import { Message } from 'element-ui'
 import api from '@/api/peopleManage'
 import { mapGetters } from 'vuex'
+import { queryUnitListApi } from '@/api/task/index.js'
+import { encrypt } from '@/utils/sm4' // sm4加密
 
+const validatePhone = (rule, value, callback) => {
+  const phoneReg = /^1[3|4|5|6|7|8|9][0-9]{9}$/g
+  if (!!value && !phoneReg.test(value)) {
+    callback(new Error('请输入正确的手机号码'))
+  } else {
+    callback()
+  }
+}
 const listingStatusOptions = []
 export default {
   name: 'PeopleManagement',
@@ -141,12 +173,23 @@ export default {
       pageInfo: {
         pageSize: 20,
         currentPage: 1
+      },
+      dialogVisiblePhone: false,
+      formData: {
+        userId: '',
+        phone: ''
+      },
+      formRules: {
+        phone: [
+          { required: true, message: '请填写手机号码', trigger: 'input' },
+          { validator: validatePhone, trigger: ['blur', 'change'] }
+        ]
       }
     }
   },
   mounted() {
     this.initData()
-    if (this.nowRoleId == 14) {
+    if (Number(this.nowRoleId) === 14) {
       this.searchFields = [
         {
           span: 5,
@@ -182,8 +225,9 @@ export default {
         roleId: this.nowRoleId || '', // 角色id
         unitId: userOrgId // 公司code（平台管理员：unitId为空，查询所有 ；实训管理员：unitId必传）
       }
-      const { code, msg, data } = await api.selectUsersUnit(params)
-      if (code == 200) {
+      // const { code, msg, data } = await api.selectUsersUnit(params)
+      const { code, msg, data } = await queryUnitListApi(params)
+      if (code === 200) {
         this.$nextTick(() => {
           this.searchFields[0].options = data?.map((v) => {
             return { value: v.unitCode, label: v.unitName }
@@ -192,7 +236,7 @@ export default {
       }
     },
     async getTableList() {
-      const userOrgId = this.nowRoleId == 13 ? null : this.userOrgId
+      const userOrgId = Number(this.nowRoleId) === 13 ? null : this.userOrgId
       const { currentPage, pageSize } = this.pageInfo
       const params = {
         roleId: this.nowRoleId || '', // 角色id
@@ -202,10 +246,12 @@ export default {
         pageSize: pageSize
       }
       const { code, msg, data } = await api.selectUsersByRole(params)
-      if (code == 200) {
+      if (code === 200) {
         this.tableData = data.list
         this.total = data.total
         this.stateButton()
+      } else {
+        this.$message.error(msg)
       }
     },
     setClassName() {
@@ -221,12 +267,12 @@ export default {
           return item.status === 9
         }) // 禁用更新正常
         this.$nextTick(() => {
-          if (recoverList && recoverList.length == this.tableData.length) {
+          if (recoverList && recoverList.length === this.tableData.length) {
             this.buttonVisible = false
             this.buttonVisibleR = true
           } else if (
             disabledList &&
-            disabledList.length == this.tableData.length
+            disabledList.length === this.tableData.length
           ) {
             this.buttonVisible = true
             this.buttonVisibleR = false
@@ -241,7 +287,7 @@ export default {
       if (!this.standardStatus) {
         return 1
       } else {
-        if (row.statusName == this.standardStatus) {
+        if (row.statusName === this.standardStatus) {
           return 1
         }
         return 0
@@ -289,10 +335,10 @@ export default {
       } else {
         this.standardStatus = ''
       }
-      if (this.standardStatus && this.standardStatus == '正常') {
+      if (this.standardStatus && this.standardStatus === '正常') {
         this.buttonVisible = false
         this.buttonVisibleR = true
-      } else if (this.standardStatus && this.standardStatus == '禁用') {
+      } else if (this.standardStatus && this.standardStatus === '禁用') {
         this.buttonVisibleR = false
         this.buttonVisible = true
       } else {
@@ -302,6 +348,37 @@ export default {
     closeDialog() {
       this.dialogVisible = !this.dialogVisible
       this.getTableList()
+    },
+    handleUpdatePhone(row) {
+      this.formData.userId = row.id || ''
+      this.formData.phone = ''
+      this.dialogVisiblePhone = true
+    },
+    commitPhone() {
+      this.$refs.formPhone.validate((valid) => {
+        if (valid) {
+          const params = {
+            userId: this.formData.userId,
+            phone: encrypt(this.formData.phone)
+          }
+          api.updatePhoneApi(params).then(res => {
+            if (res.code === 200) {
+              this.$message.success(res.msg)
+              this.getTableList()
+            } else {
+              this.$message.error(res.msg)
+            }
+          }).finally(() => {
+            this.dialogVisiblePhone = false
+          })
+        }
+      })
+    },
+    setRoleName(row) {
+      if (row.roleName) {
+        return row.roleName.join(',')
+      }
+      return '--'
     }
   }
 }

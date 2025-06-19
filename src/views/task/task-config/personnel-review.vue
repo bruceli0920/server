@@ -159,6 +159,7 @@ import {
   activityPersonnelExport,
   generateApi
 } from '@/api/task'
+import { encrypt } from '@/utils/sm4' // sm4加密
 // import _ from 'lodash'
 
 const validatePhone = (rule, value, callback) => {
@@ -308,7 +309,7 @@ export default {
         ],
         userPhone: [
           // { required: true, message: "请填写手机号码", trigger: "input" },
-          { validator: validatePhone, trigger: ['blur'] }
+          { validator: validatePhone, trigger: ['blur', 'change'] }
         ]
       },
       dialogInfo: {
@@ -378,7 +379,7 @@ export default {
       this.searchFields.forEach((v) => {
         this.$set(v.config, 'readonly', false)
       })
-      this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur'] }]
+      this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur', 'change'] }]
       this.dialogInfo.dialogFormVisible = true
     },
     handleUpdate(scoped) {
@@ -400,6 +401,7 @@ export default {
           this.$set(v.config, 'readonly', false)
         }
       })
+      this.rules.userPhone = []
       this.dialogInfo.dialogFormVisible = true
     },
     handleBatchAdd() {
@@ -454,6 +456,11 @@ export default {
               trainingId,
               userId: '',
               userUnit: userUnitObj?.label || ''
+            }
+            // 如果手机号码是可编辑的 需要加密处理
+            const phoneField = this.searchFields.find(v => v.prop === 'userPhone')
+            if (phoneField && phoneField.config && !phoneField.config.readonly) {
+              params.userPhone = encrypt(params.userPhone)
             }
             const addFun = this.searchData.isJudge === 1 ? addJudeApi : addTrainessApi
             addFun(params).then((res) => {
@@ -524,6 +531,11 @@ export default {
               trainingId,
               userId: this.dialogInfo.data?.userId || '',
               userUnit: userUnitObj?.label || ''
+            }
+            // 如果手机号码是可编辑的 需要加密处理
+            const phoneField = this.searchFields.find(v => v.prop === 'userPhone')
+            if (phoneField && phoneField.config && !phoneField.config.readonly) {
+              params.userPhone = encrypt(params.userPhone)
             }
             updateTrainessApi(params).then((res) => {
               if (res.code === 200) {
@@ -662,7 +674,7 @@ export default {
       this.searchFields.forEach((v) => {
         this.$set(v.config, 'readonly', false)
       })
-      this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur'] }]
+      this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur', 'change'] }]
     }
   }
 }
