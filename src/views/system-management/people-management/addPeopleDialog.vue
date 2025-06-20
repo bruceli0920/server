@@ -140,7 +140,6 @@ export default {
     ...mapGetters(['nowRoleId', 'userOrgId'])
   },
   async mounted() {
-    console.log(this.titleData, this.titleData === 1, 'ggg')
     await this.getSelectUsersUnit()
     await this.getSelectUsersRole()
     if (this.titleData === 1) {
@@ -225,7 +224,16 @@ export default {
 
     // 修改群组
     async updateUser() {
-      const { msg, code } = await api.updateUser(this.form)
+      const params = {
+        id: this.form?.id ?? '',
+        roleId: (this.form?.roleId || []).filter(v => !!v),
+        userName: this.form?.userName ?? '',
+        account: this.form?.account ?? '',
+        phone: this.form?.phone ?? '',
+        userOrgId: this.form?.userOrgId ?? '',
+        userOrgName: this.form?.userOrgName ?? ''
+      }
+      const { msg, code } = await api.updateUser(params)
       if (code === 200) {
         this.$message.success(msg)
         this.closeDialog()
@@ -238,7 +246,7 @@ export default {
         // phone: this.form.phone
         account: this.form.account
       })
-      if (code == 200) {
+      if (code === 200) {
         Message.success(msg)
         this.isDisabled = true
       } else {
