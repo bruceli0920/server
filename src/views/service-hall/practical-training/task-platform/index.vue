@@ -95,7 +95,7 @@ export default {
           prop: 'userUnitId',
           label: '单位',
           minWidth: '220',
-          type: 'select',
+          type: 'input',
           options: [],
           config: { filterable: true },
           disabled: true
