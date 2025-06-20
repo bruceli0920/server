@@ -151,6 +151,7 @@ import {
   updateTrainessApi,
   queryCompanyCode
 } from '@/api/home'
+import { queryUnitListApi } from '@/api/task/index.js'
 import { puclicDownloadExcel } from '@/api/public'
 import {
   activityPersonnelTemplate,
@@ -175,12 +176,6 @@ export default {
   name: 'PersonnelConfig',
   components: {
     BasicInfo
-  },
-  computed: {
-    ...mapGetters(['userName']),
-    displayAddFileBtn() {
-      return !this.filePactList.length
-    }
   },
   data() {
     return {
@@ -329,6 +324,12 @@ export default {
       selectUnitUserList: [] // 当前选中单位下的可选人员列表
     }
   },
+  computed: {
+    ...mapGetters(['userName']),
+    displayAddFileBtn() {
+      return !this.filePactList.length
+    }
+  },
   watch: {
     value: {
       handler(nVal) {
@@ -352,7 +353,7 @@ export default {
       })
     },
     getCompanyList() {
-      queryCompanyCode().then((res) => {
+      queryUnitListApi().then((res) => {
         this.searchFields[0].options = (res.data || []).map((v) => {
           return { ...v, value: v.unitCode, label: v.unitName }
         })
