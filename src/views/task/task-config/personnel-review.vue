@@ -148,8 +148,8 @@ import api from '@/api/topic'
 import {
   addTrainessApi, // 新增实训人员
   addJudeApi, // 新增评委
-  updateTrainessApi,
-  queryCompanyCode
+  updateTrainessApi
+  // queryCompanyCode
 } from '@/api/home'
 import { queryUnitListApi } from '@/api/task/index.js'
 import { puclicDownloadExcel } from '@/api/public'
