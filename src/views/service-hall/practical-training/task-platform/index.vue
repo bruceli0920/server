@@ -27,8 +27,8 @@
             </el-tooltip>
           </div>
           <div class="item-bottom" :class="[`item-bottom-${item.trainingState || 1}`]">
-            <div>组织单位：{{ item.unitName || '--' }}</div>
-            <div>截止时间：{{ setDate(item.expirationTime) }}</div>
+            <div class="item-bottom-org">组织单位：{{ item.unitName || '--' }}</div>
+            <div class="item-bottom-date">截止时间：{{ setDate(item.expirationTime) }}</div>
             <div class="info-status" :class="[`info-status-${item.trainingState || 1}`]" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default {
 <style lang="scss" scoped>
 @import "~@/styles/mixin.scss";
 @import "~@/styles/variables.scss";
-$color1: #09B28E;
+$color1: rgba(9, 178, 142, 0.9);
 $color2: #909399;
 $color3: #E6A23C;
 .task-platform {
@@ -242,18 +242,18 @@ $color3: #E6A23C;
         display: inline-flex;
         flex-direction: column;
         justify-content: space-between;
-        border: 1px solid $color1;
+        border: 1px solid #E4E7ED;
         &.row-last-item {
           margin-right: 16px;
         }
         &.list-item-1 {
-          border-color: $color1;
+          // border-color: $color1;
         }
         &.list-item-2 {
-          border-color: $color2;
+          // border-color: $color2;
         }
         &.list-item-3 {
-          border-color: $color3;
+          // border-color: $color3;
         }
         .item-top {
           background-color: $color1;
@@ -262,13 +262,13 @@ $color3: #E6A23C;
           justify-content: space-between;
           padding: 8px;
           &.item-top-1 {
-            background-color: $color1;
+            // background-color: $color1;
           }
           &.item-top-2 {
-            background-color: $color2;
+            // background-color: $color2;
           }
           &.item-top-3 {
-            background-color: $color3;
+            // background-color: $color3;
           }
           .info-name {
             height: 80px;
@@ -319,20 +319,26 @@ $color3: #E6A23C;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          border-top: 1px solid $color1;
+          border-top: 1px solid #E4E7ED;
           color: $color1;
           font-size: 14px;
           &.item-bottom-1 {
-            border-top: 1px solid $color1;
+            // border-top: 1px solid $color1;
             color: $color1;
           }
           &.item-bottom-2 {
-            border-top: 1px solid $color2;
+            // border-top: 1px solid $color2;
             color: $color2;
           }
           &.item-bottom-3 {
-            border-top: 1px solid $color3;
+            // border-top: 1px solid $color3;
             color: $color3;
+          }
+          .item-bottom-org {
+            color: $color1;
+          }
+          .item-bottom-date {
+            color: #F56C6C;
           }
           .info-status {
             position: absolute;
@@ -343,6 +349,7 @@ $color3: #E6A23C;
             color: $color1;
             border-radius: 4px;
             cursor: pointer;
+            background-color: #F2F6FC;
             &.info-status-1 {
               border-color: $color1;
               color: $color1;
