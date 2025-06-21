@@ -190,7 +190,9 @@ export default {
       const prams = {
         ...this.form
       }
-      prams.phone = encrypt(prams.phone)
+      if (prams.phone) {
+        prams.phone = encrypt(prams.phone)
+      }
       const { code, msg } = await api.addUser(prams)
       if (code === 200) {
         this.$message.success(msg)

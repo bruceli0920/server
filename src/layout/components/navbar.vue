@@ -16,11 +16,11 @@
         @click="goHome"
       >
         <img src="@/assets/image/home.png" alt="" class="homePage">
-        首页
+        <span>首页</span>
       </div>
       <div v-if="userName" class="product-name homePage" @click="enterInto">
         <img src="@/assets/image/fwdt.png" alt="" class="homePage">
-        服务大厅
+        <span>服务大厅</span>
       </div>
     </div>
 
@@ -445,8 +445,10 @@ export default {
     },
     closeDialog(data) {
       if (data.account && data.password) {
-        this.dialogVisible = false
-        this.onLogin(data)
+        this.dialogVisible = false // 密码修改完成关闭修改密码窗口
+        this.loginDialogVisible = true // 密码修改完成打开登录窗口
+        if (this.$refs['loginForm']) this.$refs['loginForm'].resetFields()
+        // this.onLogin(data) 密码修改完成后直接登录
       } else if (data.account) {
         this.dialogVisible = false
         this.loginOutUser()
@@ -766,6 +768,9 @@ export default {
       font-size: 14px;
       font-weight: normal;
       margin-left: 20px;
+      margin-right: 4px;
+      display: flex;
+      align-items: center;
       img {
         width: 18px;
         height: 16px;
@@ -819,8 +824,8 @@ export default {
       .user-avatar {
         margin: auto;
         // margin-right: 6px;
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
       }
       i {
         color: #fff;
