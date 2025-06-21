@@ -1,7 +1,7 @@
 <template>
   <div class="configInfo-list">
     <div class="configInfo-list-header">
-      <div class="title">实训活动管理</div>
+      <div class="title">活动课题配置</div>
       <div class="title-button" @click="handleBack">
         <i class="el-icon-arrow-left" />返回
       </div>

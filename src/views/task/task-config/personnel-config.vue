@@ -55,16 +55,16 @@
                   </div>
                   <div class="title-content-item title-btn">
                     <el-button
-                      type="primary"
-                      size="mini"
-                      @click.stop="handleBatchEnv(item, index)"
-                    >导入环境信息</el-button>
-                    <el-button
                       :disabled="item.status !== 1"
                       type="primary"
                       size="mini"
                       @click.stop="handlePersonnel(item, index)"
                     >新增人员</el-button>
+                    <el-button
+                      type="primary"
+                      size="mini"
+                      @click.stop="handleBatchEnv(item, index)"
+                    >导入环境信息</el-button>
                     <!-- <el-button type="primary" size="mini" @click.stop="handleEnv(item, index)">环境配置</el-button> -->
                   </div>
                 </div>

@@ -431,7 +431,8 @@ export default {
           })
           // this.$router.push({ path: "/backend/index" });
           // this.goPage()
-          window.location.reload()
+          // window.location.reload()
+          this.goServiceHall()
         } else {
           this.loginOutUser()
         }
@@ -643,6 +644,7 @@ export default {
       // menus.forEach(menu => paths.push(menu.path))
       // this.$store.dispatch('permission/generateRoutes', paths)
       // this.goPage(true)
+      this.goServiceHall()
       this.loading = false
     },
     goPage(isLogin) {
@@ -666,6 +668,19 @@ export default {
       }
     },
     goHome() {
+      this.$router.push('/')
+    },
+    goServiceHall() {
+      if (this.menuList?.[0]?.redirect) {
+        return this.$router.push({
+          path: this.menuList?.[0]?.redirect
+        })
+      }
+      if (this.menuList?.[0]?.path) {
+        return this.$router.push({
+          path: this.menuList?.[0]?.path
+        })
+      }
       this.$router.push('/')
     },
     enterInto() {
