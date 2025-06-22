@@ -282,6 +282,18 @@ export default {
         },
         {
           span: 24,
+          prop: 'registrationStartTime',
+          label: '报名开始时间',
+          type: 'date',
+          config: {
+            type: 'datetime',
+            format: 'yyyy-MM-dd HH:mm',
+            valueFormat: 'yyyy-MM-dd HH:mm:ss',
+            pickerOptions: { disabledDate: (time) => this.setDisabled(time) }
+          }
+        },
+        {
+          span: 24,
           prop: 'expirationTime',
           label: '报名截止时间',
           type: 'date',
@@ -338,6 +350,7 @@ export default {
         createName: '', // 活动创建人
         describes: '', // 活动介绍
         trainingContexts: '', // 活动内容
+        registrationStartTime: '', // 活动报名开始时间
         expirationTime: '', // 活动报名截止时间
         startTime: '', // 活动开始时间
         endTime: '', // 活动结束时间
@@ -358,6 +371,14 @@ export default {
         ],
         unitCodeList: [
           { required: true, message: '请选择活动参与单位', trigger: 'blur' }
+        ],
+        registrationStartTime: [
+          {
+            required: true,
+            message: '请选择报名务开始时间',
+            trigger: 'change'
+          },
+          { validator: this.checkRegistrationStartTime, trigger: 'change' }
         ],
         expirationTime: [
           {
@@ -470,6 +491,19 @@ export default {
           label: '活动内容',
           slotName: 'trainingContext',
           config: {}
+        },
+        {
+          span: 24,
+          prop: 'registrationStartTime',
+          label: '报名开始时间',
+          type: 'date',
+          config: {
+            type: 'datetime',
+            valueFormat: 'yyyy-MM-dd HH:mm:ss',
+            format: 'yyyy-MM-dd HH:mm',
+            pickerOptions: { disabledDate: (time) => this.setDisabled(time) },
+            defaultTime: '09:00:00'
+          }
         },
         {
           span: 24,
@@ -672,6 +706,18 @@ export default {
           label: '活动内容',
           slotName: 'trainingContext',
           config: {}
+        },
+        {
+          span: 24,
+          prop: 'registrationStartTime',
+          label: '报名开始时间',
+          type: 'date',
+          config: {
+            type: 'datetime',
+            format: 'yyyy-MM-dd HH:mm',
+            valueFormat: 'yyyy-MM-dd HH:mm:ss',
+            pickerOptions: { disabledDate: (time) => this.setDisabled(time) }
+          }
         },
         {
           span: 24,
@@ -969,6 +1015,17 @@ export default {
       formNode && formNode.validateField('startTime')
       if (startTime > endTime) {
         callback(new Error('活动开始时间必须早于活动结束时间'))
+      } else {
+        callback()
+      }
+    },
+    checkRegistrationStartTime(rule, value, callback) {
+      if (!this.rowData.expirationTime) callback()
+      if (!value) return callback(new Error('请选择报名开始时间'))
+      const registrationStartTime = dayjs(value).valueOf()
+      const expirationTime = dayjs(this.rowData.expirationTime).valueOf()
+      if (expirationTime < registrationStartTime) {
+        callback(new Error('报名开始时间必须早于报名截止时间'))
       } else {
         callback()
       }
