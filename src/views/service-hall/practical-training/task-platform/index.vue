@@ -59,7 +59,7 @@ import dayjs from 'dayjs'
 
 // 1.报名中 2.已报名 3.参与中 4.已结束 5.未通过活动
 const statusList = [
-  { value: 0, label: '待展开' },
+  { value: 0, label: '待开展' },
   { value: 1, label: '报名中' },
   { value: 2, label: '已报名' },
   { value: 3, label: '参与中' },
