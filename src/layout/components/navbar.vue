@@ -670,7 +670,7 @@ export default {
     enterInto() {
       if (this.menuList && this.menuList.length) {
         this.$router.push({
-          path: this.menuList[0]?.path || '/'
+          path: this.menuList?.[0]?.redirect || this.menuList[0]?.path || '/'
         })
       } else {
         this.$router.push('/')
