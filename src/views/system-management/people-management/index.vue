@@ -189,7 +189,7 @@ export default {
   },
   mounted() {
     this.initData()
-    if (Number(this.nowRoleId) === 14) {
+    if (Number(this.nowRoleId) === 11) {
       this.searchFields = [
         {
           span: 5,

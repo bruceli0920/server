@@ -165,8 +165,9 @@ export default {
       "userId",
     ]),
     isAdmin() {
-      // 13-平台管理员 14-实训管理员
-      return this.nowRoleId == 13 || this.nowRoleId == 14;
+      // 11-系统管理员 12-单位管理员 13-活动管理员 14-单位领导
+      const nowRoleIdNum = Number(this.nowRoleId)
+      return nowRoleIdNum === 11 || nowRoleIdNum === 12 || nowRoleIdNum === 13 || nowRoleIdNum === 14
     },
     judgeScoresColumn() {
       // 获取所有的评委
@@ -480,7 +481,7 @@ export default {
       // ratingStatus 0-未开始评分 1-待评分 2-已评分 课题状态
       if (row.ratingStatus == 0) return true
       // 如果是评委 且课题已经发布评分 isPublicRating(0,"未发布评分"),(1, "已发布评分")
-      if (this.nowRoleId == 15 && row.isPublicRating == 1) return true
+      if (Number(this.nowRoleId) === 15 && row.isPublicRating == 1) return true
       return false
     },
     handleClose() {

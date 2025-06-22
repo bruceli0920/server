@@ -238,7 +238,7 @@ export default {
     // 是否评委
     isJudges() {
       // 13-平台管理员 14-实训管理员 15-评委
-      return this.nowRoleId == 15
+      return Number(this.nowRoleId) === 15
     },
     tableDataList() {
       const rowList = []

@@ -14,7 +14,7 @@ const getters = {
   userOrgName: state => state.user.userOrgName,
   userOrgId: state => state.user.userOrgId,
   nowRoleId: state => state.user.nowRoleId,
-  roleGrade:state => state.user.roleGrade,
+  roleGrade: state => state.user.roleGrade,
   phone: state => state.user.phone,
   account: state => state.user.account,
   permission_routes: state => state.permission.routes,
@@ -22,8 +22,7 @@ const getters = {
   routes: state => state.permission.routes,
   currentMenuList: state => state.permission.currentMenuList,
   currentMenus: state => state.permission.currentMenus,
-  isRefresh: state => state.permission.isRefresh,
-
+  isRefresh: state => state.permission.isRefresh
 
 }
 export default getters

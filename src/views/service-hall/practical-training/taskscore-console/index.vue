@@ -111,7 +111,7 @@ export default {
             Message.warning(msg)
           }
         })
-        .catch((err) => {
+        .catch(() => {
           this.loading = false
         })
     },

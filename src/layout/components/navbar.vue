@@ -124,11 +124,6 @@
               type="primary"
               @click="updatePassword"
             >修改密码</el-button>
-            <!-- <el-button type="primary" @click="handleClickControl"
-              ><span>{{
-                nowRoleId === 16 ? "操作台" : "控制台"
-              }}</span></el-button
-            > -->
             <el-button
               type="primary"
               @click="openLogoutDialog"
@@ -339,20 +334,9 @@ export default {
   },
   created() {},
   methods: {
-    handleClickControl() {
-      if (Number(this.nowRoleId) === 16) {
-        this.$router.push('/sxfwdt/wdsx/sxczt')
-      } else if (Number(this.nowRoleId) === 15) {
-        this.$router.push('/sxfwdt/wdsx/sxpftlist')
-      } else {
-        this.$router.push('/sxfwdt/wdsx/sxkztList')
-      }
-      // this.$router.push({ path: "/backend/index" });
-      this.visiblePopover = false
-    },
     // 切换角色
     handleClick(item) {
-      if (item.id === this.nowRoleId) return
+      if (Number(item.id) === Number(this.nowRoleId)) return
       this.visiblePopover = false
       const info = {
         roleId: item.id,

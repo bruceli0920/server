@@ -15,7 +15,7 @@
       <el-form-item label="所在单位:" prop="userOrgId">
         <el-select
           v-model="form.userOrgId"
-          :disabled="titleData == 1 || nowRoleId == 14"
+          :disabled="titleData === 1"
           placeholder="请选择"
           :popper-append-to-body="false"
           :filterable="true"
