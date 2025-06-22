@@ -5,14 +5,8 @@
         <div v-for="item,index in lists" :key="item.id" class="list-item" :class="[(index + 1) % 5 === 0 ? 'row-last-item' : '', `list-item-${item.trainingState || 1}`]">
           <div class="item-top" :class="[`item-top-${item.trainingState || 1}`]">
             <div class="info-name">
-              <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
-                <template #content>
-                  <div class="item-tooltip">
-                    {{ item.trainingName || '--' }}
-                  </div>
-                </template>
-                <span>{{ item.trainingName || '--' }}</span>
-              </el-tooltip>
+              <!-- <span>{{ item.trainingName || '--' }}</span> -->
+              {{ item.trainingName || '--' }}
             </div>
             <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime, 'MM月DD日') }}</div>
           </div>
@@ -29,7 +23,7 @@
           <div class="item-bottom" :class="[`item-bottom-${item.trainingState || 1}`]">
             <div class="item-bottom-org">组织单位：{{ item.unitName || '--' }}</div>
             <div class="item-bottom-date">截止时间：{{ setDate(item.expirationTime) }}</div>
-            <div class="info-status" :class="[`info-status-${item.trainingState || 1}`]" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
+            <div class="info-status" :class="[`info-status-${item.trainingState || 0}`]" @click="handleClick(item)">{{ getStatuLabel(item.trainingState) }}</div>
           </div>
         </div>
       </template>
@@ -65,6 +59,7 @@ import dayjs from 'dayjs'
 
 // 1.报名中 2.已报名 3.参与中 4.已结束 5.未通过活动
 const statusList = [
+  { value: 0, label: '待展开' },
   { value: 1, label: '报名中' },
   { value: 2, label: '已报名' },
   { value: 3, label: '参与中' },
@@ -156,7 +151,7 @@ export default {
         .then((res) => {
           if (res.code === 200) {
             // 1.报名中 2.已报名 3.参与中 4.已结束 5.未通过活动 状态4和5不显示
-            this.lists = (res.data || []).filter(v => v.trainingState && v.trainingState < 4)
+            this.lists = (res.data || []).filter(v => (v.trainingState && v.trainingState < 4) || v.trainingState === 0)
           }
         })
         .finally(() => {
@@ -173,7 +168,7 @@ export default {
       return dayjs(dateStr).format('YYYY年MM月DD日') || '--年--月--日'
     },
     getStatuLabel(statu) {
-      if (statu) {
+      if (statu || statu === 0) {
         const statuObj = statusList.find(v => v.value === statu)
         return statuObj ? statuObj.label : '--'
       }
@@ -239,9 +234,7 @@ $color3: #E6A23C;
         margin-bottom: 16px;
         margin-right: 16px;
         padding: 0;
-        display: inline-flex;
-        flex-direction: column;
-        justify-content: space-between;
+        display: inline-block;
         border: 1px solid #E4E7ED;
         &.row-last-item {
           margin-right: 16px;
@@ -277,10 +270,12 @@ $color3: #E6A23C;
             justify-content: center;
             color: #ffffff;
             span {
-              text-overflow: ellipsis;
-              white-space: nowrap;
-              overflow: hidden;
+              // text-overflow: ellipsis;
+              // white-space: nowrap;
+              // overflow: hidden;
+              height: 100%;
               padding: 4px 8px;
+              word-break: break-all;
             }
           }
           .info-date {
@@ -350,6 +345,11 @@ $color3: #E6A23C;
             border-radius: 4px;
             cursor: pointer;
             background-color: #F2F6FC;
+            &.info-status-0 {
+              border-color: $color2;
+              color: $color2;
+              cursor: not-allowed;
+            }
             &.info-status-1 {
               border-color: $color1;
               color: $color1;
