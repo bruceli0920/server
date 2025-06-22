@@ -1,5 +1,5 @@
 <template>
-  <el-dialog append-to-body title="观赛台详情" :fullscreen="true" :modal="false" :visible.sync="dialogVisible" custom-class="court-detail" center :show-close="false" @close="handleClose">
+  <el-dialog append-to-body title="观赛台详情" :fullscreen="true" :modal="false" :visible.sync="dialogVisible" :custom-class="['court-detail', showBgImg ? 'body-img' : '']" center :show-close="false" @close="handleClose">
     <template #title>
       <div class="dialog-title">
         <div class="custom-title">{{ data.trainingName }}</div>
@@ -177,6 +177,10 @@ export default {
     data: {
       type: Object,
       default: () => {}
+    },
+    showBgImg: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -636,6 +640,9 @@ export default {
         top: -1px;
         // background-image: url('~@/assets/image/lg-screen-bg.jpg');
     }
+}
+::v-deep .body-img {
+  background-image: url('~@/assets/image/lg-screen-bg.jpg');
 }
 .el-dialog__wrapper {
     top: -1px;

@@ -126,6 +126,7 @@
         v-if="viewCourtDetailVisible"
         v-model="viewCourtDetailVisible"
         :data="selectRowData"
+        :show-bg-img="true"
       />
       <view-inject-detail
         v-if="viewInjectDetailVisible"
@@ -314,7 +315,7 @@ export default {
             this.endLoading = false
           }
         })
-        .catch((err) => {
+        .catch(() => {
           this.loading = false
         })
     },
