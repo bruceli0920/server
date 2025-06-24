@@ -1,22 +1,21 @@
 <template>
-  <div class="activities-management" v-loading="loading">
+  <div v-loading="loading" class="activities-management">
     <div class="header">
       <div class="title">活动审批详情</div>
       <div class="title-button" @click="handleBack">
         <i class="el-icon-arrow-left" />返回
       </div>
     </div>
-    <BasicInfo :curRow="activityInfo"></BasicInfo>
+    <BasicInfo :cur-row="activityInfo" />
     <!-- <TaskConfig v-if="isTaskShow" :curRow="activityInfo"></TaskConfig> -->
     <!-- <MissionStyle :curRow="activityInfo"></MissionStyle> -->
 
-    <div class="auditbtns" v-if="isAudit">
+    <div v-if="isAudit" class="auditbtns">
       <el-button
         :loading="submitLoading"
-        @click="handleAudit('2')"
         type="primary"
-        >通过</el-button
-      >
+        @click="handleAudit('2')"
+      >通过</el-button>
       <el-button type="primary" @click="onRejectPop">驳回</el-button>
     </div>
 
@@ -28,9 +27,9 @@
       custom-class="delPop"
     >
       <el-form
+        ref="creatForm"
         :model="ruleForm"
         :rules="rules"
-        ref="creatForm"
         label-width="auto"
         class="demo-ruleForm"
       >
@@ -43,8 +42,7 @@
                 :rows="3"
                 placeholder="请输入驳回原因"
                 clearable
-              >
-              </el-input>
+              />
               <!--  @clear="handleClearInput" -->
             </el-form-item>
           </el-col>
@@ -57,23 +55,22 @@
           :loading="submitLoading"
           :disabled="!ruleForm.reason"
           @click="confirmReject('3')"
-          >确认驳回</el-button
-        >
+        >确认驳回</el-button>
       </span>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import BasicInfo from "./components/BasicInfo/index.vue";
-import MissionStyle from "./components/MissionStyle/index.vue";
-import TaskConfig from "./components/TaskConfig/index.vue";
-import { Message } from "element-ui";
-import { auditActivity, getActivityInfoById } from "@/api/activityAudit.js";
+import BasicInfo from './components/BasicInfo/index.vue'
+import MissionStyle from './components/MissionStyle/index.vue'
+import TaskConfig from './components/TaskConfig/index.vue'
+import { Message } from 'element-ui'
+import { auditActivity, getActivityInfoById } from '@/api/activityAudit.js'
 import { mapGetters } from 'vuex'
 
 export default {
-  name: "",
+  name: '',
   components: { BasicInfo, MissionStyle, TaskConfig },
   data() {
     return {
@@ -82,95 +79,95 @@ export default {
 
       // 驳回pop
       rejectVisible: false,
-      popType: "",
+      popType: '',
       submitLoading: false,
       curRow: {},
-      ruleForm: { reason: "" },
-      rules: {},
-    };
+      ruleForm: { reason: '' },
+      rules: {}
+    }
   },
   mounted() {
-    this.initData();
+    this.initData()
   },
   computed: {
     isAudit() {
-      return this.$route.query.type === "AUDIT";
+      return this.$route.query.type === 'AUDIT'
     },
     id() {
-      return this.$route.query.id;
+      return this.$route.query.id
     },
     ...mapGetters(['userOrgName', 'userName', 'nowRoleId', 'userOrgId', 'userId']),
 
-    isTaskShow(){
-      return  ![1,2,3].includes(this.activityInfo.status)
+    isTaskShow() {
+      return ![1, 2, 3].includes(this.activityInfo.status)
     }
   },
   methods: {
     initData() {
-      this.fetchActivityInfoById();
+      this.fetchActivityInfoById()
     },
     fetchActivityInfoById() {
-      this.loading = true;
-      this.loading = false;
+      this.loading = true
+      this.loading = false
       if (this.id) {
         getActivityInfoById(this.id)
           .then((res) => {
-            const { msg, code, data } = res || {};
-            this.loading = false;
+            const { msg, code, data } = res || {}
+            this.loading = false
             if (code === 200) {
-              this.activityInfo = data;
+              this.activityInfo = data
             } else {
-              Message.warning(msg);
+              Message.warning(msg)
             }
           })
           .catch((err) => {
-            this.loading = false;
-          });
+            this.loading = false
+          })
       }
     },
 
     handleClose() {
-      this.rejectVisible = false;
+      this.rejectVisible = false
     },
 
     onRejectPop() {
-      this.submitLoading = false;
-      this.rejectVisible = true;
+      this.submitLoading = false
+      this.rejectVisible = true
     },
 
     // 审核
     handleAudit(status) {
-      const reject=status == "2"?"":this.ruleForm.reason
+      const reject = status == '2' ? '' : this.ruleForm.reason
       const params = {
         id: this.id,
-        auditor: this.userName, 
+        auditor: this.userName,
         auditorId: this.userId,
         status,
-        reject,
-      };
+        reject
+      }
       // this.popType == "add" ? { ...data } : { ...data, id: this.curRow.id };
-      this.submitLoading = true;
+      this.submitLoading = true
 
       auditActivity(params)
         .then((res) => {
-          this.submitLoading = false;
-          const msg = status == "2" ? "审批通过" : "审批驳回";
-          Message.success(msg);
-          this.rejectVisible = false;
-          this.$router.push({ path: "/topic/sxhdsp" });
+          this.submitLoading = false
+          const msg = status == '2' ? '审批通过' : '审批驳回'
+          Message.success(msg)
+          this.rejectVisible = false
+          this.$router.push({ path: '/topic/sxhdsp' })
         })
-        .finally(() => (this.submitLoading = false));
+        .finally(() => (this.submitLoading = false))
     },
 
-    //驳回
+    // 驳回
     async confirmReject(status) {
-      this.handleAudit(status);
+      this.handleAudit(status)
     },
     handleBack() {
       this.$router.go(-1)
     }
-  },
-};
+  }
+}
 </script>
 <style lang="scss" scoped>
 .activities-management {

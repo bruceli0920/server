@@ -34,7 +34,7 @@
           >{{ formatDate(activityInfo.startTime) }} 至
             {{ formatDate(activityInfo.endTime) }}</el-descriptions-item>
           <el-descriptions-item
-            label="报名截止时间"
+            label="报名时间"
           >{{ formatTimee(activityInfo.registrationStartTime) }} 至 {{ formatTimee(activityInfo.expirationTime) }}
           </el-descriptions-item>
           <el-descriptions-item label="组织单位">{{

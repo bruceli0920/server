@@ -402,7 +402,7 @@ export default {
 
         {
           prop: 'expirationTime',
-          label: '报名截止时间',
+          label: '报名时间',
           slotName: 'expirationTime'
         },
 

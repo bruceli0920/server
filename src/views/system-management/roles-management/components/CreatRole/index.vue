@@ -182,7 +182,7 @@ export default {
         .then((res) => {
           const { msg, code, data } = res || {}
           if (code === 200) {
-            this.treeData = this.formatTableData(data)
+            this.treeData = data
           } else {
             Message.warning(msg)
           }

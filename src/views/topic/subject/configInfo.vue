@@ -19,6 +19,7 @@
         </template>
 
         <template #expirationTime>
+          {{ formatTimee(detailInfo.registrationStartTime) || "--" }} 至
           {{ formatTimee(detailInfo.expirationTime) || "--" }}
         </template>
         <template #createTime>
@@ -249,7 +250,7 @@ export default {
         { prop: 'taskTime', label: '活动时间', slotName: 'taskTime' },
         {
           prop: 'expirationTime',
-          label: '报名截止时间',
+          label: '报名时间',
           slotName: 'expirationTime'
         },
         { prop: 'trainingUnitName', label: '组织单位' },

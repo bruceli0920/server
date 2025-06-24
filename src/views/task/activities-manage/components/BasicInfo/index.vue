@@ -9,9 +9,10 @@
       <el-descriptions-item label="活动时间">
         {{ formatTime(curRow.startTime) }} 至 {{ formatTime(curRow.endTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="报名截止时间">{{
-        formatTime(curRow.expirationTime)
-      }}</el-descriptions-item>
+      <el-descriptions-item label="报名时间">{{
+        formatTime(curRow.registrationStartTime)
+      }} 至 {{ formatTime(curRow.expirationTime) }}
+      </el-descriptions-item>
 
       <el-descriptions-item label="组织单位">{{
         curRow.trainingUnitName
