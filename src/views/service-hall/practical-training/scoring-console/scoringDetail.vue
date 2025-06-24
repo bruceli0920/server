@@ -601,7 +601,7 @@ export default {
   }
   .main {
     flex: 1;
-    padding: 16px;
+    padding: 0 16px;
     overflow: auto;
     border: 1px solid #09b28e;
     display: flex;
@@ -611,8 +611,8 @@ export default {
       overflow: auto;
       width: 350px;
       margin-right: 24px;
-      border-right: 1px solid #999999;
-      padding-right: 16px;
+      border-right: 1px solid #09b28e;
+      padding: 16px 16px 16px 0;
       .scene-list {
         .cube {
           display: inline-block;
@@ -655,6 +655,7 @@ export default {
       width: calc(100% - 372px);
       display: flex;
       flex-direction: column;
+      padding: 16px 0;
       .question-name {
         line-height: 20px;
         font-size: 14px;

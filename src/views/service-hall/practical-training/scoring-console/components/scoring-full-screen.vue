@@ -1,10 +1,10 @@
 <template>
-  <el-dialog title="评分详情" :fullscreen="true" :visible.sync="dialogVisible" :modal="false" :show-close="false" @close="handleClose">
+  <el-dialog title="评分详情" :fullscreen="true" :visible.sync="dialogVisible" :modal="false" :show-close="false" custom-class="scoring-full" @close="handleClose">
     <template #title>
       <div class="dialog-title">
         <div>{{ title }}</div>
         <div class="title-button" @click="handleClose">
-          <i class="el-icon-full-screen" />
+          <i class="shrink-full-screen"><svg-icon icon-class="shrink" /></i>
         </div>
       </div>
     </template>
@@ -52,9 +52,9 @@
     <ReferenceAnswer
       v-if="visibleAnswer"
       :data="data"
-      @on-close="handleVisibleAnswer"
-      answerField="answerStr"
+      answer-field="answerStr"
       :z="99999"
+      @on-close="handleVisibleAnswer"
     />
   </el-dialog>
 </template>
@@ -148,14 +148,19 @@ export default {
 ::v-deep .el-dialog.is-fullscreen {
     overflow: hidden;
 }
-::v-deep .el-dialog__header {
+::v-deep .scoring-full {
+  .el-dialog__header {
     background-color: #4fc1b0;
+    height: 46px !important;
+  }
 }
 .dialog-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #ffffff;
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
     .title-button {
         font-size: 20px;
         cursor: pointer;

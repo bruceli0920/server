@@ -122,7 +122,10 @@
                 <div class="right" :class="{ 'show-answer': showAnswer }">
                   <span
                     @click="closeFullScreen"
-                  ><i class="el-icon-full-screen" /></span>
+                  >
+                    <!-- <i class="el-icon-full-screen" /> -->
+                    <i class="shrink-full-screen"><svg-icon icon-class="shrink" /></i>
+                  </span>
                   <el-button
                     v-if="showAnswer"
                     type="primary"
@@ -380,6 +383,7 @@ export default {
         top: -12px;
         ::v-deep .el-icon-full-screen {
           font-weight: 600;
+          cursor: pointer;
         }
       }
 
@@ -391,6 +395,9 @@ export default {
       ::v-deep.el-button + .el-button,
       .el-checkbox.is-bordered + .el-checkbox.is-bordered {
         margin: 0;
+      }
+      .shrink-full-screen {
+        cursor: pointer;
       }
     }
 

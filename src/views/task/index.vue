@@ -239,7 +239,7 @@ export default {
           prop: 'trainingName',
           label: '活动标题',
           type: 'input',
-          config: {}
+          config: { type: 'textarea', autosize: { minRows: 2, maxRows: 8 }, maxlength: '500' }
         },
         {
           span: 24,
@@ -452,7 +452,7 @@ export default {
           prop: 'trainingName',
           label: '活动标题',
           type: 'input',
-          config: {}
+          config: { type: 'textarea', autosize: { minRows: 3, maxRows: 8 }, maxlength: '500', showWordLimit: true }
         },
         {
           span: 24,
@@ -667,7 +667,7 @@ export default {
           prop: 'trainingName',
           label: '活动标题',
           type: 'input',
-          config: {}
+          config: { type: 'textarea', autosize: { minRows: 3, maxRows: 8 }, maxlength: '500', showWordLimit: true }
         },
         {
           span: 24,
