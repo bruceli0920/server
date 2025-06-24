@@ -24,13 +24,13 @@
       </basic-info>
       <div class="personnel-review-content">
         <div class="table-header">
-          <div class="table-title">人员审核</div>
+          <div class="table-title">人员审批</div>
           <div class="button-group">
             <el-button type="primary" @click="handleAdd(0)">新增人员</el-button>
             <el-button type="primary" @click="handleBatchAdd">批量导入</el-button>
             <!-- <el-button type="primary" @click="handleAdd(1)">新增评委</el-button> -->
             <div class="button-line" />
-            <el-button type="primary" @click="handleReview">审核</el-button>
+            <el-button type="primary" @click="handleReview">审批</el-button>
             <el-button type="primary" @click="handleBatchRevoke">撤销</el-button>
             <el-button type="primary" @click="handleDelete">删除</el-button>
             <div class="button-line" />
@@ -71,7 +71,7 @@
           </template>
         </ex-table>
         <!-- <div class="table-footer">
-          <el-button type="primary" @click="handleReview">审核</el-button>
+          <el-button type="primary" @click="handleReview">审批</el-button>
         </div> -->
       </div>
     </div>
@@ -210,7 +210,7 @@ export default {
         { prop: 'examNumber', label: '考号', columnConfig: { width: '260' }},
         { prop: 'userPhone', label: '手机号码', columnConfig: { width: '200' }},
         // { prop: 'isJudge', label: '是否评委', columnConfig: { width: '140' }, slotName: 'isJudge' },
-        { prop: 'userStatusName', label: '审核状态', columnConfig: { width: '140' }},
+        { prop: 'userStatusName', label: '审批状态', columnConfig: { width: '140' }},
         {
           prop: '',
           label: '操作',
@@ -584,7 +584,7 @@ export default {
         }
       })
     },
-    // 审核
+    // 审批
     handleReview() {
       if (!this.selectionData.length) {
         return this.$message.warning('请选择人员')
