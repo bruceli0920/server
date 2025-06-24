@@ -1,5 +1,5 @@
 <template>
-  <div class="menu-management">
+  <div v-loading="pageLoading" class="menu-management">
     <div class="header">
       <el-button type="primary" @click="handleRowAdd">新增菜单</el-button>
     </div>
@@ -111,20 +111,42 @@ export default {
         isLastLevel: '',
         hidden: '' // 隐藏菜单 1-隐藏 2-显示
       },
-      rules: {
-        type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
-        parentId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
-        title: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
-        name: [{ required: true, message: '请输入菜单名称', trigger: 'blur' }],
-        icon: [],
-        sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
-        // path: [{ required: true, message: '请输入路径', trigger: 'blur' }],
-        buttonType: [{ required: true, message: '请选择按钮类型', trigger: 'change' }],
-        isLastLevel: [{ required: true, message: '请选择层级类型', trigger: 'change' }]
-      }
+      pageLoading: false
+      // rules: {
+      //   type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
+      //   parentId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
+      //   title: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
+      //   name: [{ required: true, message: '请输入菜单名称', trigger: 'blur' }],
+      //   icon: [],
+      //   sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
+      //   // path: [{ required: true, message: '请输入路径', trigger: 'blur' }],
+      //   buttonType: [{ required: true, message: '请选择按钮类型', trigger: 'change' }],
+      //   isLastLevel: [{ required: true, message: '请选择层级类型', trigger: 'change' }]
+      // }
     }
   },
   computed: {
+    formatTableData() {
+      const data = _.cloneDeep(this.tableData)
+      const showOperates = (data) => {
+        data.forEach(item => {
+          const operates = item.operates || []
+          const children = item.children || []
+          operates.forEach(v => {
+            v.type = '2'
+          })
+          children.forEach(i => {
+            i.type = '1'
+          })
+          item.children = [...children, ...operates]
+          if (item.children) {
+            showOperates(item.children)
+          }
+        })
+      }
+      showOperates(data)
+      return data
+    },
     menuList() {
       if (this.rowData.type === '2') {
         // 添加按钮，只能添加在末级菜单（页面）
@@ -148,18 +170,19 @@ export default {
       refNode && refNode.clearValidate()
       if (this.rowData.type === '2') {
         return [
-          { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: true }},
+          { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: false }},
           { span: 24, prop: 'pid', label: '父级菜单', type: 'cascader', options: this.menuList, config: { clearable: true, props: { checkStrictly: true, emitPath: false, value: 'id', label: 'name' }}},
-          // { span: 24, prop: 'sort', label: '排序', type: 'input', config: {}},
-          { span: 24, prop: 'name', label: '名称', type: 'input', config: {}},
-          { span: 24, prop: 'buttonType', label: '按钮类型', type: 'select', options: buttonTypeOptions, config: { clearable: true }}
+          { span: 24, prop: 'name', label: '按钮名称', type: 'input', config: {}},
+          { span: 24, prop: 'buttonType', label: '按钮类型', type: 'select', options: buttonTypeOptions, config: { clearable: true }},
+          { span: 24, prop: 'sort', label: '排序', type: 'input', config: {}},
+          { span: 24, prop: 'path', label: '下发地址', type: 'input', config: {}}
         ]
       }
       return [
-        { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: true }},
+        { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: false }},
         { span: 24, prop: 'pid', label: '父级菜单', type: 'cascader', options: this.menuList, config: { clearable: true, props: { checkStrictly: true, emitPath: false, value: 'id', label: 'name' }}},
         { span: 24, prop: 'isLastLevel', label: '是否末级', type: 'select', options: lastLeveloptions, config: {}},
-        { span: 24, prop: 'name', label: '名称', type: 'input', config: {}},
+        { span: 24, prop: 'name', label: '菜单名称', type: 'input', config: {}},
         { span: 24, prop: 'title', label: '组件名称', type: 'input', config: {}},
         { span: 24, prop: 'hidden', label: '菜单显示', type: 'select', options: displayOptions, config: {}},
         { span: 24, prop: 'icon', label: '图标', type: 'input', config: {}},
@@ -167,26 +190,30 @@ export default {
         { span: 24, prop: 'path', label: '菜单地址', type: 'input', config: {}}
       ]
     },
-    formatTableData() {
-      const data = _.cloneDeep(this.tableData)
-      const showOperates = (data) => {
-        data.forEach(item => {
-          const operates = item.operates || []
-          const children = item.children || []
-          operates.forEach(v => {
-            v.type = '2'
-          })
-          children.forEach(i => {
-            i.type = '1'
-          })
-          item.children = [...children, ...operates]
-          if (item.children) {
-            showOperates(item.children)
-          }
-        })
+    rules() {
+      if (this.rowData.type === '2') {
+        return {
+          type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
+          parentId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
+          // title: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
+          name: [{ required: true, message: '请输入按钮名称', trigger: 'blur' }],
+          icon: [],
+          sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
+          // path: [{ required: true, message: '请输入路径', trigger: 'blur' }],
+          buttonType: [{ required: true, message: '请选择按钮类型', trigger: 'change' }]
+        }
       }
-      showOperates(data)
-      return data
+      return {
+        type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
+        parentId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
+        title: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
+        name: [{ required: true, message: '请输入菜单名称', trigger: 'blur' }],
+        icon: [],
+        sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
+        // path: [{ required: true, message: '请输入路径', trigger: 'blur' }],
+        buttonType: [{ required: true, message: '请选择按钮类型', trigger: 'change' }],
+        isLastLevel: [{ required: true, message: '请选择层级类型', trigger: 'change' }]
+      }
     }
   },
   mounted() {
@@ -197,8 +224,11 @@ export default {
       this.getTableList()
     },
     getTableList() {
+      this.pageLoading = true
       getMenuTree().then(res => {
         this.tableData = res.data
+      }).finally(() => {
+        this.pageLoading = false
       })
     },
     handleRowAdd() {
@@ -276,9 +306,7 @@ export default {
         // 添加按钮
         params.menuId = params.pid
         params.color = ''
-        delete params.buttonType
-        delete params.pid
-        delete params.path
+        params.param = params.path
         const item = _.cloneDeep(params)
         params.operates = [item]
       }

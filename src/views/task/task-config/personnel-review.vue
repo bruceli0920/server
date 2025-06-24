@@ -461,7 +461,9 @@ export default {
             // 如果手机号码是可编辑的 需要加密处理
             const phoneField = this.searchFields.find(v => v.prop === 'userPhone')
             if (phoneField && phoneField.config && !phoneField.config.readonly) {
-              params.userPhone = encrypt(params.userPhone)
+              if (params.userPhone) {
+                params.userPhone = encrypt(params.userPhone)
+              }
             }
             const addFun = this.searchData.isJudge === 1 ? addJudeApi : addTrainessApi
             addFun(params).then((res) => {

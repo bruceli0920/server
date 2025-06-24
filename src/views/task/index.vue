@@ -892,13 +892,13 @@ export default {
           }
         }
       ]
-      if (row.status == 3 && this.rowFields[0].label != '审核失败原因') {
+      if (row.status == 3 && this.rowFields[0].label !== '驳回原因') {
         this.rowFields.unshift({
           span: 24,
           prop: 'reject',
-          label: '审核失败原因',
-          type: 'input',
-          config: {},
+          label: '驳回原因',
+          type: 'textarea',
+          config: { autosize: { minRows: 2, maxRows: 8 }},
           disabled: true
         })
       }
