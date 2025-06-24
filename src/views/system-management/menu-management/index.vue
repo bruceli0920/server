@@ -9,7 +9,7 @@
         :column-config="columnConfig"
         :table-fileds="tableFileds"
         :data="formatTableData"
-        row-key="id"
+        row-key="rowId"
         height="calc(100% - 8px)"
         border
         :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
@@ -17,9 +17,17 @@
         <template #isLastLevel="rowInfo">
           <div>{{ getLastLevelName(rowInfo) }}</div>
         </template>
+        <template #nameSlot="rowInfo">
+          <i v-if="rowInfo.row.type === '1'" class="menu-sign"><svg-icon icon-class="menu" /></i>
+          <i v-if="rowInfo.row.type === '2'" class="button-sign"><svg-icon icon-class="button" /></i>
+          <span>{{ rowInfo.row.name || '--' }}</span>
+        </template>
+        <template #path="rowInfo">
+          <div>{{ getPathName(rowInfo) }}</div>
+        </template>
         <template #buttonSlot="rowInfo">
           <div class="button-group">
-            <el-button size="mini" type="text" @click="handleRowEdit(rowInfo)">编辑</el-button>
+            <el-button :disabled="rowInfo.row.type === '2'" size="mini" type="text" @click="handleRowEdit(rowInfo)">编辑</el-button>
             <el-button size="mini" type="text" @click="handleRowDelete(rowInfo)">删除 </el-button>
           </div>
         </template>
@@ -76,11 +84,11 @@ export default {
   data() {
     return {
       tableFileds: [
-        { prop: 'name', label: '名称', columnConfig: {}, align: 'left' },
+        { prop: 'name', label: '名称', columnConfig: {}, align: 'left', slotName: 'nameSlot' },
         { prop: 'title', label: '组件名称', columnConfig: {}},
         { prop: 'isLastLevel', label: '是否末级', columnConfig: {}, slotName: 'isLastLevel' },
         { prop: 'icon', label: '图标', columnConfig: {}},
-        { prop: 'path', label: '菜单地址', columnConfig: {}},
+        { prop: 'path', label: '菜单地址', columnConfig: {}, slotName: 'path' },
         // { prop: 'pid', label: '父id', columnConfig: {}},
         { prop: 'sort', label: '排序', columnConfig: {}},
         // { prop: 'hierarchy', label: '层级', columnConfig: {}},
@@ -102,11 +110,13 @@ export default {
       rowData: {
         type: '1', // 默认类型为菜单
         pid: '-1',
+        menuId: '-1',
         title: '', // 组件名称
         name: '', // 名称
         icon: '',
         sort: '',
         path: '',
+        param: '',
         buttonType: '',
         isLastLevel: '',
         hidden: '' // 隐藏菜单 1-隐藏 2-显示
@@ -130,17 +140,26 @@ export default {
       const data = _.cloneDeep(this.tableData)
       const showOperates = (data) => {
         data.forEach(item => {
+          item.rowId = this.$uuid()
           const operates = item.operates || []
           const children = item.children || []
-          operates.forEach(v => {
-            v.type = '2'
-          })
-          children.forEach(i => {
-            i.type = '1'
-          })
+          // operates.forEach(v => {
+          //   v.type = '2'
+          // })
+          // children.forEach(i => {
+          //   i.type = '1'
+          // })
+          if (item.pid) {
+            item.type = '1'
+          }
+          if (item.menuId) {
+            item.type = '2'
+          }
           item.children = [...children, ...operates]
-          if (item.children) {
+          if (item.children && item.children.length) {
             showOperates(item.children)
+          } else {
+            item.children = null
           }
         })
       }
@@ -171,11 +190,11 @@ export default {
       if (this.rowData.type === '2') {
         return [
           { span: 24, prop: 'type', label: '', type: 'radio-button', options: typeOptions, labelWidth: '16px', config: { disabled: false }},
-          { span: 24, prop: 'pid', label: '父级菜单', type: 'cascader', options: this.menuList, config: { clearable: true, props: { checkStrictly: true, emitPath: false, value: 'id', label: 'name' }}},
+          { span: 24, prop: 'menuId', label: '父级菜单', type: 'cascader', options: this.menuList, config: { clearable: true, props: { checkStrictly: true, emitPath: false, value: 'id', label: 'name' }}},
           { span: 24, prop: 'name', label: '按钮名称', type: 'input', config: {}},
-          { span: 24, prop: 'buttonType', label: '按钮类型', type: 'select', options: buttonTypeOptions, config: { clearable: true }},
-          { span: 24, prop: 'sort', label: '排序', type: 'input', config: {}},
-          { span: 24, prop: 'path', label: '下发地址', type: 'input', config: {}}
+          // { span: 24, prop: 'buttonType', label: '按钮类型', type: 'select', options: buttonTypeOptions, config: { clearable: true }},
+          // { span: 24, prop: 'sort', label: '排序', type: 'input', config: {}},
+          { span: 24, prop: 'param', label: '下发地址', type: 'input', config: {}}
         ]
       }
       return [
@@ -194,18 +213,17 @@ export default {
       if (this.rowData.type === '2') {
         return {
           type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
-          parentId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
+          menuId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
           // title: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
-          name: [{ required: true, message: '请输入按钮名称', trigger: 'blur' }],
-          icon: [],
-          sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
+          name: [{ required: true, message: '请输入按钮名称', trigger: 'blur' }]
+          // sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
           // path: [{ required: true, message: '请输入路径', trigger: 'blur' }],
-          buttonType: [{ required: true, message: '请选择按钮类型', trigger: 'change' }]
+          // buttonType: [{ required: true, message: '请选择按钮类型', trigger: 'change' }]
         }
       }
       return {
         type: [{ required: true, message: '请选择菜单类型', trigger: 'change' }],
-        parentId: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
+        pid: [{ required: true, message: '请选择父级菜单', trigger: 'change' }],
         title: [{ required: true, message: '请输入组件名称', trigger: 'blur' }],
         name: [{ required: true, message: '请输入菜单名称', trigger: 'blur' }],
         icon: [],
@@ -245,6 +263,7 @@ export default {
     },
     handleRowEdit(rowInfo) {
       const { row } = rowInfo
+      console.log(row, 'row=row')
       this.dialogInfo.title = '编辑菜单'
       this.dialogInfo.type = 'update'
       this.dialogInfo.data = _.cloneDeep(row)
@@ -304,9 +323,7 @@ export default {
         params.operates = []
       } else {
         // 添加按钮
-        params.menuId = params.pid
         params.color = ''
-        params.param = params.path
         const item = _.cloneDeep(params)
         params.operates = [item]
       }
@@ -321,6 +338,7 @@ export default {
     },
     updateRow() {
       const params = _.cloneDeep(this.rowData)
+      params.id = this.dialogInfo?.data?.id || ''
       if (params.type === '1') {
         // 修改菜单信息
         delete params.buttonType
@@ -328,13 +346,10 @@ export default {
         params.operates = []
       } else {
         // 修改按钮信息
-        params.menuId = params.pid
         params.color = ''
-        delete params.buttonType
-        delete params.pid
-        delete params.path
+        const item = _.cloneDeep(params)
+        params.operates = [item]
       }
-      params.id = this.dialogInfo?.data?.id || ''
       updateMenu(params).then(res => {
         if (res.code === 200) {
           this.$message.success(res.msg)
@@ -349,6 +364,10 @@ export default {
       if (row?.isLastLevel === 1) return '是'
       if (row?.isLastLevel === 2) return '否'
       return '--'
+    },
+    getPathName(rowInfo) {
+      const { row } = rowInfo
+      return row.path || row.param || '--'
     }
   }
 }
@@ -366,6 +385,19 @@ export default {
   }
   .table-info {
     flex: 1;
+    .button-group {
+      text-align: left;
+    }
+    .menu-sign {
+      color:#09B28E;
+      margin-right: 8px;
+      font-size: 16px;
+    }
+    .button-sign {
+      color:#53A8FF;
+      margin-right: 8px;
+      font-size: 16px;
+    }
     ::v-deep .el-table .el-table__cell {
       padding: 0;
     }

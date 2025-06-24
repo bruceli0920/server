@@ -624,7 +624,7 @@ export default {
     },
     // 下载模板
     handleDownload() {
-      activityPersonnelTemplate({}).then((res) => {
+      activityPersonnelTemplate({ trainingId: this.$route.query?.trainingId || '' }).then((res) => {
         const { data, fileName } = res
         if (data.type === 'application/json') { return this.$message.error('文件导出异常，请联系管理员') }
         puclicDownloadExcel(data, fileName)

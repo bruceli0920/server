@@ -142,7 +142,7 @@ export default {
             Message.warning(msg)
           }
         })
-        .catch((err) => {
+        .catch(() => {
           this.loading = false
         })
     },
@@ -153,12 +153,12 @@ export default {
       this.creatVisible = val
       if (val) {
         this.popType = type
-        this.title = type == 'edit' ? '编辑角色' : '新增角色'
+        this.title = type === 'edit' ? '编辑角色' : '新增角色'
       } else {
         this.popType = ''
         this.title = ''
       }
-      if (type == 'edit') {
+      if (type === 'edit') {
         this.curRow = row
       } else {
         this.curRow = {}

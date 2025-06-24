@@ -10,6 +10,7 @@
     >
       <el-form
         ref="creatForm"
+        v-loading="pageLoading"
         :model="ruleForm"
         :rules="rules"
         label-width="auto"
@@ -80,6 +81,7 @@
 <script>
 import { getMnuTree } from '@/api/roleManage/index'
 import { Message } from 'element-ui'
+import _ from 'lodash'
 
 const roleLevelOptions = [
   { value: 1, label: 1 },
@@ -90,7 +92,7 @@ const roleLevelOptions = [
   { value: 6, label: 6 },
   { value: 7, label: 7 },
   { value: 8, label: 8 },
-  { value: 9, label: 9 },
+  { value: 9, label: 9 }
 ]
 export default {
   name: '',
@@ -98,10 +100,22 @@ export default {
     creatVisible: {
       type: Boolean
     },
-    popType: '',
-    submitLoading: false,
-    curRow: {},
-    title: ''
+    popType: {
+      type: String,
+      default: ''
+    },
+    submitLoading: {
+      type: Boolean,
+      default: false
+    },
+    curRow: {
+      type: Object,
+      default: () => {}
+    },
+    title: {
+      type: String,
+      default: ''
+    }
   },
   data() {
     return {
@@ -114,7 +128,7 @@ export default {
       treeData: [],
       selectedList: [],
       disabledBtn: true,
-      //   submitLoading: false,
+      // submitLoading: false,
       rules: {
         roleName: [
           { required: true, message: '请输入角色名称', trigger: 'blur' },
@@ -125,7 +139,8 @@ export default {
           }
         ],
         roleGrade: [{ required: true, message: '请输选择角色等级', trigger: 'change' }]
-      }
+      },
+      pageLoading: false
     }
   },
 
@@ -162,26 +177,50 @@ export default {
 
   methods: {
     initData() {
+      this.pageLoading = true
       getMnuTree()
         .then((res) => {
           const { msg, code, data } = res || {}
           if (code === 200) {
-            this.treeData = data
+            this.treeData = this.formatTableData(data)
           } else {
             Message.warning(msg)
           }
         })
-        .catch((err) => {})
+        .finally(() => {
+          this.pageLoading = false
+        })
     },
-
+    formatTableData(tableData) {
+      const data = _.cloneDeep(tableData)
+      const showOperates = (data) => {
+        data.forEach(item => {
+          item.rowId = this.$uuid()
+          const operates = item.operates || []
+          const children = item.children || []
+          if (item.pid) {
+            item.type = '1'
+          }
+          if (item.menuId) {
+            item.type = '2'
+          }
+          item.children = [...children, ...operates]
+          if (item.children && item.children.length) {
+            showOperates(item.children)
+          } else {
+            item.children = null
+          }
+        })
+      }
+      showOperates(data)
+      return data
+    },
     handleClearInput() {
       this.disabledBtn = true
     },
-
     handleClose() {
       this.$emit('close', false)
     },
-
     submit() {
       this.$refs.creatForm.validate((valid) => {
         if (valid) {
@@ -200,6 +239,7 @@ export default {
       this.setNode(node)
     },
     setNode(node) {
+      debugger
       if (node.checked) {
         // 如果当前是选中checkbox,则递归设置父节点和父父节点++选中
         this.setParentNode(node)
