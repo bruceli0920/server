@@ -31,11 +31,11 @@
         <el-descriptions title="">
           <el-descriptions-item
             label="活动时间"
-          >{{ formatDate(activityInfo.startTime) }} -
+          >{{ formatDate(activityInfo.startTime) }} 至
             {{ formatDate(activityInfo.endTime) }}</el-descriptions-item>
           <el-descriptions-item
             label="报名截止时间"
-          >{{ formatTimee(activityInfo.expirationTime) }}
+          >{{ formatTimee(activityInfo.registrationStartTime) }} 至 {{ formatTimee(activityInfo.expirationTime) }}
           </el-descriptions-item>
           <el-descriptions-item label="组织单位">{{
             activityInfo.trainingUnitName
@@ -133,7 +133,8 @@ export default {
 
   methods: {
     handleBack() {
-      this.$router.push('/sxfwdt/wdsx/sxkztList')
+      this.$router.push('/sxfwdt/sxkztList')
+      // this.$router.go(-1)
     },
     formatDate(val) {
       if (val) {
