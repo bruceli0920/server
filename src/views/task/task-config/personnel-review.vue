@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div v-loading="pageLoading" class="container">
     <div class="personnel-review">
       <basic-info
         :data="basicData"
@@ -12,6 +12,7 @@
         </template>
 
         <template #expirationTime>
+          {{ formatTimee(basicData.registrationStartTime) || "--" }} 至
           {{ formatTimee(basicData.expirationTime) || "--" }}
         </template>
         <template #createTime>
@@ -24,14 +25,17 @@
       <div class="personnel-review-content">
         <div class="table-header">
           <div class="table-title">人员审核</div>
-          <div>
+          <div class="button-group">
             <el-button type="primary" @click="handleAdd(0)">新增人员</el-button>
-            <el-button type="primary" @click="handleAdd(1)">新增评委</el-button>
             <el-button type="primary" @click="handleBatchAdd">批量导入</el-button>
-            <el-button type="primary" @click="handleExport">导出人员</el-button>
+            <!-- <el-button type="primary" @click="handleAdd(1)">新增评委</el-button> -->
+            <div class="button-line" />
             <el-button type="primary" @click="handleReview">审核</el-button>
+            <el-button type="primary" @click="handleBatchRevoke">撤销</el-button>
+            <el-button type="primary" @click="handleDelete">删除</el-button>
+            <div class="button-line" />
             <el-button type="primary" @click="createExamNumber">生成考号</el-button>
-            <el-button type="primary" @click="handleDelete">驳 回</el-button>
+            <el-button type="primary" @click="handleExport">导出人员</el-button>
           </div>
         </div>
         <ex-table
@@ -57,12 +61,12 @@
             <template v-else>
               <el-button
                 type="text"
-                @click="handleReject(scoped)"
-              >驳回</el-button>
-              <el-button
-                type="text"
                 @click="handleRevoke(scoped)"
               >撤销</el-button>
+              <el-button
+                type="text"
+                @click="handleReject(scoped)"
+              >删除</el-button>
             </template>
           </template>
         </ex-table>
@@ -128,8 +132,8 @@
         </div>
         <el-button type="text" @click="handleDownload">下载模板</el-button>
       </div>
-      <div v-else-if="dialogInfo.type === 'revoke'">确认撤销所选人员？</div>
-      <div v-else>确认驳回所选人员？</div>
+      <div v-else-if="dialogInfo.type === 'revoke' || dialogInfo.type === 'batchRevoke'">确认撤销所选人员？</div>
+      <div v-else>确认删除所选人员？</div>
       <div slot="footer" class="dialog-footer">
         <el-button
           @click="dialogInfo.dialogFormVisible = false"
@@ -186,7 +190,7 @@ export default {
         { prop: 'taskTime', label: '活动时间', slotName: 'taskTime' },
         {
           prop: 'expirationTime',
-          label: '报名截止时间',
+          label: '报名时间',
           slotName: 'expirationTime'
         },
         { prop: 'trainingUnitName', label: '组织单位' },
@@ -205,12 +209,12 @@ export default {
         { prop: 'account', label: '账号', columnConfig: { width: '240' }},
         { prop: 'examNumber', label: '考号', columnConfig: { width: '260' }},
         { prop: 'userPhone', label: '手机号码', columnConfig: { width: '200' }},
-        { prop: 'isJudge', label: '是否评委', columnConfig: { width: '140' }, slotName: 'isJudge' },
+        // { prop: 'isJudge', label: '是否评委', columnConfig: { width: '140' }, slotName: 'isJudge' },
         { prop: 'userStatusName', label: '审核状态', columnConfig: { width: '140' }},
         {
           prop: '',
           label: '操作',
-          columnConfig: { width: '170px' },
+          columnConfig: { width: '170px', fixed: 'right' },
           align: 'left',
           slotName: 'btnSlot'
         }
@@ -321,6 +325,7 @@ export default {
       uploadUrl: '',
       myHeaders: null,
       filePactList: [],
+      pageLoading: false,
       selectUnitUserList: [] // 当前选中单位下的可选人员列表
     }
   },
@@ -344,12 +349,15 @@ export default {
   },
   methods: {
     initData() {
+      this.pageLoading = true
       this.trainingId = this.$route.query?.trainingId || ''
       this.info.trainingId = this.trainingId
       api.trainingconfigdetails(this.trainingId, 2).then((res) => {
         this.basicData = res.data
         this.tableData = res.data?.userList || []
         // this.info.traineesList = this.tableData.map((v) => v.id).join(",");
+      }).finally(() => {
+        this.pageLoading = false
       })
     },
     getCompanyList() {
@@ -415,7 +423,7 @@ export default {
     handleReject(scoped) {
       this.dialogInfo.data = scoped.row
       this.dialogInfo.type = 'reject'
-      this.dialogInfo.title = '确认驳回'
+      this.dialogInfo.title = '确认删除'
       this.dialogInfo.dialogWidth = '25%'
       this.dialogInfo.dialogFormVisible = true
     },
@@ -426,11 +434,18 @@ export default {
       this.dialogInfo.dialogWidth = '25%'
       this.dialogInfo.dialogFormVisible = true
     },
+    handleBatchRevoke() {
+      if (!this.selectionData.length) { return this.$message.warning('请选择需要撤销的人员') }
+      this.dialogInfo.type = 'batchRevoke'
+      this.dialogInfo.title = '确认撤销'
+      this.dialogInfo.dialogWidth = '25%'
+      this.dialogInfo.dialogFormVisible = true
+    },
     // 删除人员
     handleDelete() {
-      if (!this.selectionData.length) { return this.$message.warning('请选择需要驳回的人员') }
+      if (!this.selectionData.length) { return this.$message.warning('请选择需要删除的人员') }
       this.dialogInfo.type = 'delete'
-      this.dialogInfo.title = '确认驳回'
+      this.dialogInfo.title = '确认删除'
       this.dialogInfo.dialogWidth = '25%'
       this.dialogInfo.dialogFormVisible = true
     },
@@ -441,6 +456,7 @@ export default {
       if (this.dialogInfo.type === 'batchAdd') return this.batchAddRow()
       if (this.dialogInfo.type === 'reject') return this.rejectRow()
       if (this.dialogInfo.type === 'revoke') return this.revokeRow()
+      if (this.dialogInfo.type === 'batchRevoke') return this.batchRevokeRow()
     },
     addRow() {
       const refNode = this.$refs?.systemForm?.getRef()
@@ -477,7 +493,7 @@ export default {
           }
         })
     },
-    // 批量驳回
+    // 批量删除
     deleteRow() {
       const userIds = []
       this.selectionData?.forEach((item) => {
@@ -493,7 +509,7 @@ export default {
         }
       })
     },
-    // 驳回
+    // 删除
     rejectRow() {
       const userIds = [this.dialogInfo.data.id]
       api.deleteTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
@@ -678,6 +694,22 @@ export default {
         this.$set(v.config, 'readonly', false)
       })
       this.rules.userPhone = [{ validator: validatePhone, trigger: ['blur', 'change'] }]
+    },
+    // 批量撤销
+    batchRevokeRow() {
+      const userIds = []
+      this.selectionData?.forEach((item) => {
+        userIds.push(item.id)
+      })
+      api.revokeTrainees({ trainingId: this.trainingId, ids: userIds.join(',') }).then((res) => {
+        if (res.code === 200) {
+          this.$message.success(res.msg)
+          this.dialogInfo.dialogFormVisible = false
+          this.initData()
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
     }
   }
 }
@@ -709,11 +741,22 @@ export default {
       align-items: center;
       margin-top: 16px;
       margin-bottom: 16px;
+      .button-group {
+        display: flex;
+        align-items: center;
+      }
       .table-title {
         height: 36px;
         line-height: 36px;
         font-size: 18px;
         font-weight: bolder;
+      }
+      .button-line {
+        width: 4px;
+        height: 24px;
+        background-color: #09b28e;
+        margin: 0 8px;
+        border-radius: 4px;
       }
     }
     .table-footer {

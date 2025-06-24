@@ -12,6 +12,7 @@
         </template>
 
         <template #expirationTime>
+          {{ formatTimee(basicData.registrationStartTime) || "--" }} 至
           {{ formatTimee(basicData.expirationTime) || "--" }}
         </template>
         <template #createTime>
@@ -35,25 +36,35 @@
               v-for="(item, index) in tableData"
               :key="index"
               :name="item.id"
+              :class="`item-status-${item.status}`"
             >
               <template slot="title">
                 <div class="title-content">
                   <div class="title-content-item">
-                    {{ `课题${index + 1}：${item.name}` }}
+                    {{ `课题${index + 1}` }}：<span class="title-value">{{ item.name }}</span>
                   </div>
                   <div class="title-content-item">
-                    课题分类:{{ item.topicTypeName }}
+                    课题分类：<span class="title-value">{{ item.topicTypeName }}</span>
                   </div>
                   <div class="title-content-item">
-                    云平台:{{ item.platformName }}
+                    云平台：<span class="title-value">{{ item.platformName }}</span>
                   </div>
                   <div class="title-content-item">
-                    场景类别:{{ item.categoryName }}
+                    场景类别：<span class="title-value">{{ item.categoryName }}</span>
                   </div>
                   <div class="title-content-item">
-                    课题状态:{{ item.statusName }}
+                    课题状态：<span :class="['title-value', `title-value-${item.status}`]">{{ item.statusName }}</span>
                   </div>
                   <div class="title-content-item title-btn">
+                    <!-- <el-button type="primary" size="mini" @click.stop="handleEnv(item, index)">环境配置</el-button> -->
+                  </div>
+                </div>
+              </template>
+              <div class="default-content">
+                <!-- 人员-配置信息 -->
+                <div class="topic-title">
+                  <div>人员列表</div>
+                  <div class="topic-title-btn">
                     <el-button
                       :disabled="item.status !== 1"
                       type="primary"
@@ -65,12 +76,8 @@
                       size="mini"
                       @click.stop="handleBatchEnv(item, index)"
                     >导入环境信息</el-button>
-                    <!-- <el-button type="primary" size="mini" @click.stop="handleEnv(item, index)">环境配置</el-button> -->
                   </div>
                 </div>
-              </template>
-              <div class="default-content">
-                <!-- 人员-配置信息 -->
                 <div class="setting-info">
                   <ex-table
                     :display-paping="false"
@@ -959,15 +966,27 @@ export default {
         font-weight: bolder;
       }
     }
-    .conntent-main {
+    .content-main {
       width: 100%;
+      // 课题状态-配置中
+      .item-status-1 {
+        ::v-deep .el-collapse-item__header {
+          background-color: #09B28E;
+          // background-color: #4a7081;
+          color: #ffffff;
+        }
+      }
+      // 课题状态-配置完成
+      .item-status-2 {
+        ::v-deep .el-collapse-item__header {
+          background-color: #09B28E;
+          color: #ffffff;
+        }
+      }
     }
     .content-footer {
       margin-top: 16px;
       text-align: center;
-    }
-    ::v-deep .el-collapse-item__header {
-      background-color: #81d3f8;
     }
   }
 }
@@ -978,6 +997,12 @@ export default {
   padding: 0 16px;
   .title-content-item {
     width: 20%;
+    .title-value {
+      margin-left: 2px;
+    }
+    .title-value-1 {
+      color: #F56C6C;
+    }
   }
   .title-btn {
     text-align: right;
@@ -1013,6 +1038,7 @@ export default {
     }
   }
   .setting-info {
+    margin: 12px 0;
     ::v-deep .el-table td.el-table__cell,
     ::v-deep .el-table th.el-table__cell.is-leaf {
       border-bottom: 1px solid #ebeef5;
@@ -1040,7 +1066,6 @@ export default {
     align-items: center;
     background-color: #d5d2d2;
     padding: 8px 6px;
-    margin-top: 16px;
     .topic-title-btn {
       ::v-deep .el-button {
         padding: 0 16px;
