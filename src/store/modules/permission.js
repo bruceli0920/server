@@ -18,7 +18,7 @@ import _ from 'lodash'
 function setRouteItem(v) {
   let children = null
   if (v.children) {
-    children = v.children.map(m => {
+    children = v.children.filter(v => v.isButton !== 1).map(m => {
       return setRouteItem(m)
     })
   }
@@ -26,7 +26,7 @@ function setRouteItem(v) {
     path: v.path,
     name: v.title || '',
     component: pageComponents[v.title] || pageComponents.Layout,
-    redirect: v?.children?.[0]?.path || null,
+    redirect: children?.[0]?.path || null,
     meta: { title: v.name || '', icon: v.icon || '' },
     hidden: Number(v?.hidden) === 1, // 1-隐藏 2-显示
     children: children,
