@@ -321,7 +321,7 @@ export default {
 }
 ::v-deep .w-e-text-container {
     background-color: transparent;
-    color: #ffffff;
+    // color: #ffffff;
 }
 ::v-deep .edit-container {
     border-color: #ffffff;

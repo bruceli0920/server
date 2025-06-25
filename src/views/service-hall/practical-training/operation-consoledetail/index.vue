@@ -6,7 +6,7 @@
       </div>
       <div class="itemCon">
         <span class="cuber"></span>
-        <span class="label">实验课题名称:</span>
+        <span class="label">活动课题名称:</span>
         <span class="text">{{ topicTitle }}</span>
       </div>
       <div class="countDown" v-if="examEnd">考试已结束</div>
@@ -20,7 +20,7 @@
 
       <div class="itemCon">
         <span class="cuber"></span>
-        <span class="label">实验课题名称:</span>
+        <span class="label">活动课题名称:</span>
         <span class="text">{{ topicTitle }}</span>
       </div>
       <div class="startBtn">

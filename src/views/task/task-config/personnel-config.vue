@@ -164,11 +164,13 @@
                       <el-button
                         type="primary"
                         size="mini"
+                        :disabled="item.status !==1"
                         @click.stop="handleImportTest(item, index)"
                       >校验题目</el-button>
                       <el-button
                         type="primary"
                         size="mini"
+                        :disabled="item.status !==1"
                         @click.stop="handleBatchImportTest(item, index)"
                       >导入题目</el-button>
                     </div>
