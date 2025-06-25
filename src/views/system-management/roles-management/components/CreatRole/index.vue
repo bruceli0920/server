@@ -239,7 +239,6 @@ export default {
       this.setNode(node)
     },
     setNode(node) {
-      debugger
       if (node.checked) {
         // 如果当前是选中checkbox,则递归设置父节点和父父节点++选中
         this.setParentNode(node)

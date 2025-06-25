@@ -386,6 +386,10 @@ export default {
         text-align: center;
         color: #ffffff;
         padding-top: 30px;
+        &:hover {
+          scale: 1.02;
+          box-shadow: -2px 2px 3px rgba(0,0,0,.3);
+        }
       }
       .item-dev {
         position: absolute;
@@ -398,6 +402,10 @@ export default {
         line-height: 110px;
         padding-left: 30px;
         z-index: 9;
+        &:hover {
+          scale: 1.02;
+          box-shadow: -2px 2px 10px rgba(0,0,0,.3);
+        }
       }
     }
     .pie-chart {

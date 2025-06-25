@@ -719,7 +719,7 @@ export default {
                 });
               }
             });
-            Message.success(res.msg || "提交成功");
+            // Message.success(res.msg || "提交成功");
             this.submitSuccessBack();
           } else {
             Message.warning(res.msg);
