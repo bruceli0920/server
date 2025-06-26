@@ -26,6 +26,11 @@
             {{ formatTime(row.endTime) }}
           </div>
         </template>
+        <template #finalStatusSlot="{ row }">
+          <div>
+            {{ row.finalStatus === 1 ? '已正常结束' : '提前终止' }}
+          </div>
+        </template>
         <!-- 实训人员才能进入操作 -->
         <template v-if="isOtherRole" #buttonSlot="{ row }">
           <div class="button-group">

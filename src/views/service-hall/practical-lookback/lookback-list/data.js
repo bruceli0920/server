@@ -51,9 +51,10 @@ export const tableFileds = [
     columnConfig: { with: '120' }
   },
   {
-    prop: 'statusName',
+    prop: 'finalStatus',
     label: '完成状态',
     type: 'input',
+    slotName: 'finalStatusSlot',
     columnConfig: {}
   }
   // {
