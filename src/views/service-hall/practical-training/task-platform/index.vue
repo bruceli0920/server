@@ -11,13 +11,13 @@
             <div class="info-date">活动时间：{{ setDate(item.startTime) }} - {{ setDate(item.endTime, 'MM月DD日') }}</div>
           </div>
           <div class="item-center">
-            <el-tooltip effect="light" :content="`活活动介：${ item.describes || '--' }`" placement="top-start">
+            <el-tooltip effect="light" :content="`活动介绍：${ item.describes || '--' }`" placement="top-start">
               <template #content>
                 <div class="item-tooltip">
-                  活活动介：{{ item.describes || '--' }}
+                  活动介绍：{{ item.describes || '--' }}
                 </div>
               </template>
-              <div class="item-center-desc">活活动介：{{ item.describes || '--' }}</div>
+              <div class="item-center-desc">活动介绍：{{ item.describes || '--' }}</div>
             </el-tooltip>
           </div>
           <div class="item-bottom" :class="[`item-bottom-${item.trainingState || 1}`]">
