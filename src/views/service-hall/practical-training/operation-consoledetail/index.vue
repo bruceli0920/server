@@ -528,7 +528,7 @@ export default {
       this.handleAudit(status);
     },
     handleBack() {
-      this.$router.push("/sxfwdt/wdsx/sxczt");
+      this.$router.push("/sxfwdt/sxczt");
     },
     handleOnSave() {
       const currentQuestion = this.$refs.examQuestion?.currentQuestion;

@@ -80,7 +80,7 @@
       <span slot="footer" class="dialog-footer">
         <!-- v-loading="submitLoading"
           :disabled="disabledBtn" -->
-        <el-button type="primary" @click="submit">开始活动</el-button>
+        <el-button type="primary" @click="submit">开始考试</el-button>
       </span>
     </el-dialog>
   </div>
