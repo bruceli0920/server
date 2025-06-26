@@ -129,7 +129,7 @@ export default {
     },
     setTotalScore(item) {
       const totalScore = (item.sceneVos || []).reduce((count, current) => {
-        return count + current.score
+        return count + (current.score ?? 0)
       }, 0)
       return totalScore
     },
