@@ -34,7 +34,7 @@
       <el-table
         ref="multipleTable"
         :data="tableData"
-        height="calc(100% - 40px)"
+        height="calc(100% - 32px)"
         border
         :header-cell-class-name="hasBothStatuses ? setClassName : ''"
         @selection-change="handleSelectionChange"

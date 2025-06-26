@@ -604,7 +604,7 @@ export default {
     }
     .table-info {
         position: relative;
-        height: calc(100% - 120px);
+        height: calc(100% - 80px);
         .table-header-btn {
             position: absolute;
             right: 0;

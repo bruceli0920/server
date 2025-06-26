@@ -26,12 +26,12 @@
             {{ formatTime(row.endTime) }}
           </div>
         </template>
-        <template v-if="!isOtherRole" #buttonSlot="{ row }">
+        <!-- 实训人员才能进入操作 -->
+        <template v-if="isOtherRole" #buttonSlot="{ row }">
           <div class="button-group">
             <el-button
               size="mini"
               type="text"
-              :disabled="isOtherRole"
               @click="goNext(row)"
             >进入</el-button>
           </div>
@@ -84,16 +84,17 @@ export default {
       'roleGrade'
     ]),
     isOtherRole() {
-      if ([3, 5, '3', '5'].includes(this.roleGrade)) {
+      if (Number(this.nowRoleId) === 18) {
         return true
       }
       return false
     },
     tableFileds() {
-      // console.log(this.roleGrade);
-
-      if ([1, 2, '1', '2'].includes(this.roleGrade)) return tableFileds
-      if ([4, '4'].includes(this.roleGrade)) return tableFileds2
+      // 旧逻辑区分个人和管理员
+      // if ([1, 2, '1', '2'].includes(this.roleGrade)) return tableFileds
+      // if ([4, '4'].includes(this.roleGrade)) return tableFileds2
+      // 新逻辑 只有角色id为18（实训人员），其他的都是管理员
+      if (Number(this.nowRoleId) === 18) return tableFileds2
       return tableFileds
     }
   },
