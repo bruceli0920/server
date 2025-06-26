@@ -672,7 +672,11 @@ export default {
       if (!this.selectionData.length) {
         return this.$message.warning('请选择人员')
       }
-      const userIdList = this.selectionData.filter(v => v.userStatus === 0).map(v => v.userId || '')
+      const selectUser = this.selectionData.filter(v => v.userStatus === 0)
+      if (this.selectionData.length > selectUser.length) {
+        return this.$message.warning('请选择审批通过的人员')
+      }
+      const userIdList = selectUser.map(v => v.userId || '')
       const data = {
         trainingId: this.$route.query?.trainingId || '',
         userIdList
