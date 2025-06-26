@@ -37,12 +37,18 @@
 
         <template #buttonSlot="{ row }">
           <div class="button-group">
-            <el-button
-              v-if="row.status == 2 || row.status == 3"
-              size="mini"
-              type="text"
-              @click="handleCheckorAudit(row, 'CHECK')"
-            >查看</el-button>
+            <template v-if="row.status == 2 || row.status == 3">
+              <el-button
+                size="mini"
+                type="text"
+                @click="handleCheckorAudit(row, 'CHECK')"
+              >查看</el-button>
+              <el-button
+                size="mini"
+                type="text"
+                @click="openEndPOP(row)"
+              >结束</el-button>
+            </template>
             <el-button
               v-if="row.status == 1"
               size="mini"
@@ -64,6 +70,7 @@ import { Message } from 'element-ui'
 import dayjs from 'dayjs'
 import { getActivitiesList } from '@/api/activityAudit.js'
 import { mapGetters } from 'vuex'
+import api from '@/api/console/index.js'
 
 export default {
   name: '',
@@ -157,6 +164,26 @@ export default {
           id: row?.id
         }
       })
+    },
+    openEndPOP(row) {
+      this.$open(
+        '终止确认',
+        '是否确认结束当前活动？',
+        () => {
+          api
+            .restrictTraining(row.id)
+            .then((res) => {
+              const { msg, code } = res || {}
+              this.submitLoading = false
+              if (code === 200) {
+                Message.success(msg || '已结束活动')
+                this.getTableList()
+              } else {
+                Message.warning(msg)
+              }
+            })
+        }
+      )
     }
   }
 }

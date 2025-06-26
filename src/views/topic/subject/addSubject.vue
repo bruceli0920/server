@@ -66,7 +66,7 @@
 
           <!-- formatTime -->
         </el-table-column>
-        <el-table-column label="操作" width="130" fixed="right">
+        <el-table-column label="操作" width="180" fixed="right">
           <template slot-scope="scope">
             <!-- <el-button size="mini" type="text" @click="handleAdd(scope.row)"
               >新增</el-button
@@ -82,6 +82,11 @@
               type="text"
               @click.stop="handleUpdate(scope.row, true)"
             >编辑</el-button>
+            <!-- <el-button
+              size="mini"
+              type="text"
+              @click="openEndPOP(scope.row)"
+            >结束</el-button> -->
           </template>
         </el-table-column>
       </el-table>
@@ -110,6 +115,8 @@ import basePagination from '@/components/basePagination/basePagination'
 import SubjectDialog from './dialog/subjectDialog.vue'
 import { mapGetters } from 'vuex'
 import dayjs from 'dayjs'
+import Api from '@/api/console/index.js'
+
 export default {
   components: {
     basePagination,
@@ -308,6 +315,26 @@ export default {
       if (row.isLock === 1) return '锁定'
       if (row.isLock === 2) return '未锁定'
       return '--'
+    },
+    openEndPOP(row) {
+      this.$open(
+        '终止确认',
+        '是否确认结束当前活动？',
+        () => {
+          Api
+            .restrictTraining(row.id)
+            .then((res) => {
+              const { msg, code } = res || {}
+              this.submitLoading = false
+              if (code === 200) {
+                this.$message.success(msg || '已结束活动')
+                this.getTableList()
+              } else {
+                this.$message.warning(msg)
+              }
+            })
+        }
+      )
     }
   }
 }
