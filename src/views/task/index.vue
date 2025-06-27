@@ -112,7 +112,7 @@
           <el-button
             type="primary"
             @click="handleConfirm('1')"
-          >提交审核</el-button>
+          >提交审批</el-button>
           <el-button
             type="primary"
             @click="handleConfirm('0')"
@@ -122,7 +122,7 @@
           <el-button
             type="primary"
             @click="handleUpdateConfirm('1')"
-          >提交审核</el-button>
+          >提交审批</el-button>
           <el-button
             type="primary"
             @click="handleUpdateConfirm('0')"

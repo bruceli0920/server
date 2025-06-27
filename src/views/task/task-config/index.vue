@@ -44,7 +44,7 @@
               size="mini"
               type="text"
               @click="handleRowRelease(rowInfo, 'personnelReview')"
-            >人员审核</el-button>
+            >人员审批</el-button>
             <el-button
               v-if="dispalyPreConfig(rowInfo) || true"
               size="mini"

@@ -122,7 +122,7 @@
           v-loading="submitLoading"
           :disabled="disabledBtn"
           @click="submit"
-        >提交审核</el-button>
+        >提交审批</el-button>
       </span>
     </el-dialog>
   </div>
