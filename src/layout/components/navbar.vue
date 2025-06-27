@@ -191,11 +191,10 @@
             @keyup.enter.native="handleLogin"
           />
         </el-form-item>
-
         <el-form-item prop="password" label="密码" style="margin-top: 0px">
           <el-input
             v-model="loginForm.password"
-            class="login-input"
+            class="login-input-password"
             placeholder="请输入密码"
             name="password"
             tabindex="2"
@@ -905,6 +904,12 @@ export default {
   text-align: center;
   ::v-deep .el-input {
     width: 80%;
+  }
+  .login-input-password {
+    color: red;
+    ::v-deep .el-input__inner {
+      letter-spacing: -6px;
+    }
   }
 }
 .user-info {
