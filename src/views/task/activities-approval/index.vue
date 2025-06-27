@@ -37,7 +37,14 @@
 
         <template #buttonSlot="{ row }">
           <div class="button-group">
-            <template v-if="row.status == 2 || row.status == 3">
+            <el-button
+              v-if="row.status == 1"
+              size="mini"
+              type="text"
+              @click="handleCheckorAudit(row, 'AUDIT')"
+            >审批
+            </el-button>
+            <template v-else>
               <el-button
                 size="mini"
                 type="text"
@@ -49,13 +56,6 @@
                 @click="openEndPOP(row)"
               >结束</el-button>
             </template>
-            <el-button
-              v-if="row.status == 1"
-              size="mini"
-              type="text"
-              @click="handleCheckorAudit(row, 'AUDIT')"
-            >审批
-            </el-button>
           </div>
         </template>
       </ex-table>
@@ -197,6 +197,7 @@ export default {
   .table-info {
     flex: 1;
     .button-group {
+      text-align: left;
       .el-table .el-button {
         padding: 0 16px !important;
       }

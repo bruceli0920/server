@@ -173,7 +173,7 @@ export default {
           prop: '',
           label: '操作',
           slotName: 'buttonSlot',
-          columnConfig: { width: '200', fixed: 'right' }
+          columnConfig: { minWidth: '220', fixed: 'right', align: 'center' }
         }
       ],
       columnConfig: {
@@ -372,7 +372,7 @@ export default {
   display: flex;
   justify-content: flex-start;
   ::v-deep .el-button {
-    padding: 0;
+    padding: 0 8px;
   }
 }
 ::v-deep .el-table .el-table__cell {

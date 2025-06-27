@@ -209,7 +209,7 @@ export default {
           prop: '',
           label: '操作',
           slotName: 'buttonSlot',
-          columnConfig: { width: '180', fixed: 'right' }
+          columnConfig: { minWidth: '180', fixed: 'right' }
         }
       ],
       columnConfig: {

@@ -66,7 +66,7 @@
 
           <!-- formatTime -->
         </el-table-column>
-        <el-table-column label="操作" width="180" fixed="right">
+        <el-table-column label="操作" width="160" fixed="right" header-align="center">
           <template slot-scope="scope">
             <!-- <el-button size="mini" type="text" @click="handleAdd(scope.row)"
               >新增</el-button
