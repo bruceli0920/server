@@ -108,7 +108,7 @@ export default {
         //   rowType: "switch",
         //   columnConfig: {},
         // },
-        { prop: '', label: '操作', slotName: 'buttonSlot', columnConfig: {}}
+        { prop: '', label: '操作', slotName: 'buttonSlot', columnConfig: { minWidth: 180 }}
       ],
       tableData: [],
       total: null,

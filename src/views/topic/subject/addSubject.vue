@@ -360,7 +360,7 @@ export default {
   display: flex;
 }
 ::v-deep .el-button {
-  padding: 10px !important;
+  padding: 8px 16px !important;
 }
 ::v-deep .el-table .el-table__cell {
   padding: 0;

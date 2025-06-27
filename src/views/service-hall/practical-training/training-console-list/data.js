@@ -79,7 +79,7 @@ export const tableFileds = [
     prop: '',
     label: '操作',
     slotName: 'buttonSlot',
-    columnConfig: { width: '160', fixed: 'right' }
+    columnConfig: { minWidth: '160', fixed: 'right' }
   }
 ]
 
