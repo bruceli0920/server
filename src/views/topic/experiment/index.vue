@@ -45,14 +45,14 @@
             <!-- <el-button size="mini" type="text" @click="handleEditRow(data.row, true)">编辑</el-button> -->
             <el-button size="mini" type="text" @click="handleViewRow(data.row)">查看</el-button>
             <el-button size="mini" type="text " :disabled="data.row.onOffStatus == 1" @click="handleDeleteRow(data.row)">删除</el-button>
-            <el-button size="mini" type="text " @click="showTag(data.row)">标签</el-button>
+            <!-- <el-button size="mini" type="text " @click="showTag(data.row)">标签</el-button> 科研分支功能-->
             <el-button size="mini" type="text " @click="updateoOnOffStatus(data.row)">
               <span :class="[data.row.onOffStatus == 1 ? 'off-text-color' : 'on-text-color']">{{ data.row.onOffStatus == 1 ? '下架' : '上架' }}</span>
             </el-button>
           </div>
           <div v-if="currentType==='2'" class="button-group">
             <el-button size="mini" type="text" @click="handleViewRow(data.row)">查看</el-button>
-            <el-button size="mini" type="text " @click="showTag(data.row)">标签</el-button>
+            <!-- <el-button size="mini" type="text " @click="showTag(data.row)">标签</el-button> 科研分支功能-->
             <el-button size="mini" type="text " @click="updateoOnOffStatus(data.row)">
               <span :class="[data.row.onOffStatus == 1 ? 'off-text-color' : 'on-text-color']">{{ data.row.onOffStatus == 1 ? '下架' : '上架' }}</span>
             </el-button>
@@ -290,10 +290,6 @@ export default {
       }
     }
   },
-  mounted() {
-    this.getOptions()
-    this.initData()
-  },
   computed: {
     ...mapGetters([
       'userId',
@@ -311,7 +307,7 @@ export default {
           { prop: 'createTime', label: '创建时间', columnConfig: { width: '240px' }},
           { prop: 'updateTime', label: '更新时间', columnConfig: { width: '240px' }},
           { prop: 'drillCount', label: '实操次数', columnConfig: { width: '80px' }},
-          { prop: '', label: '操作', columnConfig: { fixed: 'right', width: '220px' }, slotName: 'buttonSlot' }
+          { prop: '', label: '操作', columnConfig: { fixed: 'right', minWidth: '220px' }, slotName: 'buttonSlot' }
         ]
       }
       return [
@@ -328,9 +324,13 @@ export default {
         // { prop: 'resel', label: '上下架', columnConfig: {} },
         { prop: 'occupyStatusName', label: '占用状态', columnConfig: {}},
         { prop: 'drillCount', label: '演练次数', columnConfig: { width: '80px' }},
-        { prop: '', label: '操作', columnConfig: { fixed: 'right', width: '220px' }, slotName: 'buttonSlot' }
+        { prop: '', label: '操作', columnConfig: { fixed: 'right', minWidth: '220px' }, slotName: 'buttonSlot' }
       ]
     }
+  },
+  mounted() {
+    this.getOptions()
+    this.initData()
   },
   methods: {
     getOptions() {
@@ -355,7 +355,7 @@ export default {
       const params = {
         category: this.searchData?.category || '',
         type: this.searchData?.platform || '',
-        pageSize: this.pageInfo.pageSize || 10,
+        pageSize: this.pageInfo.pageSize || 20,
         pageNum: this.pageInfo.currentPage || 1,
         flag: this.currentType
       }
@@ -372,7 +372,7 @@ export default {
         this.searchData[key] = ''
       }
       // 重置分页参数
-      this.pageInfo.pageSize = 10
+      this.pageInfo.pageSize = 20
       this.pageInfo.currentPage = 1
       this.getTableList()
     },
@@ -385,7 +385,7 @@ export default {
         this.searchData[key] = ''
       }
       // 重置分页参数
-      this.pageInfo.pageSize = 10
+      this.pageInfo.pageSize = 20
       this.pageInfo.currentPage = 1
       this.getTableList()
     },

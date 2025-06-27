@@ -193,8 +193,8 @@ export default {
   // 实训试验--列表查询
   scenepagelist(data) {
     return request({
-      // url: `scene/scenepagelist`,
-      url: `scene/scenePageListKy`,
+      url: `scene/scenepagelist`,
+      // url: `scene/scenePageListKy`,
       method: 'post',
       data
     })
