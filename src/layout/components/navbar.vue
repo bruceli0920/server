@@ -906,7 +906,6 @@ export default {
     width: 80%;
   }
   .login-input-password {
-    color: red;
     ::v-deep .el-input__inner {
       letter-spacing: -6px;
     }

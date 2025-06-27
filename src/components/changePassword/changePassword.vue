@@ -27,6 +27,7 @@
           <el-input
             v-model="ruleForm.oldPassword"
             placeholder="请输入原密码"
+            class="login-input-password"
             maxlength="20"
             :type="passwordVisible ? 'text' : 'password'"
             @mouseenter.native="startTimer(1)"
@@ -54,6 +55,7 @@
         <el-input
           v-model="ruleForm.newPassword"
           placeholder="请输入新密码"
+          class="login-input-password"
           :type="passwordVisibleN ? 'text' : 'password'"
           maxlength="20"
           @mouseenter.native="startTimer(2)"
@@ -78,6 +80,7 @@
         <el-input
           v-model="ruleForm.confirmPassword"
           placeholder="请再次输入新密码"
+          class="login-input-password"
           :type="passwordVisibleC ? 'text' : 'password'"
           maxlength="20"
           @mouseenter.native="startTimer(3)"
@@ -389,6 +392,11 @@ export default {
     height: 30px;
     margin-top: 5px;
     color: #c0c4cc;
+  }
+}
+.login-input-password {
+  ::v-deep .el-input__inner {
+    letter-spacing: -6px;
   }
 }
 </style>
