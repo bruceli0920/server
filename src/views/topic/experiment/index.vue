@@ -639,6 +639,9 @@ export default {
     }
 }
 .form-info {
+    ::v-deep .el-form-item {
+      margin-bottom: 22px;
+    }
     .table-title {
         font-size: 16px;
         font-weight: 600;
