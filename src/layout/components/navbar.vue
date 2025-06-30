@@ -907,7 +907,7 @@ export default {
   }
   .login-input-password {
     ::v-deep .el-input__inner {
-      letter-spacing: -6px;
+      // letter-spacing: -6px;
     }
   }
 }
