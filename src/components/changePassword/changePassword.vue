@@ -27,7 +27,7 @@
           <el-input
             v-model="ruleForm.oldPassword"
             placeholder="请输入原密码"
-            :class="{'login-input-password': !passwordVisible}"
+            :class="{'login-input-password': !passwordVisible && ruleForm.oldPassword}"
             maxlength="20"
             :type="passwordVisible ? 'text' : 'password'"
             @mouseenter.native="startTimer(1)"
@@ -55,7 +55,7 @@
         <el-input
           v-model="ruleForm.newPassword"
           placeholder="请输入新密码"
-          :class="{'login-input-password': !passwordVisibleN}"
+          :class="{'login-input-password': !passwordVisibleN && ruleForm.newPassword}"
           :type="passwordVisibleN ? 'text' : 'password'"
           maxlength="20"
           @mouseenter.native="startTimer(2)"
@@ -80,7 +80,7 @@
         <el-input
           v-model="ruleForm.confirmPassword"
           placeholder="请再次输入新密码"
-          :class="{'login-input-password': !passwordVisibleC}"
+          :class="{'login-input-password': !passwordVisibleC && ruleForm.confirmPassword}"
           :type="passwordVisibleC ? 'text' : 'password'"
           maxlength="20"
           @mouseenter.native="startTimer(3)"
