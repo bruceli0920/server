@@ -194,7 +194,7 @@
         <el-form-item prop="password" label="密码" style="margin-top: 0px">
           <el-input
             v-model="loginForm.password"
-            class="login-input-password"
+            :class="{'login-input-password': !passwordVisible}"
             placeholder="请输入密码"
             name="password"
             tabindex="2"
