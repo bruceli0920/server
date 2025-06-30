@@ -84,17 +84,17 @@ export default {
   data() {
     return {
       tableFileds: [
-        { prop: 'name', label: '名称', columnConfig: {}, align: 'left', slotName: 'nameSlot' },
-        { prop: 'title', label: '组件名称', columnConfig: {}},
-        { prop: 'isLastLevel', label: '是否末级', columnConfig: {}, slotName: 'isLastLevel' },
-        { prop: 'icon', label: '图标', columnConfig: {}},
-        { prop: 'path', label: '菜单地址', columnConfig: {}, slotName: 'path' },
+        { prop: 'name', label: '名称', columnConfig: { minWidth: 320 }, align: 'left', slotName: 'nameSlot' },
+        { prop: 'title', label: '组件名称', columnConfig: { minWidth: 220 }},
+        { prop: 'isLastLevel', label: '是否末级', columnConfig: { minWidth: 140 }, slotName: 'isLastLevel' },
+        { prop: 'icon', label: '图标', columnConfig: { minWidth: 220 }},
+        { prop: 'path', label: '菜单地址', columnConfig: { minWidth: 220 }, slotName: 'path' },
         // { prop: 'pid', label: '父id', columnConfig: {}},
-        { prop: 'sort', label: '排序', columnConfig: {}},
+        { prop: 'sort', label: '排序', columnConfig: { width: 130 }},
         // { prop: 'hierarchy', label: '层级', columnConfig: {}},
         // { prop: 'type', label: '类型', columnConfig: {}},
         // { prop: 'buttonType', label: '按钮类型', columnConfig: {}},
-        { prop: '', label: '操作', slotName: 'buttonSlot', columnConfig: {}}
+        { prop: '', label: '操作', slotName: 'buttonSlot', columnConfig: { minWidth: 180 }}
       ],
       columnConfig: {
         minWidth: '180'
