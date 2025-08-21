@@ -21,8 +21,8 @@
     <div class="table-info">
       <!-- 操作按钮 -->
       <div class="table-header-btn">
-        <el-button v-if="currentType === '1'" type="primary" @click="handleAddRow">新增实验</el-button>
-        <el-button v-if="currentType === '2'" type="primary" @click="handleSyncRow">同步实验</el-button>
+        <el-button v-if="currentType === '1'" type="primary" @click="handleAddRow">注册实验</el-button>
+        <!-- <el-button v-if="currentType === '2'" type="primary" @click="handleSyncRow">同步实验</el-button> -->
       </div>
       <ex-table
         :key="refreshKey"
@@ -37,18 +37,21 @@
         border
         @page-change="handlePageChange"
       >
+        <template #recommend="recommendData">
+          <span :class="[recommendData.row.recommend == 1 ? 'on-text-color' : 'off-text-color']">{{ recommendData.row.recommend == 1 ? '是' : '否' }}</span>
+        </template>
         <template #onOrOff="onOrOffData">
-          <span :class="[onOrOffData.row.onOffStatus == 1 ? 'on-text-color' : 'off-text-color']">{{ onOrOffData.row.onOffStatus == 1 ? '上架' : '下架' }}</span>
+          <span :class="[onOrOffData.row.onOffStatus == 1 ? 'on-text-color' : 'off-text-color']">{{ onOrOffData.row.onOffStatus == 1 ? '已上架' : '已下架' }}</span>
         </template>
         <template #buttonSlot="data">
           <div v-if="currentType==='1'" class="button-group">
             <!-- <el-button size="mini" type="text" @click="handleEditRow(data.row, true)">编辑</el-button> -->
             <el-button size="mini" type="text" @click="handleViewRow(data.row)">查看</el-button>
-            <el-button size="mini" type="text " :disabled="data.row.onOffStatus == 1" @click="handleDeleteRow(data.row)">删除</el-button>
             <!-- <el-button size="mini" type="text " @click="showTag(data.row)">标签</el-button> 科研分支功能-->
             <el-button size="mini" type="text " @click="updateoOnOffStatus(data.row)">
               <span :class="[data.row.onOffStatus == 1 ? 'off-text-color' : 'on-text-color']">{{ data.row.onOffStatus == 1 ? '下架' : '上架' }}</span>
             </el-button>
+            <el-button size="mini" type="text " :disabled="data.row.onOffStatus == 1" @click="handleDeleteRow(data.row)">注销</el-button>
           </div>
           <div v-if="currentType==='2'" class="button-group">
             <el-button size="mini" type="text" @click="handleViewRow(data.row)">查看</el-button>
@@ -93,7 +96,7 @@
       <template v-else-if="dialogInfo.type === 'detail'">
         <div class="form-info">
           <basic-info :data="viewDetail.basicData" :fields="viewDetail.basicFields" />
-          <div class="table-title">使用记录</div>
+          <div  class="table-title" >{{this.currentType === '1' ? "使用记录":"应用列表"}}</div>
           <ex-table
             :display-paping="false"
             :dispaly-row-number="true"
@@ -147,8 +150,8 @@ import _ from 'lodash'
 import { mapGetters } from 'vuex'
 
 const typeList = [
-  { id: '1', label: '实操培训' },
-  { id: '2', label: '故障注入' }
+  { id: '1', label: '实操场景' },
+  { id: '2', label: '故障场景' }
 ]
 // 运平台类型
 const cloudPlatformList = [
@@ -251,8 +254,23 @@ export default {
         { span: 24, prop: 'topicTypeId', label: '课题分类', type: 'select', options: [], eventConfig: { change: val => this.handleSelectChange(val, 'topicTypeId') }, config: { clearable: true }, optionConfig: { value: 'id', label: 'name' }},
         { span: 24, prop: 'type', label: '云平台', type: 'select', options: cloudPlatformList, eventConfig: { change: val => this.handleSelectChange(val, 'type') }, config: { clearable: true }, optionConfig: { value: 'id', label: 'name' }},
         { span: 24, prop: 'category', label: '场景类别', type: 'select', options: categoryList, eventConfig: { change: val => this.handleSelectChange(val, 'category') }, config: { clearable: true }, optionConfig: { value: 'id', label: 'name' }},
+        { span: 24, prop: 'difficulty', label: '难易程度', type: 'select', options: difficultyList, eventConfig: { change: val => this.handleSelectChange(val, 'difficulty') }, config: { clearable: true }, optionConfig: { value: 'id', label: 'name' }},
+        { span: 24, prop: 'productId', label: '关联产品', type: 'select', options: [], eventConfig: { change: val => this.handleSelectChange(val, 'productId') }, config: { clearable: true }, optionConfig: { value: 'id', label: 'name' }},
         { span: 24, prop: 'duration', label: '建议用时(min)', type: 'input', config: { clearable: true, type: 'number' }},
-        { span: 24, prop: 'describes', label: '备注', type: 'input', config: { clearable: true, type: 'textarea' }}
+        {
+          span: 24,
+          prop: 'recommend',
+          label: '推荐',
+          type: 'switch',
+          config: {
+            activeValue: 1,
+            activeText: '是',
+            inactiveValue: 0,
+            inactiveText: '否'
+          }
+        },
+        { span: 24, prop: 'knowdescribes', label: '知识点', type: 'input', config: { clearable: true, type: 'textarea' }},
+        { span: 24, prop: 'stepdescribes', label: '步骤详情', type: 'input', config: { clearable: true, type: 'textarea' }}
       ],
       addRowData: {
         name: null,
@@ -260,14 +278,21 @@ export default {
         topicTypeId: null, // 课题类型
         platformName: null,
         categoryName: null,
+        cloudComponents:null,//涉及云组件
         category: null, // 场景类别
         type: null, // 云平台类型  platform
-        describes: null, // "描述"
+        knowdescribes: null, // "知识点"
+        stepdescribes: null, // "步骤详情"
         topicId: null, // 课题id
         introdution: null, // "简介"
+        recommend: 1, // "推荐"
+        difficulty: null, // "难易程度"
+        productId: null, // "关联产品"
         duration: null // 用时
       },
       addRules: {
+        // li*修改报错，暂时注销
+        // name: [{ required: true, message: '请输入名称', trigger: 'blur' }, this.$callbackValidateInput('输入的内容包含非法字符')],
         name: [{ required: true, message: '请输入名称', trigger: 'blur' }],
         duration: [
           {
@@ -276,7 +301,15 @@ export default {
             trigger: 'blur'
           },
           { validator: validateInteger, trigger: 'blur' }
-        ]
+        ],
+        // li*修改报错，暂时注销
+        // topicTypeId: [{ required: true, message: '此项必填', trigger: 'blur' }],
+        // describes: [this.$callbackValidateInput('输入的内容包含非法字符')],
+        // introdution: [this.$callbackValidateInput('输入的内容包含非法字符')],
+        // type: [{ required: true, message: '此项必填', trigger: 'blur' }],
+        // difficulty: [{ required: true, message: '此项必填', trigger: 'change' }],
+        // productId: [{ required: true, message: '此项必填', trigger: 'change' }],
+        // category: [{ required: true, message: '此项必填', trigger: 'blur' }]
       },
       refreshKey: this.$uuid(),
       allTagList: [], // 全量标签数据
@@ -301,8 +334,10 @@ export default {
           { prop: 'name', label: '场景名称', columnConfig: {}},
           { prop: 'typeName', label: '云平台', columnConfig: {}},
           { prop: 'categoryName', label: '实验类别', columnConfig: {}},
+          { prop: 'cloudComponents', label: '涉及云组件', columnConfig: {}},
           { prop: 'duration', label: '建议用时', columnConfig: { width: '80px' }},
           { prop: 'thirdCreator', label: '创建者', columnConfig: {}},
+          { prop: 'recommend', label: '是否推荐', columnConfig: { width: '90px' }, slotName: 'recommend' },
           { prop: 'onOrOff', label: '上架状态', columnConfig: { width: '90px' }, slotName: 'onOrOff' },
           { prop: 'createTime', label: '创建时间', columnConfig: { width: '240px' }},
           { prop: 'updateTime', label: '更新时间', columnConfig: { width: '240px' }},
@@ -311,7 +346,7 @@ export default {
         ]
       }
       return [
-        { prop: 'name', label: '场景名称', columnConfig: {}},
+        { prop: 'name', label: '故障名称', columnConfig: {}},
         { prop: 'productName', label: '场景产品', columnConfig: {}},
         { prop: 'typeName', label: '云平台', columnConfig: {}},
         { prop: 'categoryName', label: '实验类别', columnConfig: {}},
@@ -345,6 +380,13 @@ export default {
       api.sceneLabelList().then(res => {
         if (res.code === 200) {
           this.allTagList = res.data
+          this.addRowFields.forEach(v => {
+            if (v.prop === 'productId') {
+              v.options = (res.data || []).map(v => {
+                return { id: v.id, name: v.label }
+              })
+            }
+          })
         }
       })
     },
@@ -397,11 +439,12 @@ export default {
       this.dialogInfo.title = '新增实验'
       this.dialogInfo.type = 'add'
       this.dialogInfo.data = null
-      this.dialogInfo.dialogWidth = '550px'
+      this.dialogInfo.dialogWidth = '650px'
       this.dialogInfo.dialogTop = '8vh'
       for (const key in this.addRowData) {
         this.addRowData[key] = ''
       }
+      this.addRowData.recommend = 1 // 默认推荐
       this.dialogInfo.dialogVisible = true
     },
     // 编辑数据
@@ -522,7 +565,7 @@ export default {
       const handleName = row.onOffStatus == 1 ? '下架' : '上架'
       this.$open('提示', `是否进行${handleName}操作`, () => {
         api.onOrOffScene({
-          sceneId: row.id || '',
+          id: row.id || '',
           onOrOff: row.onOffStatus == 1 ? 0 : 1 // 0：下架  1：上架
         }).then(res => {
           if (res.code === 200) {
